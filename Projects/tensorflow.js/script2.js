@@ -166,8 +166,7 @@ async function showConfusion(model, input, labels) {
 /**
  * Convert the input data to tensors that we can use for machine
  * learning. We will also do the important best practices of _shuffling_
- * the data and _normalizing_ the claims data
- * on the y-axis.
+ * the data and _normalizing_ it.
  */
 function convertToTensor(data) {
   // Wrapping these calculations in a tidy will dispose any
@@ -243,14 +242,14 @@ function doPrediction(model, input, labels) {
 }
 
 function setupListeners() {
-  document.querySelector("#show-visor2").addEventListener("click", () => {
+  document.querySelector("#show-visor").addEventListener("click", () => {
     const visorInstance = tfvis.visor();
     if (!visorInstance.isOpen()) {
       visorInstance.toggle();
     }
   });
 
-  document.querySelector("#hide-visor2").addEventListener("click", () => {
+  document.querySelector("#hide-visor").addEventListener("click", () => {
     const visorInstance = tfvis.visor();
     if (visorInstance.isOpen()) {
       visorInstance.toggle();
