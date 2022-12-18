@@ -1,5 +1,5 @@
 ---
-layout: post_book
+layout: post_body
 date: 2019-09-02
 title: Interactive Data Visualization
 tags: [Data Science]
