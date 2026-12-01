@@ -3,6 +3,7 @@ title: "AI-Driven SDLC on Google Cloud: Testing Agents with Harbor"
 layout: post
 permalink: blog/blog102/
 categories: [Generative AI]
+mathjax: false
 ---
 
 ![Six-stage Google Cloud AI-driven SDLC and Harbor FastAPI security hardening results on GKE.](https://ppiconsulting.dev/assets/img/posts/blog102/cover.png)<br><em>A practical guide to evaluating coding agents on Kubernetes and turning checks into a CI gate</em>
@@ -142,7 +143,7 @@ In the `with-skill` arm, `AGENTS.md` points the agent to our reusable `SKILL.md`
 
 Our hidden pytest suite (`test_state.py`) runs 10 independent checks matching those practices while still verifying happy-path functionality. Then `tests/test.sh` reads pytest's standard XML report (JUnit XML) and turns the pass count into a smooth 0.0 to 1.0 reward:
 
-<script src="https://gist.github.com/pierpaolo28/ebccff039783eb5cde71c2a002c4698f.js"></script>
+<div class="tex2jax_ignore"><script src="https://gist.github.com/pierpaolo28/ebccff039783eb5cde71c2a002c4698f.js"></script></div>
 
 ### Step 3: Validate sanity bounds and launch the paired trials
 
@@ -216,7 +217,7 @@ We can also explore completed jobs offline in a browser UI with `harbor view ./h
 
 To run this benchmark automatically whenever a pull request edits `SKILL.md` or `AGENTS.md` (still without any static API keys), we can wire it into a short `cloudbuild.yaml`:
 
-<script src="https://gist.github.com/pierpaolo28/a387c8fe6a5041aa1754af90a5b77c8e.js"></script>
+<div class="tex2jax_ignore"><script src="https://gist.github.com/pierpaolo28/a387c8fe6a5041aa1754af90a5b77c8e.js"></script></div>
 
 Every build gets its own isolated namespace (`harbor-eval-${BUILD_ID}`) with a bash cleanup hook (`trap ... EXIT`) so interrupted runs never leave pods behind or collide with parallel pull requests. We also raise `timeout` to 1800s so Cloud Build finishes cleanup safely, set `CLOUD_LOGGING_ONLY` for custom service accounts, and gate merges on both scored trials (at least 4 of 5) and mean reward (at least 0.80).
 
