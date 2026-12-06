@@ -422,6 +422,14 @@ Even specialized agents follow this exact same habit: browser agents dealing wit
 
 <figure><img src="https://ppiconsulting.dev/assets/img/tips/debugging-ai-agents/05_error_analysis_loop.png" alt="Five-stage agent debugging loop from OpenTelemetry wire traces through open coding, axial coding, step-level replay, and deterministic regression tests." /><figcaption><em>Figure 5: Five-stage bottom-up debugging workflow connecting raw OpenTelemetry wire traces and human open coding to repeatable regression tests.</em></figcaption></figure>
 
+### Wiring trace observability out of the box with Agents CLI
+
+Teams that prefer not to wire every OpenTelemetry exporter by hand can see this trace-first setup in Google's open-source [Agents CLI version 1.17.0](https://github.com/google/agents-cli/releases/tag/v1.17.0) (released December 2, 2026). New ADK Python projects scaffolded for Cloud Run and GKE now set `OTEL_TRACES_SAMPLER=always_on` by default (unless overridden to cut volume) and require `google-adk` 2.14.1 or newer so FastAPI request spans attach alongside agent spans. Existing projects stay untouched until we add that default or run `agents-cli scaffold upgrade`.
+
+To keep sensitive user text out of lightweight trace graphs, the CLI's [observability guide](https://google.github.io/agents-cli/guide/observability/) splits telemetry into two independent tiers. Supported templates export nested agent, model, and tool spans to Cloud Trace automatically, while keeping `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT` set to `NO_CONTENT` so spans exclude prompt and reply text unless we opt in. On Terraform-provisioned deployments, ADK Python and Claude Agent SDK projects still upload full JSONL prompt-response logs to Cloud Storage and a BigQuery completions table for audits.
+
+The December release also rewrote the bundled [agent skills](https://google.github.io/agents-cli/reference/skills/) to be 54 percent shorter and framework-neutral, including `google-agents-cli-observability` for guiding coding agents through trace checks, production quality loops, and exports to AgentOps, Phoenix, MLflow, Arize, or Weave. Day to day, the [CLI debugging guide](https://google.github.io/agents-cli/guide/debugging/) maps onto Figure 5 with `agents-cli run` (`-v` prints full JSON event payloads), `agents-cli eval grade --traces` to re-score saved traces, experimental `agents-cli eval analyze` for clustering 10 or more failures, and `agents-cli eval compare` to diff runs. One current caveat in version 1.17.0 is that the new experimental ADK Java, Kotlin, and TypeScript templates do not yet export Cloud Trace spans or BigQuery analytics.
+
 ## Building offline and online evals you can trust
 
 Reading traces helps us *find* today's bug. **Evaluations (evals)** are the automated checks that catch tomorrow's bug early and tell us, with real evidence, whether a fix worked without breaking something else.
@@ -629,5 +637,6 @@ Reading a few dozen raw traces ourselves, locking each bug behind automated offl
 - Companion Python repository: [Debugging-AI-Agents on GitHub](https://github.com/pierpaolo28/Artificial-Intelligence-Projects/tree/master/Google%20AI%20tools/Debugging-AI-Agents)
 - Foundational papers cited: [MAST (`arXiv:2503.13657`)](https://arxiv.org/abs/2503.13657), [Who&When (`arXiv:2505.00212`)](https://arxiv.org/abs/2505.00212), [TRAIL (`arXiv:2505.08638`)](https://arxiv.org/abs/2505.08638), and [tau-bench (`arXiv:2406.12045`)](https://arxiv.org/abs/2406.12045)
 - Telemetry standards and docs: [OpenTelemetry GenAI Semantic Conventions](https://opentelemetry.io/docs/specs/semconv/gen-ai/), [Google ADK Docs](https://adk.dev/), and [Gemini API Thinking Guide](https://aistudio.google.com/docs/thinking)
+- Agents CLI trace observability: [Agents CLI v1.17.0 Release Notes](https://github.com/google/agents-cli/releases/tag/v1.17.0), [Observability Guide](https://google.github.io/agents-cli/guide/observability/), [Debugging Guide](https://google.github.io/agents-cli/guide/debugging/), and [Bundled Skills Reference](https://google.github.io/agents-cli/reference/skills/)
 
 *Disclaimer: Views and opinions in this post are my own and do not represent Google.*
