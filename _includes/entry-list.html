@@ -1,0 +1,14 @@
+{%- comment -%} Rows with excerpt for books / publications. {%- endcomment -%}
+<ul class="index-list">
+  {%- for it in include.items %}
+  {%- assign ex = it.excerpt | strip_html | strip | truncatewords: 32 -%}
+  <li data-filter-item data-search="{{ it.title | escape }} {{ ex | escape }}">
+    <a class="index-row" href="{{ it.url | relative_url }}">
+      <span class="index-row__date">{% if it.sticky %}Collection{% else %}<time datetime="{{ it.date | date_to_xmlschema }}">{{ it.date | date: '%Y' }}</time>{% endif %}</span>
+      <span class="index-row__title"><span>{{ it.title }}</span></span>
+      <span class="index-row__kind">{{ include.kind }}</span>
+      {%- if ex != "" %}<span class="index-row__dek">{{ ex }}</span>{% endif %}
+    </a>
+  </li>
+  {%- endfor %}
+</ul>

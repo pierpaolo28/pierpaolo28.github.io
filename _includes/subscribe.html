@@ -1,0 +1,6 @@
+<form class="subscribe" action="{{ site.newsletter.action }}" method="post" target="_blank" rel="noopener">
+  <label class="sr-only" for="{{ include.id | default: 'nl-email' }}">Email address</label>
+  <input class="input" id="{{ include.id | default: 'nl-email' }}" type="email" name="EMAIL" required autocomplete="email" placeholder="{{ include.placeholder | default: 'Your email' }}">
+  <div class="hp" aria-hidden="true"><input type="text" name="{{ site.newsletter.honeypot }}" tabindex="-1" value=""></div>
+  <button class="btn btn--solid" type="submit">Subscribe</button>
+</form>

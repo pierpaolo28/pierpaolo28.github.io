@@ -1,0 +1,228 @@
+// Long-form article body. Handles every markup pattern in the archive:
+// markdown images, <figure>, legacy `.figcaption_hack` captions, Gists,
+// YouTube/Plotly iframes inside `.wrapper`, tables, code.
+
+.prose {
+  font-size: var(--step-0);
+  line-height: 1.68;
+  color: var(--fg-2);
+}
+.prose > * + * { margin-top: 1.15em; }
+
+.prose h2, .prose h3, .prose h4 { color: var(--fg); scroll-margin-top: calc(var(--header-h) + 1.5rem); }
+.prose h2 {
+  font-size: var(--step-3);
+  margin-top: 2.2em;
+  margin-bottom: -0.2em;
+}
+.prose h3 { font-size: var(--step-2); margin-top: 1.9em; margin-bottom: -0.25em; }
+.prose h4 { font-size: var(--step-1); margin-top: 1.7em; margin-bottom: -0.3em; }
+.prose h5, .prose h6 { margin-top: 1.6em; }
+.prose h2 + *, .prose h3 + *, .prose h4 + * { margin-top: 0.8em; }
+
+.prose a { text-decoration-color: color-mix(in srgb, var(--accent) 55%, transparent); }
+.prose a:hover { color: var(--accent); }
+
+.prose ul, .prose ol { padding-left: 1.3em; }
+.prose li + li { margin-top: 0.45em; }
+.prose li > ul, .prose li > ol { margin-top: 0.45em; }
+.prose ul > li::marker { color: var(--fg-3); }
+.prose ol > li::marker { font-family: var(--mono); font-size: 0.85em; color: var(--fg-3); }
+
+.prose blockquote {
+  padding-left: var(--sp-5);
+  border-left: 2px solid var(--accent);
+  font-style: italic;
+  font-size: var(--step-1);
+  line-height: 1.5;
+  color: var(--fg);
+}
+.prose blockquote p + p { margin-top: 0.8em; }
+
+.prose hr {
+  margin-block: 2.6em;
+  border: 0;
+  height: auto;
+  text-align: center;
+  color: var(--fg-3);
+}
+.prose hr::after { content: "· · ·"; letter-spacing: 0.6em; font-family: var(--mono); }
+
+.prose :not(pre) > code {
+  padding: 0.12em 0.32em;
+  background: color-mix(in srgb, var(--fg) 7%, transparent);
+  border-radius: 3px;
+  font-size: 0.84em;
+  color: var(--fg);
+  overflow-wrap: anywhere;
+}
+
+// Drop cap on the opening paragraph (opt-in per layout).
+.prose--dropcap > p:first-of-type::first-letter {
+  float: left;
+  font-size: 3.6em;
+  line-height: 0.82;
+  padding: 0.08em 0.1em 0 0;
+  color: var(--fg);
+  font-weight: 400;
+}
+
+// Images ----------------------------------------------------------------
+.prose img {
+  margin-inline: auto;
+  background: #fff;
+}
+.prose p:has(> img:only-child),
+.prose p:has(> a:only-child > img:only-child) {
+  margin-top: 2em;
+}
+.prose figure { margin-block: 2em; }
+.prose figure img { width: 100%; }
+.prose figcaption,
+.prose .figcaption_hack {
+  display: block;
+  margin-top: 0.9em;
+  padding-left: 0.9em;
+  border-left: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: var(--step--2);
+  line-height: 1.6;
+  color: var(--fg-3);
+  text-align: left;
+}
+.prose figcaption em, .prose .figcaption_hack em { font-style: normal; }
+.prose .figcaption_hack:empty { display: none; }
+// "<img><br><em>caption</em>" pattern used by newer posts and tips.
+.prose p:has(> img) > br + em {
+  display: block;
+  margin-top: 0.9em;
+  padding-left: 0.9em;
+  border-left: 1px solid var(--line);
+  font-family: var(--mono);
+  font-style: normal;
+  font-size: var(--step--2);
+  line-height: 1.6;
+  color: var(--fg-3);
+}
+.prose p:has(> img) > br:first-of-type { display: none; }
+
+// Embeds -----------------------------------------------------------------
+.prose iframe { width: 100%; border: 0; background: var(--bg-2); }
+.prose iframe[src*="youtube"], .prose iframe[src*="youtu.be"], .prose iframe[src*="vimeo"] {
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
+.prose iframe[src*="plot.ly"], .prose iframe[src*="plotly"] { height: auto; aspect-ratio: 4 / 3; min-height: 22rem; }
+.prose .wrapper { margin-block: 2em; }
+.prose video { width: 100%; }
+
+// GitHub Gists — restyled to sit in the dark code palette.
+.prose .gist { margin-block: 2em; font-size: var(--step--1); }
+.prose .gist .gist-file { border: 1px solid var(--line) !important; border-radius: 0 !important; margin-bottom: 0 !important; }
+.prose .gist .gist-data { border-bottom: 1px solid var(--line) !important; border-radius: 0 !important; }
+.prose .gist .blob-code-inner, .prose .gist .blob-num { font-family: var(--mono) !important; font-size: 0.8rem !important; line-height: 1.6 !important; }
+.prose .gist .gist-meta { font-family: var(--mono) !important; font-size: 0.72rem !important; padding: 0.5rem 0.75rem !important; }
+
+// Tables -----------------------------------------------------------------
+.table-wrap {
+  overflow-x: auto;
+  margin-block: 2em;
+  border-top: 1px solid var(--fg);
+  border-bottom: 1px solid var(--fg);
+  -webkit-overflow-scrolling: touch;
+}
+.prose table {
+  width: 100%;
+  font-size: var(--step--1);
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+.prose th, .prose td {
+  padding: 0.6rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+.prose tr:last-child td { border-bottom: 0; }
+.prose th {
+  font-family: var(--mono);
+  font-size: var(--step--2);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--fg-3);
+  white-space: nowrap;
+}
+.prose td code { white-space: nowrap; }
+
+// Code blocks -------------------------------------------------------------
+.prose pre,
+.prose .highlight {
+  font-size: 0.8rem;
+  line-height: 1.65;
+}
+.prose div.highlighter-rouge,
+.prose figure.highlight,
+.prose > pre {
+  position: relative;
+  margin-block: 1.8em;
+}
+.prose pre {
+  overflow-x: auto;
+  padding: 1.1rem 1.25rem;
+  background: var(--code-bg);
+  color: var(--code-fg);
+  tab-size: 2;
+  -webkit-overflow-scrolling: touch;
+}
+.prose pre code { background: none; padding: 0; font-size: inherit; color: inherit; }
+.code-copy {
+  position: absolute;
+  top: 0.5rem; right: 0.5rem;
+  padding: 0.25rem 0.55rem;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #b7b2a8;
+  border: 1px solid #3a3d42;
+  background: var(--code-bg);
+  opacity: 0;
+  transition: opacity var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+.prose div.highlighter-rouge:hover .code-copy,
+.prose div.highlighter-rouge:focus-within .code-copy,
+.code-copy:focus-visible,
+.code-copy[data-state="copied"] { opacity: 1; }
+.code-copy:hover { color: #fff; }
+@media (hover: none) { .code-copy { opacity: 1; } }
+[data-lang]::before {
+  content: attr(data-lang);
+  position: absolute;
+  top: 0.55rem; left: 1.25rem;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #7f7a71;
+  pointer-events: none;
+}
+.prose div.highlighter-rouge[data-lang] pre { padding-top: 2rem; }
+
+// "Please Note" callouts (converted from legacy one-cell tables by the plugin).
+.prose .note {
+  margin-block: var(--sp-6);
+  padding: var(--sp-4) var(--sp-5);
+  border-left: 2px solid var(--accent);
+  background: var(--bg-2);
+}
+.prose .note__label {
+  margin: 0 0 var(--sp-2);
+  font-family: var(--mono);
+  font-size: var(--step--2);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.prose .note__body { font-size: var(--step--1); line-height: 1.6; color: var(--fg-2); }
+.prose .note__body > * + * { margin-top: 0.6em; }

@@ -1,11 +1,8 @@
-version: '3.8'
 services:
   jekyll:
     build: .
-    platform: linux/arm64
     ports:
       - "4000:4000"
+      - "35729:35729"
     volumes:
       - .:/site
-    environment:
-      - BUNDLE_FORCE_RUBY_PLATFORM=1

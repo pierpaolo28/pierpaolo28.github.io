@@ -1,0 +1,133 @@
+// Design tokens. Components read the semantic palette (--bg, --fg…), never
+// raw colours, so any section can switch palette with data-palette.
+
+:root {
+  // Raw colours — light
+  --c-paper:   #f4f0e8;
+  --c-paper-2: #ebe5d8;
+  --c-ink:     #1c1a16;
+  --c-ink-2:   #46423a;
+  --c-ink-3:   #6b6559;
+  --c-rule:    #d6cebe;
+  --c-accent:  #ad3d1b;
+  --c-night:   #10212b;
+  --c-night-2: #172c38;
+  --c-moon:    #ece6da;
+  --c-moon-2:  #bfb8aa;
+  --c-moon-3:  #93a0a6;
+  --c-night-rule: #2a4250;
+  --c-night-accent: #f0875f;
+
+  // Data-viz categories (≥3:1 against both paper and night)
+  --c-cat-ds:    #9a6a1c;
+  --c-cat-ml:    #2f6f7c;
+  --c-cat-genai: var(--c-accent);
+  --c-cat-other: #8a8478;
+
+  // Semantic palette — default ("paper")
+  --bg:      var(--c-paper);
+  --bg-2:    var(--c-paper-2);
+  --fg:      var(--c-ink);
+  --fg-2:    var(--c-ink-2);
+  --fg-3:    var(--c-ink-3);
+  --line:    var(--c-rule);
+  --accent:  var(--c-accent);
+  --on-accent: #fff;
+  --code-bg: #15171a;
+  --code-fg: #e9e5dc;
+  --selection: #f1c7a8;
+
+  // Type
+  --serif: "Newsreader", "Newsreader Fallback", Georgia, "Times New Roman", serif;
+  --mono:  "IBM Plex Mono", "Plex Mono Fallback", ui-monospace, Menlo, Consolas, monospace;
+
+  --step--2: 0.72rem;
+  --step--1: 0.84rem;
+  --step-0:  clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --step-1:  clamp(1.2rem, 1.1rem + 0.45vw, 1.45rem);
+  --step-2:  clamp(1.45rem, 1.25rem + 0.9vw, 1.95rem);
+  --step-3:  clamp(1.85rem, 1.45rem + 1.8vw, 2.85rem);
+  --step-4:  clamp(2.35rem, 1.6rem + 3.2vw, 4.25rem);
+  --step-5:  clamp(2.8rem, 1.6rem + 5.4vw, 6.4rem);
+
+  --tracking-label: 0.08em;
+
+  // Space (fluid where it matters)
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+  --sp-8: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+  --sp-9: clamp(5rem, 3rem + 7vw, 9rem);
+
+  // Layout
+  --gutter:  clamp(1.25rem, 4vw, 3rem);
+  --content: 41rem;
+  --wide:    68rem;
+  --max:     88rem;
+  --header-h: 3.5rem;
+
+  // Motion
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+  --t-fast: 150ms;
+  --t-med: 400ms;
+  --t-slow: 800ms;
+
+  --z-header: 50;
+  --z-menu: 60;
+  --z-lightbox: 90;
+  --z-skip: 100;
+
+  color-scheme: light;
+  accent-color: var(--accent);
+}
+
+@mixin dark-raw {
+  --c-paper:   #121315;
+  --c-paper-2: #1a1b1e;
+  --c-ink:     #ece7dd;
+  --c-ink-2:   #c3bdb1;
+  --c-ink-3:   #9a9488;
+  --c-rule:    #2e2f33;
+  --c-accent:  #ec7c55;
+  --c-night:   #0c1a22;
+  --c-night-2: #13252f;
+  --c-night-rule: #24394a;
+  --c-cat-ds:  #d1a04a;
+  --c-cat-ml:  #5fa7b4;
+  --c-cat-other: #8d877c;
+  --on-accent: #121315;
+  --code-bg: #0c0d0f;
+  --selection: #5a2f1f;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { @include dark-raw; }
+}
+:root[data-theme="dark"] { @include dark-raw; }
+
+// Section palettes. "night" is a deep blue-teal chapter colour used in both
+// themes so the crossfade always reads.
+[data-palette="night"] {
+  --bg:     var(--c-night);
+  --bg-2:   var(--c-night-2);
+  --fg:     var(--c-moon);
+  --fg-2:   var(--c-moon-2);
+  --fg-3:   var(--c-moon-3);
+  --line:   var(--c-night-rule);
+  --accent: var(--c-night-accent);
+  --on-accent: #10212b;
+  --c-cat-ds: #d9a54d;
+  --c-cat-ml: #6db3bf;
+  --c-cat-genai: var(--c-night-accent);
+  --c-cat-other: #8d9aa0;
+  color-scheme: dark;
+}
+[data-palette="sunk"] {
+  --bg: var(--c-paper-2);
+}

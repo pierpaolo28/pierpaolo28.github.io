@@ -1,0 +1,8 @@
+{%- assign it = include.item -%}
+<li data-filter-item data-tags="{{ it.categories | join: '|' }}" data-search="{{ it.title | escape }} {{ it.categories | join: ' ' }} {{ it.dek | escape }}">
+  <a class="index-row" href="{{ it.url | relative_url }}">
+    <time class="index-row__date" datetime="{{ it.date | date_to_xmlschema }}">{{ it.date | date: '%-d %b' }}</time>
+    <span class="index-row__title"><span>{{ it.title }}</span></span>
+    <span class="index-row__kind">{{ it.categories.first | default: include.kind }}</span>
+  </a>
+</li>

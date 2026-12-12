@@ -21,11 +21,11 @@ One of the most important steps in the Data Science pipeline is Data Visualizati
 
  In fact, thanks to Data Visualization, Data Scientists can be able to quickly gather insights about the data they have available and any possible anomaly.
 
-Traditionally, Data Visualization consisted of creating static images and summary statistics which could then be exported as images (e.g. PNG, JPG, SVG) using Python and libraries such as Matplotlib. Although, thanks to the development of libraries such as Plotly, Bokeh or Altair it is now possible to create much more [interactive visualizations](/interactive-data-visualization-167ae26016e8) and even [online dashboards](/interactive-dashboards-for-data-science-51aa038279e5) which can be shared with colleagues and shareholders.
+Traditionally, Data Visualization consisted of creating static images and summary statistics which could then be exported as images (e.g. PNG, JPG, SVG) using Python and libraries such as Matplotlib. Although, thanks to the development of libraries such as Plotly, Bokeh or Altair it is now possible to create much more [interactive visualizations](https://towardsdatascience.com/interactive-data-visualization-167ae26016e8) and even [online dashboards](https://towardsdatascience.com/interactive-dashboards-for-data-science-51aa038279e5) which can be shared with colleagues and shareholders.
 
 Once finished working on a project, there are typically two different approaches that you can use to share your visualizations and results with any interested party:
 
-* Creating some form of [data-driven presentation](/creating-online-data-driven-presentations-6b25fc626072).
+* Creating some form of [data-driven presentation](https://towardsdatascience.com/creating-online-data-driven-presentations-6b25fc626072).
 * Creating a project summary internal webpage with embedded any interactive plots created.
 
 In this article we are now going to explore this second approach, presenting two possible solutions: **Plotly Chart Studio** and **Datapane**. All the code used for this article, is publicly available on my GitHub account at [this link](https://github.com/pierpaolo28/Data-Visualization/blob/master/Online%20Python%20Embeds/online-python-plots.ipynb).
@@ -99,7 +99,7 @@ Figure 4: 2 Pages Datapane Embed (Image by Author).
 Conclusion
 ==========
 
-In this article, we explored Plotly Chart Studio and Datapane as two possible options to embed interactive charts on the web. Creating interactive charts can also be useful not just for preparing and exploring data but also to create visualizations and interfaces about Machine Learning models. Two of the most common libraries used for these kinds of tasks are Streamlit and [Gradio.](/gradio-graphical-interfaces-for-machine-learning-models-fd4880964f8f) Additional information about this topic, is available in my [“Machine Learning Visualization” article](/machine-learning-visualization-fcc39a1e376a).
+In this article, we explored Plotly Chart Studio and Datapane as two possible options to embed interactive charts on the web. Creating interactive charts can also be useful not just for preparing and exploring data but also to create visualizations and interfaces about Machine Learning models. Two of the most common libraries used for these kinds of tasks are Streamlit and [Gradio.](https://towardsdatascience.com/gradio-graphical-interfaces-for-machine-learning-models-fd4880964f8f) Additional information about this topic, is available in my [“Machine Learning Visualization” article](https://towardsdatascience.com/machine-learning-visualization-fcc39a1e376a).
 
 
 Bibliography

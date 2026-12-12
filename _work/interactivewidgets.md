@@ -5,6 +5,7 @@ tags: [Data Science]
 featured-img: jupyter
 img-type: jpg
 summary: Online interactive widgets examples created using ipywidgets and nbinteract.
+isolate: true
 github: https://github.com/pierpaolo28/Data-Visualization
 ---
 
