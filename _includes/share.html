@@ -1,0 +1,8 @@
+{%- assign share_url = page.url | absolute_url | uri_escape -%}
+{%- assign share_title = page.title | uri_escape -%}
+<ul class="share" aria-label="Share">
+  <li><a href="https://www.linkedin.com/sharing/share-offsite/?url={{ share_url }}" target="_blank" rel="noopener">LinkedIn</a></li>
+  <li><a href="https://twitter.com/intent/tweet?url={{ share_url }}&amp;text={{ share_title }}&amp;via={{ site.twitter_username }}" target="_blank" rel="noopener">X</a></li>
+  <li><a href="https://www.facebook.com/sharer/sharer.php?u={{ share_url }}" target="_blank" rel="noopener">Facebook</a></li>
+  <li><a href="https://www.reddit.com/submit?url={{ share_url }}&amp;title={{ share_title }}" target="_blank" rel="noopener">Reddit</a></li>
+</ul>

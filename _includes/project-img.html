@@ -1,0 +1,7 @@
+{%- assign n = include.name | uri_escape -%}
+{%- assign t = include.type | default: 'jpg' -%}
+{%- assign base = '/assets/img/posts/' | relative_url -%}
+<img src="{{ base }}{{ n }}_md.{{ t }}"
+     srcset="{{ base }}{{ n }}_xs.{{ t }} 575w, {{ base }}{{ n }}_sm.{{ t }} 768w, {{ base }}{{ n }}_md.{{ t }} 1000w, {{ base }}{{ n }}_lg.{{ t }} 2000w"
+     sizes="{{ include.sizes | default: '(min-width: 64rem) 30vw, (min-width: 40rem) 45vw, 92vw' }}"
+     alt="{{ include.alt | escape }}" loading="{{ include.loading | default: 'lazy' }}" decoding="async">

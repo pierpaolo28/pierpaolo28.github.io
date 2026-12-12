@@ -2,37 +2,45 @@
 layout: page
 title: Certifications
 permalink: /certifications/
+nav: About
+wide: true
+description: "Sample list of professional certifications achieved."
 ---
 
-Sample list of professional certifications achieved:
-- [AWS Certified Machine Learning - Specialty](/assets/certifications/AWS Certified Machine Learning - Specialty certificate.pdf)
-- [Microsoft Certified: Azure Data Scientist Associate](/assets/certifications/Microsoft_Certified_Professional_Certificate_3.pdf)
-- [Microsoft Certified: Azure Data Fundamentals](/assets/certifications/Microsoft_Certified_Professional_Certificate_1.pdf)
-- [Microsoft Certified: Azure Fundamentals](/assets/certifications/Microsoft_Certified_Professional_Certificate_0.pdf)
-- [Microsoft Certified: Power Platform Fundamentals](/assets/certifications/Microsoft_Certified_Professional_Certificate_2.pdf)
-- [SAS Certified Specialist: Base Programming Using SAS 9.4](/assets/certifications/SAS Certified Specialist_ Base Programming Using SAS 9.4 certificate.pdf)
-- [Towards Data Science - Associate Editor](/assets/certifications/TDS.pdf)
-- [Bloomberg Market Concepts](/assets/certifications/certificate_of_completion.pdf)
-- [LinkedIn Learning - Product Management First Steps](/assets/certifications/CertificateOfCompletion_Product Management First Steps.pdf)
-- [Microsoft Learn Student Ambassador - Gold](/assets/certifications/MSP Certificate.pdf)
-- [UiPath - RPA Awareness Training](/assets/certifications/RPA Awareness - Completion Diploma.pdf)
-- [Kaggle - SQL Summer Camp](/assets/certifications/sql_summer_camp_certificate.pdf)
-- [Coursera - Data Engineering, Big Data, and Machine Learning on GCP](/assets/certifications/Coursera_GCP_DE_Specialization.pdf)
-- [Cloud Academy - Google Professional Machine Learning Engineer Exam Preparation](/assets/certifications/cloudacademy.pdf)
-- [Databricks Lakehouse Fundamentals](/assets/certifications/Databricks_Lakehouse_Fundamentals.pdf)
-- [Databricks Certified Data Engineer Associate](/assets/certifications/Databricks_DE_Associate.pdf)
-- [Databricks Generative AI Fundamentals](/assets/certifications/databricks_gen_ai.pdf)
-- [Palantir Foundry Application Developer](/assets/certifications/Foundry_Application_Developer.pdf)
-- [Palantir Foundry Foundations](/assets/certifications/Foundry_Foundations.pdf)
-- [Palantir Foundry Data Engineer Associate](/assets/certifications/Foundry_Data_Engineer_Associate.pdf)
-- [Google Cloud Certified - Professional Data Engineer](/assets/certifications/GCP_Data_Engineer.pdf)
-- [Snowflake - Hands On Essentials - Data Engineering](/assets/certifications/Snowflake_DataEngineering_Badge.pdf)
-- [Snowflake - Hands On Essentials - Data Warehouse](/assets/certifications/Snowflake_DataWarehouse_Badge.pdf)
-- [Nova - Membership](/assets/certifications/nova_certificate.pdf)
-- [Nova - The Nova 111 List 2026 (Software, Cloud & IT)](/assets/certifications/nova_111_list_2026.png)
-- [W&B Effective MLOps - Model Development](/assets/certifications/W&B_Effective_MLOps.pdf)
-- [Coursera - Private Equity and Venture Capital](/assets/certifications/private_equity_bocconi.pdf)
-- [STARTUP CAMPUS - Innosuisse Business Concept Course](/assets/certifications/certificate_business concept.pdf)
-- [INSEAD Executive Education - Management Acceleration Programme (MAP)](/assets/certifications/MAP_Certificate.pdf)
-- [Certified Mentor at The Mentoring Club](/assets/certifications/Mentoring_Club_Letter.pdf)
-
+<div class="container">
+<section class="block block__grid" aria-labelledby="certs">
+  <div class="block__aside"><p class="label" id="certs">Sample list of professional certifications achieved:</p></div>
+  <ol class="index-list index-list--compact">
+    <li><a class="index-row" href="{{ '/assets/certifications/AWS Certified Machine Learning - Specialty certificate.pdf' | uri_escape | relative_url }}" target="_blank" rel="noopener"><span class="index-row__date">01</span><span class="index-row__title"><span>AWS Certified Machine Learning - Specialty</span></span><span class="index-row__kind">PDF</span></a></li>
+    <li><a class="index-row" href="{{ '/assets/certifications/Microsoft_Certified_Professional_Certificate_3.pdf' | uri_escape | relative_url }}" target="_blank" rel="noopener"><span class="index-row__date">02</span><span class="index-row__title"><span>Microsoft Certified: Azure Data Scientist Associate</span></span><span class="index-row__kind">PDF</span></a></li>
+    <li><a class="index-row" href="{{ '/assets/certifications/Microsoft_Certified_Professional_Certificate_1.pdf' | uri_escape | relative_url }}" target="_blank" rel="noopener"><span class="index-row__date">03</span><span class="index-row__title"><span>Microsoft Certified: Azure Data Fundamentals</span></span><span class="index-row__kind">PDF</span></a></li>
+    <li><a class="index-row" href="{{ '/assets/certifications/Microsoft_Certified_Professional_Certificate_0.pdf' | uri_escape | relative_url }}" target="_blank" rel="noopener"><span class="index-row__date">04</span><span class="index-row__title"><span>Microsoft Certified: Azure Fundamentals</span></span><span class="index-row__kind">PDF</span></a></li>
+    <li><a class="index-row" href="{{ '/assets/certifications/Microsoft_Certified_Professional_Certificate_2.pdf' | uri_escape | relative_url }}" target="_blank" rel="noopener"><span class="index-row__date">05</span><span class="index-row__title"><span>Microsoft Certified: Power Platform Fundamentals</span></span><span class="index-row__kind">PDF</span></a></li>
+    <li><a class="index-row" href="{{ '/assets/certifications/SAS Certified Specialist_ Base Programming Using SAS 9.4 certificate.pdf' | uri_escape | relative_url }}" target="_blank" rel="noopener"><span class="index-row__date">06</span><span class="index-row__title"><span>SAS Certified Specialist: Base Programming Using SAS 9.4</span></span><span class="index-row__kind">PDF</span></a></li>
+    <li><a class="index-row" href="{{ '/assets/certifications/TDS.pdf' | uri_escape | relative_url }}" target="_blank" rel="noopener"><span class="index-row__date">07</span><span class="index-row__title"><span>Towards Data Science - Associate Editor</span></span><span class="index-row__kind">PDF</span></a></li>
+    <li><a class="index-row" href="{{ '/assets/certifications/certificate_of_completion.pdf' | uri_escape | relative_url }}" target="_blank" rel="noopener"><span class="index-row__date">08</span><span class="index-row__title"><span>Bloomberg Market Concepts</span></span><span class="index-row__kind">PDF</span></a></li>
+    <li><a class="index-row" href="{{ '/assets/certifications/CertificateOfCompletion_Product Management First Steps.pdf' | uri_escape | relative_url }}" target="_blank" rel="noopener"><span class="index-row__date">09</span><span class="index-row__title"><span>LinkedIn Learning - Product Management First Steps</span></span><span class="index-row__kind">PDF</span></a></li>
+    <li><a class="index-row" href="{{ '/assets/certifications/MSP Certificate.pdf' | uri_escape | relative_url }}" target="_blank" rel="noopener"><span class="index-row__date">10</span><span class="index-row__title"><span>Microsoft Learn Student Ambassador - Gold</span></span><span class="index-row__kind">PDF</span></a></li>
+    <li><a class="index-row" href="{{ '/assets/certifications/RPA Awareness - Completion Diploma.pdf' | uri_escape | relative_url }}" target="_blank" rel="noopener"><span class="index-row__date">11</span><span class="index-row__title"><span>UiPath - RPA Awareness Training</span></span><span class="index-row__kind">PDF</span></a></li>
+    <li><a class="index-row" href="{{ '/assets/certifications/sql_summer_camp_certificate.pdf' | uri_escape | relative_url }}" target="_blank" rel="noopener"><span class="index-row__date">12</span><span class="index-row__title"><span>Kaggle - SQL Summer Camp</span></span><span class="index-row__kind">PDF</span></a></li>
+    <li><a class="index-row" href="{{ '/assets/certifications/Coursera_GCP_DE_Specialization.pdf' | uri_escape | relative_url }}" target="_blank" rel="noopener"><span class="index-row__date">13</span><span class="index-row__title"><span>Coursera - Data Engineering, Big Data, and Machine Learning on GCP</span></span><span class="index-row__kind">PDF</span></a></li>
+    <li><a class="index-row" href="{{ '/assets/certifications/cloudacademy.pdf' | uri_escape | relative_url }}" target="_blank" rel="noopener"><span class="index-row__date">14</span><span class="index-row__title"><span>Cloud Academy - Google Professional Machine Learning Engineer Exam Preparation</span></span><span class="index-row__kind">PDF</span></a></li>
+    <li><a class="index-row" href="{{ '/assets/certifications/Databricks_Lakehouse_Fundamentals.pdf' | uri_escape | relative_url }}" target="_blank" rel="noopener"><span class="index-row__date">15</span><span class="index-row__title"><span>Databricks Lakehouse Fundamentals</span></span><span class="index-row__kind">PDF</span></a></li>
+    <li><a class="index-row" href="{{ '/assets/certifications/Databricks_DE_Associate.pdf' | uri_escape | relative_url }}" target="_blank" rel="noopener"><span class="index-row__date">16</span><span class="index-row__title"><span>Databricks Certified Data Engineer Associate</span></span><span class="index-row__kind">PDF</span></a></li>
+    <li><a class="index-row" href="{{ '/assets/certifications/databricks_gen_ai.pdf' | uri_escape | relative_url }}" target="_blank" rel="noopener"><span class="index-row__date">17</span><span class="index-row__title"><span>Databricks Generative AI Fundamentals</span></span><span class="index-row__kind">PDF</span></a></li>
+    <li><a class="index-row" href="{{ '/assets/certifications/Foundry_Application_Developer.pdf' | uri_escape | relative_url }}" target="_blank" rel="noopener"><span class="index-row__date">18</span><span class="index-row__title"><span>Palantir Foundry Application Developer</span></span><span class="index-row__kind">PDF</span></a></li>
+    <li><a class="index-row" href="{{ '/assets/certifications/Foundry_Foundations.pdf' | uri_escape | relative_url }}" target="_blank" rel="noopener"><span class="index-row__date">19</span><span class="index-row__title"><span>Palantir Foundry Foundations</span></span><span class="index-row__kind">PDF</span></a></li>
+    <li><a class="index-row" href="{{ '/assets/certifications/Foundry_Data_Engineer_Associate.pdf' | uri_escape | relative_url }}" target="_blank" rel="noopener"><span class="index-row__date">20</span><span class="index-row__title"><span>Palantir Foundry Data Engineer Associate</span></span><span class="index-row__kind">PDF</span></a></li>
+    <li><a class="index-row" href="{{ '/assets/certifications/GCP_Data_Engineer.pdf' | uri_escape | relative_url }}" target="_blank" rel="noopener"><span class="index-row__date">21</span><span class="index-row__title"><span>Google Cloud Certified - Professional Data Engineer</span></span><span class="index-row__kind">PDF</span></a></li>
+    <li><a class="index-row" href="{{ '/assets/certifications/Snowflake_DataEngineering_Badge.pdf' | uri_escape | relative_url }}" target="_blank" rel="noopener"><span class="index-row__date">22</span><span class="index-row__title"><span>Snowflake - Hands On Essentials - Data Engineering</span></span><span class="index-row__kind">PDF</span></a></li>
+    <li><a class="index-row" href="{{ '/assets/certifications/Snowflake_DataWarehouse_Badge.pdf' | uri_escape | relative_url }}" target="_blank" rel="noopener"><span class="index-row__date">23</span><span class="index-row__title"><span>Snowflake - Hands On Essentials - Data Warehouse</span></span><span class="index-row__kind">PDF</span></a></li>
+    <li><a class="index-row" href="{{ '/assets/certifications/nova_certificate.pdf' | uri_escape | relative_url }}" target="_blank" rel="noopener"><span class="index-row__date">24</span><span class="index-row__title"><span>Nova - Membership</span></span><span class="index-row__kind">PDF</span></a></li>
+    <li><a class="index-row" href="{{ '/assets/certifications/nova_111_list_2026.png' | uri_escape | relative_url }}" target="_blank" rel="noopener"><span class="index-row__date">25</span><span class="index-row__title"><span>Nova - The Nova 111 List 2026 (Software, Cloud &amp; IT)</span></span><span class="index-row__kind">PNG</span></a></li>
+    <li><a class="index-row" href="{{ '/assets/certifications/W&B_Effective_MLOps.pdf' | uri_escape | relative_url }}" target="_blank" rel="noopener"><span class="index-row__date">26</span><span class="index-row__title"><span>W&amp;B Effective MLOps - Model Development</span></span><span class="index-row__kind">PDF</span></a></li>
+    <li><a class="index-row" href="{{ '/assets/certifications/private_equity_bocconi.pdf' | uri_escape | relative_url }}" target="_blank" rel="noopener"><span class="index-row__date">27</span><span class="index-row__title"><span>Coursera - Private Equity and Venture Capital</span></span><span class="index-row__kind">PDF</span></a></li>
+    <li><a class="index-row" href="{{ '/assets/certifications/certificate_business concept.pdf' | uri_escape | relative_url }}" target="_blank" rel="noopener"><span class="index-row__date">28</span><span class="index-row__title"><span>STARTUP CAMPUS - Innosuisse Business Concept Course</span></span><span class="index-row__kind">PDF</span></a></li>
+    <li><a class="index-row" href="{{ '/assets/certifications/MAP_Certificate.pdf' | uri_escape | relative_url }}" target="_blank" rel="noopener"><span class="index-row__date">29</span><span class="index-row__title"><span>INSEAD Executive Education - Management Acceleration Programme (MAP)</span></span><span class="index-row__kind">PDF</span></a></li>
+    <li><a class="index-row" href="{{ '/assets/certifications/Mentoring_Club_Letter.pdf' | uri_escape | relative_url }}" target="_blank" rel="noopener"><span class="index-row__date">30</span><span class="index-row__title"><span>Certified Mentor at The Mentoring Club</span></span><span class="index-row__kind">PDF</span></a></li>
+  </ol>
+</section>
+</div>

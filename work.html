@@ -1,78 +1,48 @@
 ---
-layout: compress
+layout: page
+title: Projects
+nav: Projects
+wide: true
+dek: Collection of some of my open-source projects realised and deployed during the last few years.
 ---
-<!DOCTYPE html>
-<html lang="{{ page.lang | default: site.lang | default: "en-US" }}">
-<title> Projects | Pier Paolo Ippolito </title>
-{% include head.html %}
-
-<body class="site">
-
-  {% if site.google_tag_manager %}
-
-  <!-- Google Tag Manager (noscript) -->
-  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{ site.google_tag_manager }}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-  <!-- End Google Tag Manager (noscript) -->
-
-  {% endif %}
-
-  {% include header.html %}
-
-  <div class="hero--small">
-    <div class="hero__wrap">
-      <h1 class="hero__title">Projects</h1>
-      <a href="{{ site.baseurl }}{% link blog/tags.md %}" class="btn">Search by Tag</a>
-    </div>
-  </div>
-  <main class="site__content">
-
-    <section class="blog">
-
-      <div class="container">
-
-        <!-- Search Bar -->
-        <div id="search-container">
-          <input style="padding:5px;border: 4px solid #313237;" type="text" id="search-input" placeholder="Project Search...">
-          <ul style="list-style-type:none;" id="results-container"></ul>
-        </div>
-
-        <!-- Scripts -->
-        <script src="/assets/js/search-script.js" type="text/javascript"></script>
-        <script>
-          SimpleJekyllSearch({
-            searchInput: document.getElementById('search-input'),
-            resultsContainer: document.getElementById('results-container'),
-            json: '/search2.json'
-          })
-        </script>
-
-        <div class="post-list" itemscope="" itemtype="http://schema.org/Blog">
-
-          {% assign sorted = site.work | reverse %}
-          {% for post in sorted %}
-          {% include card.html %}
-          {% endfor %}
-
-          <!-- {% include pagination.html %} -->
-        </div>
+{%- assign tags = "" | split: "" -%}
+{%- for p in site.work %}{% for t in p.tags %}{% assign tags = tags | push: t %}{% endfor %}{% endfor -%}
+{%- assign tags = tags | uniq | sort_natural -%}
+{%- assign projects = site.work | sort: 'date' | reverse -%}
+<div class="container" data-filter>
+  <div class="page-actions">
+    <div class="filters js-only" role="search">
+      <div class="search">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="m11 11 3.5 3.5"/></svg>
+        <label class="sr-only" for="work-q">Search projects</label>
+        <input id="work-q" type="search" placeholder="Search {{ site.work.size }} projects" autocomplete="off" data-filter-input>
       </div>
-    </section>
-
-
-
-  </main>
-
-  {% include footer.html %}
-
-</body>
-
-<script src="https://unpkg.com/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js"></script>
-<script>
-  addBackToTop({
-    diameter: 56,
-    backgroundColor: '#313237',
-    textColor: '#fff'
-  })
-</script>
-
-</html>
+      <p class="filter-status" data-filter-status aria-live="polite"></p>
+    </div>
+    <a class="btn" href="{{ '/tags/' | relative_url }}">Search by Tag</a>
+  </div>
+  <div class="chips js-only" role="group" aria-label="Filter by tag">
+    {%- for t in tags %}
+    {%- assign n = site.work | where_exp: "p", "p.tags contains t" | size %}
+    <button class="chip" type="button" data-filter-chip="{{ t }}" aria-pressed="false">{{ t }}<span class="chip__count">{{ n }}</span></button>
+    {%- endfor %}
+  </div>
+  <ul class="tile-grid" role="list">
+    {%- for p in projects %}
+    <li data-filter-item data-tags="{{ p.tags | join: '|' }}" data-search="{{ p.title | escape }} {{ p.summary | escape }} {{ p.tags | join: ' ' }}">
+      <a class="tile" href="{{ p.url | relative_url }}">
+        <div class="tile__media">
+          {%- if p.featured-img %}{% include project-img.html name=p.featured-img type=p.img-type alt="" %}
+          {%- else %}<span class="tile__placeholder" aria-hidden="true">{{ p.title }}</span>{% endif %}
+        </div>
+        <div class="tile__caption">
+          <span class="tile__title">{{ p.title }}</span>
+          {%- if p.summary %}<span class="tile__desc">{{ p.summary }}</span>{% endif %}
+          <span class="tile__meta">{{ p.date | date: '%Y' }}{% if p.tags %} · {{ p.tags | join: ', ' }}{% endif %}</span>
+        </div>
+      </a>
+    </li>
+    {%- endfor %}
+  </ul>
+  <p class="empty-state" data-filter-empty hidden>No projects match that search.</p>
+</div>
