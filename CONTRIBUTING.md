@@ -8,7 +8,8 @@ the text, and push to `master`.
 - [Publishing](#publishing): essays, projects, talks and mentions, home page picks,
   images, front-matter options, pushing
 - [How the site works](#how-the-site-works): the build plugin, privacy and cookies,
-  search engines, home page figures, favicon, settings, where things live
+  search engines, home page figures, Product Hunt badges, favicon, settings, where
+  things live
 - [Deploying](#deploying)
 
 ## Publishing
@@ -113,7 +114,8 @@ it instead (same look, typically 80–95% smaller), playing only while on screen
 npm run gif-video -- assets/img/posts/my-animation.gif   # needs ffmpeg
 ```
 
-Commit the `.mp4` and `.poster.jpg` it writes next to the GIF, and keep the GIF itself.
+Run it on the full-size GIF, then commit the `.mp4` and `.poster.jpg` it writes next to it.
+The GIF stays at its address for outside sites that link to it, replaced by a lighter copy.
 
 #### Smaller copies for phones
 
@@ -228,6 +230,14 @@ explain each field); the counts in the text follow from it. The dotted land is
 `assets/data/land.json`, built once from Natural Earth's public-domain land shapes by
 `script/land-dots.mjs` (its header has the two commands). It only needs rebuilding if
 the map's coverage changes.
+
+### Product Hunt badges
+
+The badges on `/products/` are served from the site (`assets/img/producthunt/`) so
+visitors never contact Product Hunt. The deploy workflow refreshes them before every
+build and once a week, which keeps the upvote count current; `npm run producthunt` does
+the same by hand. To add a badge, follow the note at the top of
+`script/producthunt-badges.mjs`.
 
 ### Favicon and logo
 
