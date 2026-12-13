@@ -182,12 +182,13 @@ body_class: page-home
       <h2 class="section-head__title" id="products-title">Selected products</h2>
       <a class="arrow-link" href="{{ '/products/' | relative_url }}">All products</a>
     </header>
-    <p class="section-intro">Catalogue of free/paid products I helped developing.</p>
+    <p class="section-intro">Developer tools I've led at Google, alongside apps and open-source projects I've built on my own.</p>
     <ol class="product-list" role="list">
       {%- for p in site.data.featured_products %}
       <li>
         <a class="product-list__item" href="{{ '/products/' | relative_url }}#{{ p.anchor }}">
           <span class="product-list__num" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+          {%- if p.kicker %}<span class="product-list__kicker">{{ p.kicker }}</span>{% endif %}
           <span class="product-list__title">{{ p.title }}</span>
           <span class="product-list__text">{{ p.text }}</span>
         </a>

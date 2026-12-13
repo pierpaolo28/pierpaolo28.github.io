@@ -1,22 +1,29 @@
 # Products shown on the home page, in order. Each links to its section on
-# /products/ (`anchor` is that section's id). `text` is taken from the
-# products page; keep the two in step when either changes.
+# /products/ (`anchor` is that section's id). `kicker` is the small label
+# above the name; `text` is a one-line summary of that section, so keep the
+# two in step when the products page changes.
 
-- title: Agents CLI in Agent Platform (Google)
+- title: Agents CLI in Agent Platform
+  kicker: Google
   anchor: agents-cli-in-agent-platform-google
-  text: Agents CLI provides the essential command-line tools and skills required for building, testing, and deploying agents on the Gemini Enterprise Agent Platform.
-- title: ADK Recipes (Google)
+  text: Command-line tools and skills to build, test and deploy agents on Gemini Enterprise Agent Platform. Launched at Google Cloud Next 2026, it passed 1K GitHub stars in its first 48 hours.
+- title: ADK Recipes
+  kicker: Google
   anchor: google-adk-recipes-google
-  text: An open-source repository that serves as the single source of truth for building and shipping production AI agents with the Agent Development Kit (ADK).
-- title: ADK Dev Skills (Google)
+  text: Product manager for Google's open-source source of truth on building and shipping production AI agents with the Agent Development Kit.
+- title: ADK Dev Skills
+  kicker: Google
   anchor: google-adk-dev-skills
-  text: Google Agent Development Kit (ADK) provides a set of development skills that cover APIs, coding patterns, deployment, and evaluation.
-- title: Awesome Forward Deployment Engineering (FDE)
+  text: Led the launch as product manager. Skills for APIs, coding patterns, deployment and evaluation with ADK, usable from Gemini CLI, Antigravity, Claude Code and Cursor.
+- title: Awesome Forward Deployment Engineering
+  kicker: Open source
   anchor: awesome-forward-deployment-engineering-fde
-  text: The definitive guide and "Special Ops" field manual to becoming a Forward Deployed Engineer in the AI and enterprise space.
+  text: A curriculum for becoming a Forward Deployed Engineer, from data and cloud foundations to applied AI, client strategy and interview prep. Featured on Product Hunt.
 - title: Linkaout
+  kicker: Web & iOS app
   anchor: linkaout
-  text: Linkaout helps you find events on a map, join to make new friends, and share events with a link so your friends can join too!
+  text: Find events on a map, meet new people at them, and invite friends with a single link.
 - title: SapiensLink
+  kicker: Open source
   anchor: sapienslink
-  text: SapiensLink was created by a team of highly interdisciplinary individuals who are passionate about learning and sharing knowledge.
+  text: A platform to make complex educational content accessible, while creators keep ownership of their work.
