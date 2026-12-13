@@ -19,15 +19,30 @@
   top: 0;
   z-index: var(--z-header);
   height: var(--header-h);
+  border-bottom: 1px solid var(--line);
+  color: var(--fg);
+  transition: transform var(--t-med) var(--ease), border-color var(--t-slow) var(--ease);
+}
+// The frosted background lives on a pseudo-element: a backdrop-filter on the
+// header itself would make it the containing block for the fixed mobile menu,
+// shrinking the menu to the header's height.
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background: color-mix(in srgb, var(--bg) 92%, transparent);
   backdrop-filter: saturate(1.2) blur(10px);
   -webkit-backdrop-filter: saturate(1.2) blur(10px);
-  border-bottom: 1px solid var(--line);
-  color: var(--fg);
-  transition: transform var(--t-med) var(--ease), background-color var(--t-slow) var(--ease), border-color var(--t-slow) var(--ease);
+  transition: background-color var(--t-slow) var(--ease);
 }
 .site-header[data-hidden="true"] { transform: translateY(-100%); }
-.site-header:focus-within { transform: none; }
+// Keyboard users tabbing into a hidden header bring it back. Tapping a button
+// on a phone also focuses it, so only keyboard focus (:focus-visible) counts.
+.site-header:has(:focus-visible) { transform: none; }
+@supports not selector(:has(*)) {
+  .site-header:focus-within { transform: none; }
+}
 .site-header__inner {
   height: 100%;
   display: flex;
@@ -85,6 +100,13 @@
   :root:not([data-theme="light"]) .theme-toggle .icon-moon { display: none; }
 }
 .menu-btn { display: none; }
+.menu-btn path {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform var(--t-med) var(--ease);
+}
+.menu-btn[aria-expanded="true"] .menu-btn__top { transform: translateY(4px) rotate(45deg); }
+.menu-btn[aria-expanded="true"] .menu-btn__bot { transform: translateY(-4px) rotate(-45deg); }
 
 @media (max-width: 52rem) {
   .menu-btn { display: inline-grid; }

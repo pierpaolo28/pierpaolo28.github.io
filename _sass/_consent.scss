@@ -130,3 +130,6 @@
 [data-consent-fallback] { display: none; }
 [data-consent-embeds="denied"] [data-consent-fallback] { display: block; }
 .bmc-fallback { margin-top: var(--sp-4); }
+
+// The open mobile menu takes the whole screen; the banner returns when it closes.
+.menu-open .consent { visibility: hidden; }
