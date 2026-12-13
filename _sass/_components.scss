@@ -254,6 +254,8 @@
 // ---------------------------------------------------------------------------
 // Tiles (projects, featured items) with museum-label captions.
 .tile-grid {
+  list-style: none;
+  padding: 0;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr));
   gap: var(--sp-7) var(--sp-5);
