@@ -23,10 +23,10 @@
 {% feed_meta %}
 {% if page.markdown_url %}<link rel="alternate" type="text/markdown" title="{{ page.title | strip_html | escape }} (Markdown)" href="{{ page.markdown_url | relative_url }}">
 {% endif %}<link rel="alternate" type="application/atom+xml" title="{{ site.title }} — Tips" href="{{ '/feed/tips.xml' | relative_url }}">
-<link rel="icon" href="{{ '/assets/img/icons/favicon.ico' | relative_url }}?v=3" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/img/icons/favicon-32x32.png' | relative_url }}?v=3">
-<link rel="icon" type="image/png" sizes="16x16" href="{{ '/assets/img/icons/favicon-16x16.png' | relative_url }}?v=3">
-<link rel="apple-touch-icon" href="{{ '/assets/img/icons/apple-touch-icon.png' | relative_url }}?v=3">
+<link rel="icon" href="{{ '/assets/img/icons/favicon.ico' | relative_url }}?v=4" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/img/icons/favicon-32x32.png' | relative_url }}?v=4">
+<link rel="icon" type="image/png" sizes="16x16" href="{{ '/assets/img/icons/favicon-16x16.png' | relative_url }}?v=4">
+<link rel="apple-touch-icon" href="{{ '/assets/img/icons/apple-touch-icon.png' | relative_url }}?v=4">
 <link rel="manifest" href="{{ '/manifest.json' | relative_url }}">
 {% for src in page.extra_scripts %}<script src="{{ src }}" async defer></script>
 {% endfor %}
