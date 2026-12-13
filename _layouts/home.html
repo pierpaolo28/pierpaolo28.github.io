@@ -175,6 +175,28 @@ body_class: page-home
   {%- endif %}</div>
 </article>
 
+<section class="section" data-palette="night" id="products" aria-labelledby="products-title">
+  <div class="container">
+    <header class="section-head">
+      <p class="label">Products</p>
+      <h2 class="section-head__title" id="products-title">Selected products</h2>
+      <a class="arrow-link" href="{{ '/products/' | relative_url }}">All products</a>
+    </header>
+    <p class="section-intro">Catalogue of free/paid products I helped developing.</p>
+    <ol class="product-list" role="list">
+      {%- for p in site.data.featured_products %}
+      <li>
+        <a class="product-list__item" href="{{ '/products/' | relative_url }}#{{ p.anchor }}">
+          <span class="product-list__num" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+          <span class="product-list__title">{{ p.title }}</span>
+          <span class="product-list__text">{{ p.text }}</span>
+        </a>
+      </li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+
 <section class="section" id="latest" aria-labelledby="latest-title">
   <div class="container">
     <header class="section-head">
@@ -210,18 +232,14 @@ body_class: page-home
       {%- endfor %}
     </ul>
     <p class="section-note">Personal research blog containing some of my favourite articles published for publications such as Towards Data Science and KDNuggets.</p>
-  </div>
-</section>
 
-<section class="section" data-palette="night" aria-labelledby="tips-title">
-  <div class="container">
-    <header class="section-head">
+    <header class="section-head section-head--sub">
       <p class="label">Tips</p>
-      <h2 class="section-head__title" id="tips-title">Recent tips</h2>
+      <h3 class="section-head__title" id="tips-title">Recent tips</h3>
       <a class="arrow-link" href="{{ '/blog/tips.html' | relative_url }}">All {{ site.tips.size }} tips</a>
     </header>
-    {%- assign tips = site.tips | sort: 'date' | reverse | slice: 0, 6 %}
-    <ul class="index-list">
+    {%- assign tips = site.tips | sort: 'date' | reverse | slice: 0, 3 %}
+    <ul class="index-list" aria-labelledby="tips-title">
       {%- for tip in tips %}
       <li>
         <a class="index-row" href="{{ tip.url | relative_url }}">
@@ -293,18 +311,18 @@ body_class: page-home
   </div>
 </section>
 
-<section class="section" aria-label="Products and services">
+<section class="section" aria-label="Services and contact">
   <div class="container">
     <div class="duo">
-      <a class="duo__item" href="{{ '/products/' | relative_url }}">
-        <p class="label">Products</p>
-        <p class="duo__text">Catalogue of free/paid products I helped developing.</p>
-        <span class="arrow-link" aria-hidden="true">Products</span>
-      </a>
       <a class="duo__item" href="{{ '/services/' | relative_url }}">
         <p class="label">Services</p>
         <p class="duo__text">Details about the various professional services I can provide.</p>
         <span class="arrow-link" aria-hidden="true">Services</span>
+      </a>
+      <a class="duo__item" href="{{ '/contact/' | relative_url }}">
+        <p class="label">Contact</p>
+        <p class="duo__text">If you have any question, please do not hesitate to contact me.</p>
+        <span class="arrow-link" aria-hidden="true">Contact</span>
       </a>
     </div>
   </div>
