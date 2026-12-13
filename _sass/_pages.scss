@@ -93,10 +93,22 @@ a.card:hover h3 { color: var(--accent); }
 @media (min-width: 56rem) { .contact-grid { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: var(--sp-8); } }
 .form { display: grid; gap: var(--sp-5); }
 
-.badge-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--sp-5); align-items: start; justify-items: center; list-style: none; padding: 0; }
-.badge-grid img { max-width: 160px; width: 100%; height: auto; }
-.badge-grid iframe { width: 200px; height: 270px; border: 0; }
-.badge-grid li { min-height: 270px; display: grid; place-items: center; }
+.badge-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: var(--sp-6) var(--sp-5); list-style: none; padding: 0; }
+.badge-grid li { display: grid; place-items: center; height: 10rem; }
+.badge-grid a { display: grid; place-items: center; height: 100%; width: 100%; transition: transform var(--t-fast) var(--ease); }
+.badge-grid a:hover { transform: translateY(-2px); }
+.badge-grid img { max-width: min(100%, 9rem); max-height: 9rem; width: auto; height: auto; object-fit: contain; margin: 0; }
+// Some issuers' badge images have a solid white background: multiply blends it
+// into whatever light surface is behind (the paper, or in dark mode a light tile).
+.badge-grid img, .badge-inline img { mix-blend-mode: multiply; }
+@mixin badge-dark {
+  .badge-grid li { background: #ece7dd; border-radius: 6px; }
+  .badge-inline a { display: inline-block; padding: var(--sp-3); background: #ece7dd; border-radius: 6px; }
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { @include badge-dark; } }
+:root[data-theme="dark"] { @include badge-dark; }
+.prose .badge-inline.fig { text-align: center; }
+.prose .badge-inline.fig img { width: 9rem; max-width: 9rem; height: auto; margin-inline: auto; }
 
 .subscribe-wrap .hp, .subscribe .hp { position: absolute; left: -5000px; }
 

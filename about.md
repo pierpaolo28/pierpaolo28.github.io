@@ -35,7 +35,7 @@ redirect_from:
     <ul>
       <li><strong>Agents CLI in Agent Platform:</strong> Spearheaded the product strategy and announcement of the Agents CLI at Google Cloud Next 2026. This tool provides an end-to-end workflow from creation to production in a single CLI for building agents on the Gemini Enterprise Agent Platform. Browse the <a href="https://github.com/google/agents-cli" target="_blank" rel="noopener">Agents CLI on GitHub</a>.</li>
       <li><strong>ADK Recipes:</strong> Product Manager for <a href="https://github.com/google/adk-recipes" target="_blank" rel="noopener">google/adk-recipes</a>, an open-source repository that serves as the single source of truth for building and shipping production AI agents with the Agent Development Kit (ADK).</li>
-      <li><strong>Google ADK Dev Skills:</strong> Product Manager behind the Google launch of "<a href="https://adk.dev/tutorials/coding-with-ai/#adk-dev-skills" target="_blank" rel="noopener">ADK Dev Skills</a>". ADK provides a set of development skills that cover APIs, coding patterns, deployment, and evaluation. Browse the <a href="https://github.com/google/adk-docs/tree/main/skills" target="_blank" rel="noopener">ADK Dev Skills on GitHub</a>.</li>
+      <li><strong>ADK Dev Skills:</strong> Product Manager behind the Google launch of "<a href="https://adk.dev/tutorials/coding-with-ai/#adk-dev-skills" target="_blank" rel="noopener">ADK Dev Skills</a>". ADK provides a set of development skills that cover APIs, coding patterns, deployment, and evaluation. Browse the <a href="https://github.com/google/adk-docs/tree/main/skills" target="_blank" rel="noopener">ADK Dev Skills on GitHub</a>.</li>
     </ul>
   </div>
 </section>
@@ -111,22 +111,20 @@ redirect_from:
   <div>
     <p class="prose">A more comprehensive list of the different professional certifications I achieved is available at <a href="{{ '/certifications/' | relative_url }}">this link.</a></p>
     <ul class="badge-grid">
-      <li><div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="e0b35d11-71d6-4bc5-8817-5c06b3ebbda5" data-share-badge-host="https://www.credly.com"></div></li>
-      <li><div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="22878546-d0e8-4533-af07-ecef14497bff" data-share-badge-host="https://www.credly.com"></div></li>
-      <li><div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="313d54ba-11d0-4fb6-8ee6-9c89c845f6eb" data-share-badge-host="https://www.youracclaim.com"></div></li>
-      <li><div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="c12e434f-fc92-45eb-a161-57faf357e49c" data-share-badge-host="https://www.credly.com"></div></li>
-      <li><div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="604ad224-6c5b-4596-9c48-9491ea2e4931" data-share-badge-host="https://www.credly.com"></div></li>
-      <li><img src="{{ '/assets/img/microsoft-certified-azure-data-scientist-associate.png' | relative_url }}" alt="Microsoft Certified: Azure Data Scientist Associate" loading="lazy" decoding="async" width="160" height="160"></li>
-      <li><img src="{{ '/assets/img/microsoft-certified-azure-data-fundamentals.png' | relative_url }}" alt="Microsoft Certified: Azure Data Fundamentals" loading="lazy" decoding="async" width="160" height="160"></li>
-      <li><img src="{{ '/assets/img/microsoft-certified-azure-fundamentals.png' | relative_url }}" alt="Microsoft Certified: Azure Fundamentals" loading="lazy" decoding="async" width="160" height="160"></li>
-      <li><img src="{{ '/assets/img/microsoft-certified-power-platform-fundamentals.png' | relative_url }}" alt="Microsoft Certified: Power Platform Fundamentals" loading="lazy" decoding="async" width="160" height="160"></li>
-      <li><iframe src="https://api.accredible.com/v1/frontend/credential_website_embed_image/badge/51982842" loading="lazy" title="Accredible badge"></iframe></li>
-      <li><iframe src="https://api.accredible.com/v1/frontend/credential_website_embed_image/badge/61141707" loading="lazy" title="Accredible badge"></iframe></li>
-      <li><iframe src="https://api.accredible.com/v1/frontend/credential_website_embed_image/badge/78116744" loading="lazy" title="Accredible badge"></iframe></li>
-      <li><iframe src="https://api.accredible.com/v1/frontend/credential_website_embed_image/badge/63840866" loading="lazy" title="Accredible badge"></iframe></li>
-      <li><iframe src="https://api.accredible.com/v1/frontend/credential_website_embed_image/badge/65205051" loading="lazy" title="Accredible badge"></iframe></li>
+      <li><a href="https://www.credly.com/badges/e0b35d11-71d6-4bc5-8817-5c06b3ebbda5" target="_blank" rel="noopener" title="Verify: AWS Certified Machine Learning – Specialty"><img src="{{ '/assets/img/badges/aws-ml-specialty.png' | relative_url }}" alt="AWS Certified Machine Learning – Specialty" loading="lazy" decoding="async" width="277" height="320"></a></li>
+      <li><a href="https://www.credly.com/badges/22878546-d0e8-4533-af07-ecef14497bff" target="_blank" rel="noopener" title="Verify: SAS Certified Specialist: Base Programming Using SAS 9.4"><img src="{{ '/assets/img/badges/sas-base-programming.png' | relative_url }}" alt="SAS Certified Specialist: Base Programming Using SAS 9.4" loading="lazy" decoding="async" width="320" height="320"></a></li>
+      <li><a href="https://www.credly.com/badges/313d54ba-11d0-4fb6-8ee6-9c89c845f6eb" target="_blank" rel="noopener" title="Verify: SAS SQL 1: Essentials"><img src="{{ '/assets/img/badges/sas-sql-essentials.png' | relative_url }}" alt="SAS SQL 1: Essentials" loading="lazy" decoding="async" width="320" height="320"></a></li>
+      <li><a href="https://www.credly.com/badges/c12e434f-fc92-45eb-a161-57faf357e49c" target="_blank" rel="noopener" title="Verify: Snowflake Hands On Essentials – Data Engineering"><img src="{{ '/assets/img/badges/snowflake-data-engineering.png' | relative_url }}" alt="Snowflake Hands On Essentials – Data Engineering" loading="lazy" decoding="async" width="320" height="263"></a></li>
+      <li><a href="https://www.credly.com/badges/604ad224-6c5b-4596-9c48-9491ea2e4931" target="_blank" rel="noopener" title="Verify: Snowflake Hands On Essentials – Data Warehouse"><img src="{{ '/assets/img/badges/snowflake-data-warehouse.png' | relative_url }}" alt="Snowflake Hands On Essentials – Data Warehouse" loading="lazy" decoding="async" width="320" height="263"></a></li>
+      <li><img src="{{ '/assets/img/badges/azure-data-scientist-associate.png' | relative_url }}" alt="Microsoft Certified: Azure Data Scientist Associate" loading="lazy" decoding="async" width="310" height="320"></li>
+      <li><img src="{{ '/assets/img/badges/azure-data-fundamentals.png' | relative_url }}" alt="Microsoft Certified: Azure Data Fundamentals" loading="lazy" decoding="async" width="310" height="320"></li>
+      <li><img src="{{ '/assets/img/badges/azure-fundamentals.png' | relative_url }}" alt="Microsoft Certified: Azure Fundamentals" loading="lazy" decoding="async" width="310" height="320"></li>
+      <li><img src="{{ '/assets/img/badges/power-platform-fundamentals.png' | relative_url }}" alt="Microsoft Certified: Power Platform Fundamentals" loading="lazy" decoding="async" width="309" height="320"></li>
+      <li><a href="https://www.credential.net/51982842" target="_blank" rel="noopener" title="Verify: Databricks Lakehouse Fundamentals"><img src="{{ '/assets/img/badges/databricks-lakehouse-fundamentals.png' | relative_url }}" alt="Databricks Lakehouse Fundamentals" loading="lazy" decoding="async" width="138" height="154"></a></li>
+      <li><a href="https://www.credential.net/61141707" target="_blank" rel="noopener" title="Verify: Databricks Certified Data Engineer Associate"><img src="{{ '/assets/img/badges/databricks-data-engineer-associate.png' | relative_url }}" alt="Databricks Certified Data Engineer Associate" loading="lazy" decoding="async" width="138" height="184"></a></li>
+      <li><a href="https://www.credential.net/78116744" target="_blank" rel="noopener" title="Verify: Databricks Generative AI Fundamentals"><img src="{{ '/assets/img/badges/databricks-generative-ai-fundamentals.png' | relative_url }}" alt="Databricks Generative AI Fundamentals" loading="lazy" decoding="async" width="166" height="185"></a></li>
+      <li><a href="https://www.credential.net/65205051" target="_blank" rel="noopener" title="Verify: dbt Fundamentals"><img src="{{ '/assets/img/badges/dbt-fundamentals.png' | relative_url }}" alt="dbt Fundamentals" loading="lazy" decoding="async" width="137" height="184"></a></li>
     </ul>
-    <script async src="https://cdn.credly.com/assets/utilities/embed.js"></script>
   </div>
 </section>
 

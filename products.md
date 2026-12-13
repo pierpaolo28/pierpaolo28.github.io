@@ -22,7 +22,7 @@ If you are interested in developing a product with me, feel free to explore the 
   <ol class="product-index">
     <li><a href="#agents-cli-in-agent-platform-google">Agents CLI in Agent Platform (Google)</a></li>
     <li><a href="#google-adk-recipes-google">ADK Recipes (Google)</a></li>
-    <li><a href="#google-adk-dev-skills">Google ADK Dev Skills</a></li>
+    <li><a href="#google-adk-dev-skills">ADK Dev Skills (Google)</a></li>
     <li><a href="#awesome-forward-deployment-engineering-fde">Awesome Forward Deployment Engineering (FDE)</a></li>
     <li><a href="#linkaout">Linkaout</a></li>
     <li><a href="#sapienslink">SapiensLink</a></li>
@@ -92,7 +92,7 @@ The repository streamlines the entire agent development workflow — from initia
 </section>
 
 <section class="block block__grid" id="google-adk-dev-skills" aria-labelledby="google-adk-dev-skills-h">
-  <div class="block__aside"><p class="label">03</p><h2 class="block__title" id="google-adk-dev-skills-h">Google ADK Dev Skills</h2></div>
+  <div class="block__aside"><p class="label">03</p><h2 class="block__title" id="google-adk-dev-skills-h">ADK Dev Skills (Google)</h2></div>
   <div class="prose" markdown="1">
 
 Was the Product Manager behind the Google launch of "[ADK Dev Skills](https://adk.dev/tutorials/coding-with-ai/#adk-dev-skills)". Google Agent Development Kit (ADK) provides a set of development skills that cover APIs, coding patterns, deployment, and evaluation. The skills work with any compatible tool, including Gemini CLI, Antigravity, Claude Code, and Cursor. More details about the technical implementation are available [at this link.](/blog/blog98/)
