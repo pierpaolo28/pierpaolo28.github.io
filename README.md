@@ -180,7 +180,7 @@ github: https://github.com/pierpaolo28/repo   # optional
 
 ## Deploy
 
-Push to `main`. In **Settings → Pages**, set *Build and deployment* source to
+Push to `master`. In **Settings → Pages**, set *Build and deployment* source to
 **GitHub Actions** (one-time setup).
 
 ## License
