@@ -146,8 +146,7 @@
 
 .comments { margin-top: var(--sp-7); }
 .comments .label { margin-bottom: var(--sp-3); }
-.comments__gate { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-4); padding-block: var(--sp-4); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.comments__gate p { font-size: var(--step--1); color: var(--fg-3); max-width: 34ch; }
+.comments__loading { padding-block: var(--sp-4); border-top: 1px solid var(--line); font-family: var(--mono); font-size: var(--step--2); color: var(--fg-3); }
 
 .related { border-top: 1px solid var(--line); }
 .related__grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: var(--sp-6) var(--sp-5); }
@@ -164,3 +163,36 @@
 .nb-frame { display: block; width: 100%; height: 80vh; border: 1px solid var(--line); background: #fff; }
 .nb-embed__open { margin-top: var(--sp-3); font-family: var(--mono); font-size: var(--step--2); }
 .nb-frame--slides { height: auto; aspect-ratio: 16 / 10; }
+
+// ---------------------------------------------------------------------------
+// Article measure + breakout figures.
+// Text keeps a readable measure; figures sized by the editorial plugin
+// (.fig--text / .fig--wide / .fig--full) can break out of it. Breakouts use
+// container units on .post-body so they never cause horizontal scrolling.
+.post { --content: 43rem; --fig-wide: 72rem; }
+.post-body { container-type: inline-size; }
+.prose .fig { margin-block: 2.5em; }
+.prose .fig img { width: auto; max-width: 100%; }
+.prose .fig--wide,
+.prose .fig--full { --fig-w: min(var(--fig-wide), 100cqi - 2 * var(--gutter)); position: relative; z-index: 1; }
+.prose .fig--wide {
+  width: var(--fig-w);
+  margin-inline: calc((100% - var(--fig-w)) / 2);
+}
+.prose .fig--full {
+  --fig-w: 100cqi;
+  width: var(--fig-w);
+  margin-inline: calc((100% - var(--fig-w)) / 2);
+  margin-block: 3.5em;
+}
+.prose .fig--wide img,
+.prose .fig--full img { width: 100%; max-height: 88svh; object-fit: contain; }
+.prose .fig--full img { max-height: none; background: none; }
+.prose .fig--wide + p > em:only-child,
+.prose .fig--full + p > em:only-child { display: block; }
+
+// The sticky contents column steps aside while a breakout figure passes it.
+.toc-side__inner { transition: opacity var(--t-med) var(--ease), visibility 0s linear 0s; }
+.toc-side.is-obscured .toc-side__inner { opacity: 0; visibility: hidden; transition: opacity var(--t-med) var(--ease), visibility 0s linear var(--t-med); }
+.prose .fig--wide figcaption,
+.prose .fig--full figcaption { width: min(var(--content), 100cqi - 2 * var(--gutter)); margin-inline: auto; }

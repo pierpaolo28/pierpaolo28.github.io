@@ -17,7 +17,9 @@ dek: List of published research articles/books, talks and summaries of some of m
     </div>
     <a class="btn" href="{{ '/blog/books.html' | relative_url }}">My Favourite Books</a>
   </div>
-  {%- assign pubs = site.publications | sort: 'date' | reverse %}
+  {%- assign pinned = site.publications | where_exp: "p", "p.pinned" | sort: "pinned" -%}
+    {%- assign unpinned = site.publications | where_exp: "p", "p.pinned == nil" | sort: "date" | reverse -%}
+    {%- assign pubs = pinned | concat: unpinned %}
   {% include entry-list.html items=pubs kind="Publication" %}
   <p class="empty-state" data-filter-empty hidden>Nothing matches that search.</p>
 </div>

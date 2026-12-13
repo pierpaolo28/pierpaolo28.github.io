@@ -1,0 +1,51 @@
+{
+  "login": "pierpaolo28",
+  "url": "https://github.com/pierpaolo28",
+  "fetched_at": "2026-12-13T02:56:16.914Z",
+  "source": "public-page",
+  "followers": 673,
+  "public_repos": 32,
+  "stars": 2578,
+  "first_year": 2018,
+  "total": 2928,
+  "peak_year": 2026,
+  "peak_count": 1031,
+  "years": [
+    {
+      "year": 2018,
+      "contributions": 1
+    },
+    {
+      "year": 2019,
+      "contributions": 283
+    },
+    {
+      "year": 2020,
+      "contributions": 298
+    },
+    {
+      "year": 2021,
+      "contributions": 144
+    },
+    {
+      "year": 2022,
+      "contributions": 81
+    },
+    {
+      "year": 2023,
+      "contributions": 357
+    },
+    {
+      "year": 2024,
+      "contributions": 297
+    },
+    {
+      "year": 2025,
+      "contributions": 436
+    },
+    {
+      "year": 2026,
+      "contributions": 1031
+    }
+  ]
+}

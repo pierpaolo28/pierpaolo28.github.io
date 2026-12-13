@@ -89,6 +89,61 @@ with an image (caption optional) and, if you want one, an italic subtitle line.
 You can also set `dek:` and `description:` explicitly, or override the cover with
 `cover: { src: /assets/img/posts/x.jpg, alt: "…", caption: "…" }`.
 
+### Images in posts
+
+Image-only paragraphs become figures. Large landscape images (≥ 1200px wide and
+at least 1.2:1) automatically break out of the text column to a **wide** 72rem
+frame; smaller ones stay at text width. Override per image with a kramdown class:
+
+```markdown
+![Alt text](/assets/img/posts/chart.png){: .wide}    <!-- or .full (edge to edge) / .narrow -->
+```
+
+Set `images: text` in front matter to switch the automatic rule off for a page.
+
+The build reads true image sizes from `_data/image_dims.json` (also used for
+`width`/`height` attributes, which prevents layout shift). **After adding a post
+with new images, run:**
+
+```bash
+node script/image-dims.mjs          # measures only images not yet recorded
+```
+
+Legacy `cdn-images-1.medium.com` images are served from Medium's current CDN
+(`miro.medium.com`) with a responsive `srcset`.
+
+### Share previews (LinkedIn, X, Slack, WhatsApp…)
+
+Every page has a 1200×630 share card in `assets/img/og/` showing its section,
+title and cover (photos fill the panel; diagrams and slides are shown whole).
+**After adding or retitling content, build once and render the new cards:**
+
+```bash
+bundle exec jekyll build && node script/og-cards.mjs   # needs Playwright
+```
+
+Only new or changed cards are rendered. Pages without a card fall back to their
+cover, then to `assets/img/og-default.png`. Opt a page out with `og_card: false`.
+The preview text comes from `description:`, else the dek or summary, else the
+post's first paragraph.
+
+### Pinned publications
+
+Add `pinned: 1`, `pinned: 2`, … to a publication's front matter to keep it at the
+top of Publications & Talks (and the home section) in that order.
+
+### GitHub figures on the home page
+
+The home story's last step and the "GitHub stars" fact read `_data/github.json`.
+CI refreshes it before every build (and on a weekly schedule) using the workflow's
+`GITHUB_TOKEN`; to refresh locally:
+
+```bash
+node script/github-stats.mjs   # uses $GITHUB_TOKEN if set, else public data
+```
+
+If the fetch fails, the committed file is kept; without it, the GitHub step is hidden.
+
 ### Tip (`_tips/Topic-Slug.md`)
 
 Same front matter as an essay. Listed at `/blog/tips.html`, with its own feed at

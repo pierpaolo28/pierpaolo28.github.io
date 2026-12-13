@@ -1,11 +1,9 @@
 {%- if page.comments != false and site.disqus.shortname -%}
-<section class="comments" aria-labelledby="comments-title">
+<section class="comments" id="comments" aria-labelledby="comments-title">
   <h2 class="label" id="comments-title">Comments</h2>
-  <div class="comments__gate" data-comments-gate>
-    <p>Comments are hosted by Disqus and load only when you ask for them.</p>
-    <button class="btn" type="button" data-load-comments data-shortname="{{ site.disqus.shortname }}" data-url="{{ page.url | absolute_url }}" data-identifier="{{ page.url | absolute_url }}">Load comments</button>
+  <div id="disqus_thread" data-disqus data-shortname="{{ site.disqus.shortname }}" data-url="{{ page.url | absolute_url }}" data-identifier="{{ site.disqus.identifier_base }}{{ page.url }}">
+    <p class="comments__loading">Loading comments…</p>
   </div>
-  <div id="disqus_thread"></div>
   <noscript><p>Comments require JavaScript.</p></noscript>
 </section>
 {%- endif -%}

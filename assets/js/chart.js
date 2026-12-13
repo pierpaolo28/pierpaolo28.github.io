@@ -18,6 +18,11 @@ export function initChart(story) {
   const years = data.years.map((y) => y.year);
   const peakYear = data.peak_year;
 
+  const ghEl = story.querySelector('[data-chart-github]');
+  const gh = ghEl ? JSON.parse(ghEl.textContent) : null;
+  const ghYears = gh ? new Map(gh.years.filter((y) => years.includes(y.year)).map((y) => [y.year, y.contributions])) : new Map();
+  const fmtNum = (v) => v.toLocaleString('en-GB');
+
   const essays = data.items.map((d) => ({ ...d, kind: 'essay' }));
   const tips = data.tips.filter((d) => years.includes(d.y)).map((d) => ({ ...d, kind: 'tip' }));
   const nodes = [...essays, ...tips];
@@ -25,8 +30,12 @@ export function initChart(story) {
   const axisTime = el('g', { class: 'axis axis--time' });
   const axisYears = el('g', { class: 'axis axis--years' });
   const axisTips = el('g', { class: 'axis axis--tips' });
+  const axisCode = el('g', { class: 'axis axis--code' });
+  const code = el('g', { class: 'code' });
   const dots = el('g', { class: 'dots' });
-  svg.append(axisTime, axisYears, axisTips, dots);
+  svg.append(axisTime, axisYears, axisTips, axisCode, code, dots);
+  let squares = []; // [{ el, year, x, y, base }]
+  let unit = 1;
 
   nodes.forEach((n, i) => {
     const c = el('circle', { class: n.kind === 'tip' ? 'dot dot--tip' : 'dot', r: 4, 'data-b': n.b });
@@ -119,6 +128,38 @@ export function initChart(story) {
       });
     });
 
+    // GitHub contributions as unit squares below the axis (each = `unit`).
+    if (ghYears.size) {
+      const top = base + 24;
+      const rows = Math.max(1, Math.floor((H - top - 4) / cell));
+      const maxC = Math.max(...ghYears.values());
+      const NICE = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 5000];
+      unit = NICE.find((u) => Math.ceil(maxC / u) <= rows * cols) || NICE[NICE.length - 1];
+      code.replaceChildren();
+      squares = [];
+      const side = Math.max(2, 2 * r - 1);
+      years.forEach((yr) => {
+        const c = ghYears.get(yr) || 0;
+        // Whole squares, plus a partial one (filled bottom-up) for the remainder.
+        const full = Math.floor(c / unit);
+        const rest = c / unit - full;
+        const count = full + (rest >= 0.05 ? 1 : 0);
+        const cx = gutter + (years.indexOf(yr) + 0.5) * bandW;
+        const left = cx - ((cols - 1) * cell) / 2;
+        for (let k = 0; k < count; k++) {
+          const h = k < full ? side : Math.max(1, side * rest);
+          const rect = el('rect', { class: 'sq', width: side, height: h.toFixed(2), x: -side / 2, y: (side / 2 - h).toFixed(2) });
+          rect.dataset.year = yr;
+          code.append(rect);
+          squares.push({ el: rect, year: yr, x: left + (k % cols) * cell, y: top + Math.floor(k / cols) * cell + cell / 2, base: base + 2, k });
+        }
+      });
+      const hint = story.querySelector('[data-chart-unit-hint]');
+      if (hint) { hint.textContent = `Each square is ${unit === 1 ? 'one contribution' : `${fmtNum(unit)} contributions`}. ${matchMedia('(hover: none)').matches ? 'Tap' : 'Point at'} a column for the exact count.`; hint.hidden = false; }
+      const key = story.querySelector('[data-chart-unit-label]');
+      if (key) key.textContent = `= ${fmtNum(unit)} GitHub contribution${unit === 1 ? '' : 's'}`;
+    }
+
     axisYears.replaceChildren();
     axisYears.append(el('line', { x1: gutter, x2: W, y1: base, y2: base }));
     years.forEach((yr, k) => {
@@ -128,7 +169,13 @@ export function initChart(story) {
       axisYears.append(t);
     });
     axisTips.replaceChildren();
+    axisCode.replaceChildren();
     if (!gutter) return { byDate, byTopic, tipShift: 18 };
+    const lblE2 = el('text', { x: 0, y: base - 8 });
+    lblE2.textContent = 'Essays ↑';
+    const lblC = el('text', { x: 0, y: base + 30 });
+    lblC.textContent = 'Code ↓';
+    axisCode.append(lblE2, lblC);
     const lblE = el('text', { x: 0, y: base - 8 });
     lblE.textContent = 'Essays ↑';
     const lblT = el('text', { x: 0, y: base + 30 });
@@ -154,7 +201,7 @@ export function initChart(story) {
   let state = 'intro';
   function apply(animate = true) {
     const useStrip = state === 'intro' || state === 'dots';
-    const map = useStrip ? pos.strip : state === 'years' ? pos.cols.byDate : pos.cols.byTopic;
+    const map = useStrip ? pos.strip : state === 'years' ? pos.cols.byDate : pos.cols.byTopic; // 'code' keeps topic columns
     const r = useStrip ? pos.stripR : pos.colsR;
     const n = nodes.length;
     nodes.forEach((node, i) => {
@@ -164,6 +211,11 @@ export function initChart(story) {
       node.el.style.setProperty('--delay', animate ? `${Math.round((i / n) * 380)}ms` : '0ms');
       node.el.style.transform = `translate(${p[0].toFixed(1)}px, ${p[1].toFixed(1)}px)`;
       node.el.classList.toggle('is-dim', state === 'years' && node.kind !== 'tip' && node.y !== peakYear);
+    });
+    const showCode = state === 'code';
+    squares.forEach((sq) => {
+      sq.el.style.setProperty('--delay', animate && showCode ? `${Math.min(sq.k * 14, 520)}ms` : '0ms');
+      sq.el.style.transform = `translate(${sq.x.toFixed(1)}px, ${(showCode ? sq.y : sq.base).toFixed(1)}px)`;
     });
   }
 
@@ -193,11 +245,32 @@ export function initChart(story) {
   }
   function hideTip() {
     tip.hidden = true;
-    svg.querySelector('.is-active')?.classList.remove('is-active');
+    svg.querySelectorAll('.is-active').forEach((n) => n.classList.remove('is-active'));
   }
-  svg.addEventListener('pointerover', (e) => { if (e.target.matches('.dot')) showTip(e.target); });
+  function showCodeTip(sq) {
+    if (state !== 'code') return;
+    const yr = +sq.dataset.year;
+    const b = document.createElement('b');
+    b.textContent = `${fmtNum(ghYears.get(yr) || 0)} contributions`;
+    tip.replaceChildren(b, document.createTextNode(`${yr} · GitHub`));
+    const box = sq.getBoundingClientRect();
+    const pr = plot.getBoundingClientRect();
+    const col = [...code.querySelectorAll(`.sq[data-year="${yr}"]`)];
+    const topY = Math.min(...col.map((n) => n.getBoundingClientRect().top));
+    tip.style.left = `${Math.min(Math.max(box.left + box.width / 2 - pr.left, 100), pr.width - 100)}px`;
+    tip.style.top = `${topY - pr.top}px`;
+    tip.hidden = false;
+    code.querySelectorAll('.is-active').forEach((n) => n.classList.remove('is-active'));
+    col.forEach((n) => n.classList.add('is-active'));
+  }
+  svg.addEventListener('pointerover', (e) => {
+    if (e.target.matches('.dot')) showTip(e.target);
+    else if (e.target.matches('.sq')) showCodeTip(e.target);
+  });
   svg.addEventListener('pointerleave', hideTip);
   svg.addEventListener('click', (e) => {
+    const sq = e.target.closest('.sq');
+    if (sq && state === 'code') { if (e.pointerType === 'touch') showCodeTip(sq); else if (gh) window.open(gh.url, '_blank', 'noopener'); return; }
     const c = e.target.closest('.dot');
     if (!c) return;
     const n = nodes[c.dataset.i];

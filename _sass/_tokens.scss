@@ -23,6 +23,7 @@
   --c-cat-ml:    #2f6f7c;
   --c-cat-genai: var(--c-accent);
   --c-cat-other: #8a8478;
+  --c-code:      #4f7a43;
 
   // Semantic palette — default ("paper")
   --bg:      var(--c-paper);
@@ -100,6 +101,7 @@
   --c-cat-ds:  #d1a04a;
   --c-cat-ml:  #5fa7b4;
   --c-cat-other: #8d877c;
+  --c-code:    #82b274;
   --on-accent: #121315;
   --code-bg: #0c0d0f;
   --selection: #5a2f1f;
@@ -125,6 +127,7 @@
   --c-cat-ds: #d9a54d;
   --c-cat-ml: #6db3bf;
   --c-cat-genai: var(--c-night-accent);
+  --c-code: #8cbd7e;
   --c-cat-other: #8d9aa0;
   color-scheme: dark;
 }

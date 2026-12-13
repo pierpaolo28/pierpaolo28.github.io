@@ -2,6 +2,7 @@
 layout: post_body
 date: 2024-01-25
 sticky: true
+pinned: 1
 title: Thoughts
 excerpt: Exploring the intersection of human creativity, philosophy, and Artificial Intelligence.
 ---
