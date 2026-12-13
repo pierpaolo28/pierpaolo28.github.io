@@ -232,7 +232,7 @@ Presented about Agents CLI, the [Awesome FDE Roadmap](/products/#awesome-forward
 
 ## GLG Frontier x AI Circle - New York
 
-Panel moderated by Grady Gardner with Koustuv Dasgupta, Tom L. and Dr. Craig Wilen on how to build and deploy a model you can trust in high-stakes situations: where AI is delivering results, how institutions are bringing models into real workflows, and how access can constrain progress more than intelligence. [Event recap](https://www.linkedin.com/feed/update/urn:li:activity:7535117940887818240/){:target="\_blank"}.
+Panel moderated by Grady Gardner with Koustuv Dasgupta, Tom L. and Dr. Craig Wilen on how to build and deploy a model you can trust in high-stakes situations: where AI is delivering results, how institutions are bringing models into real workflows, and how access can constrain progress more than intelligence. [Event details](https://superpowerdaily.com/events/glg-x-ai-circle-building-and-deploying-ai-you-can-trust-in-high-stakes-domains-a4d2e60a-c20e-40d6-a77b-3d3d54faeec2){:target="\_blank"}.
 
 <div class="photo-row">
   <img src="/assets/testimonials/img/glg_ai_circle_panel.jpg" alt="Panelists speaking at GLG Frontier x AI Circle in New York">
