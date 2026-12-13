@@ -1,0 +1,46 @@
+{%- comment -%}
+  Consent state, available synchronously to every script on the page.
+  Categories: "analytics" (Google Analytics) and "embeds" (Disqus, Crisp, Buy Me
+  a Coffee, YouTube/Spotify/X/LinkedIn embeds). Nothing in either category
+  loads until the visitor allows it. Choices are kept in localStorage for 12
+  months; bump V to ask everyone again (e.g. after adding a new service).
+{%- endcomment -%}
+<script>
+  window.ppiConsent = (function () {
+    var KEY = "ppi-consent", V = 1, MAX_AGE = 365 * 864e5, subs = [], state = null;
+    try {
+      var c = JSON.parse(localStorage.getItem(KEY));
+      if (c && c.v === V && Date.now() - c.ts < MAX_AGE) state = c;
+    } catch (e) {}
+    document.documentElement.setAttribute("data-consent-embeds", state && state.embeds ? "granted" : "denied");
+    return {
+      decided: function () { return !!state; },
+      get: function (k) { return !!(state && state[k]); },
+      set: function (analytics, embeds) {
+        var prev = state;
+        state = { v: V, ts: Date.now(), analytics: !!analytics, embeds: !!embeds };
+        try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+        subs.forEach(function (f) { f(state, prev); });
+      },
+      on: function (f) { subs.push(f); if (state) f(state, null); }
+    };
+  })();
+</script>
+{%- if site.analytics.ga4 and site.analytics.ga4 != "" and jekyll.environment == "production" %}
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  gtag("consent", "default", { analytics_storage: "denied", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" });
+  ppiConsent.on(function (s) {
+    gtag("consent", "update", { analytics_storage: s.analytics ? "granted" : "denied" });
+    if (!s.analytics || window.__gaLoaded) return;
+    window.__gaLoaded = true;
+    var g = document.createElement("script");
+    g.async = true;
+    g.src = "https://www.googletagmanager.com/gtag/js?id={{ site.analytics.ga4 }}";
+    document.head.appendChild(g);
+    gtag("js", new Date());
+    gtag("config", "{{ site.analytics.ga4 }}");
+  });
+</script>
+{%- endif %}

@@ -1,288 +1,154 @@
 ---
 layout: page
-title: About
+title: Hi, I am Pier!
+eyebrow: About
 permalink: /about/
+nav: About
+wide: true
+description: Staff Forward Deployed Product Manager at Google, Angel Investor and INSEAD Alumni with an interest in research areas such as Data Science, Machine Learning and Product Development.
+redirect_from:
+  - /sections/aboutme.html
+  - /blog/about/
+  - /about.html
 ---
+<div class="container">
 
-<style>
-  #myProgress {
-    width: 80%;
-    background-color: #ddd;
-    margin: 15px;
-  }
+<figure class="about-reel">
+  <video data-reel muted loop playsinline preload="none" poster="{{ '/assets/img/about/timeline-poster.jpg' | relative_url }}" aria-label="Photo montage of events and milestones">
+    <source src="{{ '/assets/img/about/timeline.mp4' | relative_url }}" type="video/mp4">
+  </video>
+  <button class="about-reel__toggle js-only" type="button" data-reel-toggle aria-pressed="false">Play</button>
+</figure>
 
-  #myBar {
-    width: 90%;
-    height: 30px;
-    background-color: #1a87ee;
-    text-align: center;
-    line-height: 30px;
-    color: white;
-  }
+<section class="block block__grid" aria-labelledby="bio">
+  <div class="block__aside"><h2 class="label" id="bio">Biography</h2></div>
+  <div class="prose">
+    <p class="lead">Staff Forward Deployed Product Manager at Google, Angel Investor and INSEAD Alumni with an interest in research areas such as Data Science, Machine Learning and Product Development. Aside from my work activities, I am a technical writer/editor for publications such as Towards Data Science. Additional information about the various services I provide, can be found at <a href="{{ '/services/' | relative_url }}">this link.</a></p>
+    <p>If you are interested in finding out more about my background and latest activities, feel free to follow me on <a href="https://www.linkedin.com/comm/mynetwork/discovery-see-all?usecase=PEOPLE_FOLLOWS&amp;followMember=pierpaolo28" target="_blank" rel="noopener">LinkedIn</a> or contact me using the form on the <a href="{{ '/contact/' | relative_url }}">contacts page.</a></p>
+    <p><a class="btn" href="https://www.linkedin.com/comm/mynetwork/discovery-see-all?usecase=PEOPLE_FOLLOWS&amp;followMember=pierpaolo28" target="_blank" rel="noopener">Follow on LinkedIn</a></p>
+  </div>
+</section>
 
-  #myBar2 {
-    width: 70%;
-    height: 30px;
-    background-color: #1a87ee;
-    text-align: center;
-    line-height: 30px;
-    color: white;
-  }
+<section class="block block__grid" aria-labelledby="pm">
+  <div class="block__aside"><h2 class="label" id="pm">Product Management</h2></div>
+  <div class="prose">
+    <ul>
+      <li><strong>Agents CLI in Agent Platform:</strong> Spearheaded the product strategy and announcement of the Agents CLI at Google Cloud Next 2026. This tool provides an end-to-end workflow from creation to production in a single CLI for building agents on the Gemini Enterprise Agent Platform. Browse the <a href="https://github.com/google/agents-cli" target="_blank" rel="noopener">Agents CLI on GitHub</a>.</li>
+      <li><strong>ADK Recipes:</strong> Product Manager for <a href="https://github.com/google/adk-recipes" target="_blank" rel="noopener">google/adk-recipes</a>, an open-source repository that serves as the single source of truth for building and shipping production AI agents with the Agent Development Kit (ADK).</li>
+      <li><strong>ADK Dev Skills:</strong> Product Manager behind the Google launch of "<a href="https://adk.dev/tutorials/coding-with-ai/#adk-dev-skills" target="_blank" rel="noopener">ADK Dev Skills</a>". ADK provides a set of development skills that cover APIs, coding patterns, deployment, and evaluation. Browse the <a href="https://github.com/google/adk-docs/tree/main/skills" target="_blank" rel="noopener">ADK Dev Skills on GitHub</a>.</li>
+    </ul>
+  </div>
+</section>
 
-  #myBar3 {
-    width: 60%;
-    height: 30px;
-    background-color: #1a87ee;
-    text-align: center;
-    line-height: 30px;
-    color: white;
-  }
+<section class="block block__grid" aria-labelledby="writing">
+  <div class="block__aside"><h2 class="label" id="writing">Technical Writing</h2></div>
+  <div class="prose">
+    <ul>
+      <li>Towards Data Science Associate Editor and Writer.</li>
+      <li>Open Data Science, freeCodeCamp, KDNuggets, Changes Unipol and Tech4future Contributor.</li>
+    </ul>
+  </div>
+</section>
 
-  #myBar4 {
-    width: 80%;
-    height: 30px;
-    background-color: #1a87ee;
-    text-align: center;
-    line-height: 30px;
-    color: white;
-  }
+<section class="block block__grid" aria-labelledby="conf">
+  <div class="block__aside"><h2 class="label" id="conf">Conferences</h2></div>
+  <div class="prose">
+    <ul>
+      <li><strong>Meetups Speaker:</strong> Participated as a speaker in various online conferences and meetups such as the Microsoft Reactor of London and Google Developers Group (Zurich).</li>
+      <li><strong>Open Data Science Conference 2020 (Europe):</strong> Took part at the 2020 Open Data Science Conference as a team member of the SAS UK booth, in order to showcase the latest advancements of the SAS Viya data analytics platform.</li>
+      <li><strong>Mobile World Congress 2019:</strong> Attended the 2019 Mobile World Congress in Los Angeles (USA) as press member to find out how upcoming 5G technologies can be used to enhance AI powered applications.</li>
+    </ul>
+  </div>
+</section>
 
-</style>
+<section class="block block__grid" aria-labelledby="awards">
+  <div class="block__aside"><h2 class="label" id="awards">Awards &amp; Scholarships</h2></div>
+  <div class="prose">
+    <ul>
+      <li><strong>Nova111 List (2025):</strong> Selected as one of the <a href="https://www.novatalent.com/111-list/the-nova-111-list-uk-2026" target="_blank" rel="noopener">top 111 young talents in the UK</a> by Nova Talent.</li>
+      <li>Awarded various technical cloud certifications on platforms such as <a href="https://www.credly.com/users/pier-paolo-ippolito/badges" target="_blank" rel="noopener">Credly</a>, <a href="https://docs.microsoft.com/en-us/users/pier-paolo-ippolito/" target="_blank" rel="noopener">Microsoft Learn</a>, <a href="https://www.coursera.org/account/accomplishments/specialization/3LZ7B94W5C63" target="_blank" rel="noopener">Coursera</a> and <a href="https://google.qwiklabs.com/public_profiles/e1c7f8ed-a728-4b46-a297-ad490469373a" target="_blank" rel="noopener">Google Cloud Training</a>.</li>
+      <li>Hursley Prize for Outstanding Computer Science Project 2018/19 (Dissertation: 89%).</li>
+      <li>Electronics and Computer Science 2016 Excellence Scholarship - monetary award for exceeding university requirements.</li>
+    </ul>
+  </div>
+</section>
 
-<!-- <link rel="stylesheet" href="/assets/css/timeliner.css" type="text/css" media="screen">
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.1/jquery.min.js"></script>
-<script type="text/javascript" src="/assets/js/timeliner.js"></script>
+<section class="block block__grid" aria-labelledby="community">
+  <div class="block__aside"><h2 class="label" id="community">Communities &amp; Open Source</h2></div>
+  <div class="prose">
+    <ul>
+      <li><strong>AWS Community Builders (2021-2024):</strong> Enrolled in the AWS Community Builders program as a Data Specialist, creating AWS enablement material and providing feedback on new AWS features.</li>
+    </ul>
+    <p><img src="{{ '/assets/img/AWScommbuild.png' | relative_url }}" alt="AWS Community Builders" loading="lazy" decoding="async" class="about-badge"></p>
+    <ul>
+      <li><strong>Open Source Contributions (2018-Present):</strong> Worked on various open source projects using programming languages such as Python and R (more than 350 followers on GitHub). Some of my most interesting projects regarding topics such as Computational Finance and Reinforcement Learning are currently available in my <a href="https://github.com/pierpaolo28/Artificial-Intelligence-Projects" target="_blank" rel="noopener">Artificial Intelligence Projects GitHub repository</a>.</li>
+      <li><strong>Microsoft Student Ambassador (2019-2020):</strong> As part of my Master Degree, I have been a Microsoft ambassador at the University of Southampton. Thanks to this role, I had the opportunity to organise and present Workshops and Hackathons events using Microsoft Azure technologies.</li>
+      <li><strong>Artificial Intelligence Society (2019-2020):</strong> I have been a founding committee member of the University of Southampton Artificial Intelligence Society for which I organised workshops covering topics such as Machine Learning deployment and Natural Language Processing.</li>
+    </ul>
+  </div>
+</section>
 
-<script>
-jQuery(document).ready(function($){
-  $.timeliner({});
-});
-</script> -->
+<section class="block block__grid" aria-labelledby="hack">
+  <div class="block__aside"><h2 class="label" id="hack">Hackathons &amp; Events</h2></div>
+  <div class="prose">
+    <ul>
+      <li>TEDxLondon Volunteer 2021.</li>
+      <li>Google BGN 2019 London Hackathon.</li>
+      <li>Facebook London Hack 2019: First Challenge Winner.</li>
+      <li>Hack The South 2019: Best Hardware Prize Winner.</li>
+      <li>Facebook Analytics Academy 2018.</li>
+      <li>J.P. Morgan: Introduction to Big Data Analytics using Spark and Python 2018 (Spark data-set challenge winner).</li>
+      <li>Microsoft: Deep Learning Data Analysis in Azure Workshop.</li>
+      <li>Maquaire Technology Spotlight 2017.</li>
+      <li>Intel Buzz Workshop London 2017.</li>
+      <li>BMC (Bloomberg Markets Concepts).</li>
+    </ul>
+  </div>
+</section>
 
-## Hi, I am Pier!
+<section class="block block__grid" aria-labelledby="badges">
+  <div class="block__aside"><h2 class="label" id="badges">Key Badges</h2></div>
+  <div>
+    <p class="prose">A more comprehensive list of the different professional certifications I achieved is available at <a href="{{ '/certifications/' | relative_url }}">this link.</a></p>
+    <ul class="badge-grid">
+      <li><a href="https://www.credly.com/badges/e0b35d11-71d6-4bc5-8817-5c06b3ebbda5" target="_blank" rel="noopener" title="Verify: AWS Certified Machine Learning – Specialty"><img src="{{ '/assets/img/badges/aws-ml-specialty.png' | relative_url }}" alt="AWS Certified Machine Learning – Specialty" loading="lazy" decoding="async" width="277" height="320"></a></li>
+      <li><a href="https://www.credly.com/badges/22878546-d0e8-4533-af07-ecef14497bff" target="_blank" rel="noopener" title="Verify: SAS Certified Specialist: Base Programming Using SAS 9.4"><img src="{{ '/assets/img/badges/sas-base-programming.png' | relative_url }}" alt="SAS Certified Specialist: Base Programming Using SAS 9.4" loading="lazy" decoding="async" width="320" height="320"></a></li>
+      <li><a href="https://www.credly.com/badges/313d54ba-11d0-4fb6-8ee6-9c89c845f6eb" target="_blank" rel="noopener" title="Verify: SAS SQL 1: Essentials"><img src="{{ '/assets/img/badges/sas-sql-essentials.png' | relative_url }}" alt="SAS SQL 1: Essentials" loading="lazy" decoding="async" width="320" height="320"></a></li>
+      <li><a href="https://www.credly.com/badges/c12e434f-fc92-45eb-a161-57faf357e49c" target="_blank" rel="noopener" title="Verify: Snowflake Hands On Essentials – Data Engineering"><img src="{{ '/assets/img/badges/snowflake-data-engineering.png' | relative_url }}" alt="Snowflake Hands On Essentials – Data Engineering" loading="lazy" decoding="async" width="320" height="263"></a></li>
+      <li><a href="https://www.credly.com/badges/604ad224-6c5b-4596-9c48-9491ea2e4931" target="_blank" rel="noopener" title="Verify: Snowflake Hands On Essentials – Data Warehouse"><img src="{{ '/assets/img/badges/snowflake-data-warehouse.png' | relative_url }}" alt="Snowflake Hands On Essentials – Data Warehouse" loading="lazy" decoding="async" width="320" height="263"></a></li>
+      <li><img src="{{ '/assets/img/badges/azure-data-scientist-associate.png' | relative_url }}" alt="Microsoft Certified: Azure Data Scientist Associate" loading="lazy" decoding="async" width="310" height="320"></li>
+      <li><img src="{{ '/assets/img/badges/azure-data-fundamentals.png' | relative_url }}" alt="Microsoft Certified: Azure Data Fundamentals" loading="lazy" decoding="async" width="310" height="320"></li>
+      <li><img src="{{ '/assets/img/badges/azure-fundamentals.png' | relative_url }}" alt="Microsoft Certified: Azure Fundamentals" loading="lazy" decoding="async" width="310" height="320"></li>
+      <li><img src="{{ '/assets/img/badges/power-platform-fundamentals.png' | relative_url }}" alt="Microsoft Certified: Power Platform Fundamentals" loading="lazy" decoding="async" width="309" height="320"></li>
+      <li><a href="https://www.credential.net/51982842" target="_blank" rel="noopener" title="Verify: Databricks Lakehouse Fundamentals"><img src="{{ '/assets/img/badges/databricks-lakehouse-fundamentals.png' | relative_url }}" alt="Databricks Lakehouse Fundamentals" loading="lazy" decoding="async" width="138" height="154"></a></li>
+      <li><a href="https://www.credential.net/61141707" target="_blank" rel="noopener" title="Verify: Databricks Certified Data Engineer Associate"><img src="{{ '/assets/img/badges/databricks-data-engineer-associate.png' | relative_url }}" alt="Databricks Certified Data Engineer Associate" loading="lazy" decoding="async" width="138" height="184"></a></li>
+      <li><a href="https://www.credential.net/78116744" target="_blank" rel="noopener" title="Verify: Databricks Generative AI Fundamentals"><img src="{{ '/assets/img/badges/databricks-generative-ai-fundamentals.png' | relative_url }}" alt="Databricks Generative AI Fundamentals" loading="lazy" decoding="async" width="166" height="185"></a></li>
+      <li><a href="https://www.credential.net/65205051" target="_blank" rel="noopener" title="Verify: dbt Fundamentals"><img src="{{ '/assets/img/badges/dbt-fundamentals.png' | relative_url }}" alt="dbt Fundamentals" loading="lazy" decoding="async" width="137" height="184"></a></li>
+    </ul>
+  </div>
+</section>
 
-![](/assets/img/posts/timeline.gif)
+<section class="block block__grid" aria-labelledby="skills">
+  <div class="block__aside"><h2 class="label" id="skills">Skills</h2></div>
+  <ul class="skills">
+    <li><span>Python</span><meter min="0" max="100" value="90">90%</meter><span class="skills__v">90%</span></li>
+    <li><span>Cloud Computing</span><meter min="0" max="100" value="80">80%</meter><span class="skills__v">80%</span></li>
+    <li><span>SQL</span><meter min="0" max="100" value="80">80%</meter><span class="skills__v">80%</span></li>
+    <li><span>R Programming</span><meter min="0" max="100" value="80">80%</meter><span class="skills__v">80%</span></li>
+    <li><span>Robotic Process Automation (e.g. UIPath)</span><meter min="0" max="100" value="70">70%</meter><span class="skills__v">70%</span></li>
+    <li><span>Git</span><meter min="0" max="100" value="70">70%</meter><span class="skills__v">70%</span></li>
+    <li><span>Web Development (HTML, CSS, Javascript)</span><meter min="0" max="100" value="70">70%</meter><span class="skills__v">70%</span></li>
+  </ul>
+</section>
 
-## Biography
-Staff Forward Deployed Product Manager at Google, Angel Investor and INSEAD Alumni with an interest in research areas such as Data Science, Machine Learning and Product Development. Aside from my work activities, I am a technical writer/editor for publications such as Towards Data Science. Additional information about the various services I provide, can be found at [this link.](/services/)
+<section class="block block__grid" aria-labelledby="license">
+  <div class="block__aside"><h2 class="label" id="license">License</h2></div>
+  <div class="prose legal">
+    <p>This website is distributed under the <a href="https://choosealicense.com/licenses/mit/" target="_blank" rel="noopener">MIT license</a>.</p>
+    <p>This is a personal website. Any views or opinions represented in this website are personal and belong solely to the website owner and do not represent those of people, institutions or organizations that the owner may or may not be associated with in professional or personal capacity, unless explicitly stated. Any views or opinions are not intended to malign any religion, ethnic group, club, organization, company, or individual.</p>
+    <p>All content provided on this website is for informational purposes only. The owner of this website makes no representations as to the accuracy or completeness of any information on this site or found by following any link on this site. The owner will not be liable for any errors or omissions in this information nor for the availability of this information. The owner will not be liable for any losses, injuries, or damages from the display or use of this information.</p>
+    <p>This website disclaimer is subject to change at anytime.</p>
+  </div>
+</section>
 
-If you are interested in finding out more about my background and latest activities, feel free to follow me on [LinkedIn](https://www.linkedin.com/comm/mynetwork/discovery-see-all?usecase=PEOPLE_FOLLOWS&followMember=pierpaolo28){:target="_blank"} or contact me using the form on the [contacts page.](/contact/)
-
-
-<style>
-  .libutton {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 7px;
-    text-align: center;
-    outline: none;
-    text-decoration: none !important;
-    color: #ffffff !important;
-    width: 200px;
-    height: 32px;
-    border-radius: 16px;
-    background-color: #0A66C2;
-    font-family: "SF Pro Text", Helvetica, sans-serif;
-  }
-</style>
-<a class="libutton" href="https://www.linkedin.com/comm/mynetwork/discovery-see-all?usecase=PEOPLE_FOLLOWS&followMember=pierpaolo28" target="_blank">Follow on LinkedIn</a>
-
-<!-- <div id="timeline" class="timeline-container">
-        <div class="timeline-wrapper">
-                <h2 class="timeline-time">2020</h2>
-
-                <dl class="timeline-series">
-
-                        <dt class="timeline-event" id="event01"><a>SAS Institute (Data Scientist)</a></dt>
-                        <dd class="timeline-event-content" id="event01EX">
-                                <p>Effectively working in the pre-sales division in order to help SAS customers solving various data-driven challenges using Cloud-based technologies (e.g. SAS Viya, Microsoft Azure) and MLOps processes. SAS is a leader in data analytics with more than 40 years of experience and representing about 92% of the US Fortune 100 companies.</p>
-                        </dd>
-
-                        <dt class="timeline-event" id="event02"><a>MSc Artificial Intelligence (University of Southampton)</a></dt>
-                        <dd class="timeline-event-content" id="event02EX">
-                                <p>Distinction (86%). Artificial Intelligence Society Committee member and Microsoft Student Partner.</p>
-                        </dd>
-
-                </dl>
-        </div>
-        <div class="timeline-wrapper">
-                <h2 class="timeline-time">2019</h2>
-
-                <dl class="timeline-series">
-
-                 <dt class="timeline-event" id="event03"><a>Digital-Dandelion (Research Data Scientist)</a></dt>
-                 <dd class="timeline-event-content" id="event03EX">
-                        <p>Collaborated with a variety of business clients in sectors such as finance and e-commerce. In each project, I worked with clients to plan and deliver specialized data solutions. This role has developed my ability to work to a deadline to produce an excellent product, utilizing technologies such as Google Cloud APIs, A/B testing and version control tools (e.g. Git).</p>
-                  </dd>
-
-                  <dt class="timeline-event" id="event04"><a>ION Group (Software Engineer Intern)</a></dt>
-                  <dd class="timeline-event-content" id="event04EX">
-                          <p>Improved ION’s Fidessa online framework working in the Financial Derivatives Automation Team. This role involved working on the client-side using Javascript, and on the server-side using SQL. Throughout this experience, I attended daily Scrum meetings with the rest of the team in order to ensure the best division of workloads and punctual delivery.</p>
-                  </dd>
-
-                  <dt class="timeline-event" id="event05"><a>BEng Electronic Engineering (University of Southampton)</a></dt>
-                  <dd class="timeline-event-content" id="event05EX">
-                          <p>Graduated with First-Class Honours Degree (78.68%).</p>
-                  </dd>
-
-                  <dt class="timeline-event" id="event06"><a>Documation Software LTD (Software Engineer Intern)</a></dt>
-                  <dd class="timeline-event-content" id="event06EX">
-                          <p>Created and implemented two programs using UIPath as a Robotic Process Automation tool to automate supplier’s registration and creation of invoices into financial systems (Sage 50). The two developed programs have then been successfully deployed to production and used by Documation and its customers. Their application has been proved to speed up processes up to three times.</p>
-                  </dd>
-
-                </dl>
-        </div>
-
-        <div class="timeline-wrapper">
-                <h2 class="timeline-time">2018</h2>
-
-                <dl class="timeline-series">
-
-                  <dt class="timeline-event" id="event07"><a>University of Southampton (ECS Research Intern)</a></dt>
-                  <dd class="timeline-event-content" id="event07EX">
-                          <p>Designed the chip and board layout for a monolithic quantum dot enhanced micro‐display demonstrator device (Micro-LED). This project was carried out in collaboration with a University in Hong Kong to research how to improve the efficiency of next-generation Micro-LED displays.</p>
-                  </dd>
-                  <dt class="timeline-event" id="event08"><a>Barclays (Technology Spring Intern)</a></dt>
-                  <dd class="timeline-event-content" id="event08EX">
-                          <p>Attended an Insight Program for Barclays in Glasgow during which I had shadowing sessions for both roles of Developer and Business Analyst. Thanks to this experience I gained a greater understanding of the financial market and of the increasing impact technology is going to have in this environment (e.g. AI, Big Data and APIs).</p>
-                  </dd>
-
-                </dl>
-        </div>
-
-    <br class="clear">
-</div> -->
-
-## Product Management
-- Agents CLI in Agent Platform: Spearheaded the product strategy and announcement of the Agents CLI at Google Cloud Next 2026. This tool provides an end-to-end workflow from creation to production in a single CLI for building agents on the Gemini Enterprise Agent Platform. Browse the [Agents CLI on GitHub](https://github.com/google/agents-cli).
-- Google ADK Dev Skills: Product Manager behind the Google launch of "[ADK Dev Skills](https://adk.dev/tutorials/coding-with-ai/#adk-dev-skills)". ADK provides a set of development skills that cover APIs, coding patterns, deployment, and evaluation. Browse the [ADK Dev Skills on GitHub](https://github.com/google/adk-docs/tree/main/skills).
-
-## Technical Writing
-- Towards Data Science Associate Editor and Writer.
-- Open Data Science, freeCodeCamp, KDNuggets, Changes Unipol and Tech4future Contributor.
-
-## Conferences
-- Meetups Speaker: Participated as a speaker in various online conferences and meetups such as the Microsoft Reactor of London and Google Developers Group (Zurich).
-- Open Data Science Conference 2020 (Europe): Took part at the 2020 Open Data Science Conference as a team member of the SAS UK booth, in order to showcase the latest advancements of the SAS Viya data analytics platform.
-- Mobile World Congress 2019: Attended the 2019 Mobile World Congress in Los Angeles (USA) as press member to find out how upcoming 5G
-technologies can be used to enhance AI powered applications.
-
-## Awards & Scholarships
-- Nova111 List (2025): Selected as one of the [top 111 young talents in the UK](https://www.novatalent.com/111-list/the-nova-111-list-uk-2026){:target="_blank"} by Nova Talent.
-- Awarded various technical cloud certifications on platforms such as [Credly](https://www.credly.com/users/pier-paolo-ippolito/badges){:target="_blank"}, [Microsoft Learn](https://docs.microsoft.com/en-us/users/pier-paolo-ippolito/){:target="_blank"}, [Coursera](https://www.coursera.org/account/accomplishments/specialization/3LZ7B94W5C63){:target="_blank"} and [Google Cloud Training](https://google.qwiklabs.com/public_profiles/e1c7f8ed-a728-4b46-a297-ad490469373a){:target="_blank"}.
-- Hursley Prize for Outstanding Computer Science Project 2018/19 (Dissertation: 89%).
-- Electronics and Computer Science 2016 Excellence Scholarship - monetary award for exceeding university requirements.
-
-## Communities & Open Source
-- **AWS Community Builders (2021-2024):** Enrolled in the AWS Community Builders program as a Data Specialist, creating AWS enablement material and providing feedback on new AWS features.
-<br>
-![](/assets/img/AWScommbuild.png)
-- **Open Source Contributions (2018-Present):** Worked on various open source projects using programming languages such as Python and R (more than 350 followers on GitHub). Some of my most interesting projects regarding topics such as Computational Finance and Reinforcement Learning are currently available in my [Artificial Intelligence Projects GitHub repository](https://github.com/pierpaolo28/Artificial-Intelligence-Projects){:target="_blank"}.
-- **Microsoft Student Ambassador (2019-2020):** As part of my Master Degree, I have been a Microsoft ambassador at the University of Southampton. Thanks to this role, I had the opportunity to organise and present Workshops and Hackathons events using Microsoft Azure technologies.
-- **Artificial Intelligence Society (2019-2020):** I have been a founding committee member of the University of Southampton Artificial Intelligence Society for which I organised workshops covering topics such as Machine Learning deployment and Natural Language Processing.
-
-## Hackathons & Events
-- TEDxLondon Volunteer 2021.
-- Google BGN 2019 London Hackathon.
-- Facebook London Hack 2019: First Challenge Winner.
-- Hack The South 2019: Best Hardware Prize Winner.
-- Facebook Analytics Academy 2018.
-- J.P. Morgan: Introduction to Big Data Analytics using Spark and Python 2018 (Spark data-set challenge winner).
-- Microsoft: Deep Learning Data Analysis in Azure Workshop.
-- Maquaire Technology Spotlight 2017.
-- Intel Buzz Workshop London 2017.
-- BMC (Bloomberg Markets Concepts).
-
-## Key Badges
-A more comprehensive list of the different professional certifications I achieved is available at [this link.](/certifications/)
-
-<div style="display: inline-block;">
-<div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="e0b35d11-71d6-4bc5-8817-5c06b3ebbda5" data-share-badge-host="https://www.credly.com"></div><script type="text/javascript" async src="//cdn.credly.com/assets/utilities/embed.js"></script>
-<div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="22878546-d0e8-4533-af07-ecef14497bff" data-share-badge-host="https://www.credly.com"></div><script type="text/javascript" async src="//cdn.credly.com/assets/utilities/embed.js"></script>
-<div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="313d54ba-11d0-4fb6-8ee6-9c89c845f6eb" data-share-badge-host="https://www.youracclaim.com"></div><script type="text/javascript" async src="//cdn.youracclaim.com/assets/utilities/embed.js"></script>
-<div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="c12e434f-fc92-45eb-a161-57faf357e49c" data-share-badge-host="https://www.credly.com"></div><script type="text/javascript" async src="//cdn.credly.com/assets/utilities/embed.js"></script>
-<div data-iframe-width="150" data-iframe-height="270" data-share-badge-id="604ad224-6c5b-4596-9c48-9491ea2e4931" data-share-badge-host="https://www.credly.com"></div><script type="text/javascript" async src="//cdn.credly.com/assets/utilities/embed.js"></script>
-<img 
-  src="/assets/img/microsoft-certified-azure-data-scientist-associate.png" 
-  style="max-width: 100%; max-height: 100%; width: 200px; height: 270px; object-fit: contain;">
-<img 
-  src="/assets/img/microsoft-certified-azure-data-fundamentals.png" 
-  style="max-width: 100%; max-height: 100%; width: 200px; height: 270px; object-fit: contain;">
-<img 
-  src="/assets/img/microsoft-certified-azure-fundamentals.png" 
-  style="max-width: 100%; max-height: 100%; width: 200px; height: 270px; object-fit: contain;">
-<img 
-  src="/assets/img/microsoft-certified-power-platform-fundamentals.png" 
-  style="max-width: 100%; max-height: 100%; width: 200px; height: 270px; object-fit: contain;">
-<iframe
-  src="https://api.accredible.com/v1/frontend/credential_website_embed_image/badge/51982842"
-  width="200"
-  height="270"
-  frameborder="0">
-</iframe>
-<iframe
-  src="https://api.accredible.com/v1/frontend/credential_website_embed_image/badge/61141707"
-  width="200"
-  height="270"
-  frameborder="0">
-</iframe>
-<iframe
-  src="https://api.accredible.com/v1/frontend/credential_website_embed_image/badge/78116744"
-  width="200"
-  height="270"
-  frameborder="0">
-</iframe>
-<iframe
-  src="https://api.accredible.com/v1/frontend/credential_website_embed_image/badge/63840866"
-  width="200"
-  height="270"
-  frameborder="0">
-</iframe>
-<iframe
-  src="https://api.accredible.com/v1/frontend/credential_website_embed_image/badge/65205051"
-  width="200"
-  height="270"
-  frameborder="0">
-</iframe>
 </div>
-
-## Skills
-- Python
-<div id="myProgress">
-  <div id="myBar">90%</div>
-</div>
-- Cloud Computing
-<div id="myProgress">
-  <div id="myBar4">80%</div>
-</div>
-- SQL
-<div id="myProgress">
-  <div id="myBar4">80%</div>
-</div>
-- R Programming
-<div id="myProgress">
-  <div id="myBar4">80%</div>
-</div>
-- Robotic Process Automation (e.g. UIPath)
-<div id="myProgress">
-  <div id="myBar2">70%</div>
-</div>
-- Git
-<div id="myProgress">
-  <div id="myBar2">70%</div>
-</div>
-- Web Development (HTML, CSS, Javascript)
-<div id="myProgress">
-  <div id="myBar2">70%</div>
-</div>
-
-## License
-
-This website is distributed under the [MIT license](https://choosealicense.com/licenses/mit/){:target="_blank"}.
-
-This is a personal website. Any views or opinions represented in this website are personal and belong solely to the website owner and do not represent those of people, institutions or organizations that the owner may or may not be associated with in professional or personal capacity, unless explicitly stated. Any views or opinions are not intended to malign any religion, ethnic group, club, organization, company, or individual.
-
-All content provided on this website is for informational purposes only. The owner of this website makes no representations as to the accuracy or completeness of any information on this site or found by following any link on this site. The owner will not be liable for any errors or omissions in this information nor for the availability of this information. The owner will not be liable for any losses, injuries, or damages from the display or use of this information.
-
-This website disclaimer is subject to change at anytime.

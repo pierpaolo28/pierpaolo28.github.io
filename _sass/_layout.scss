@@ -1,0 +1,129 @@
+// Page scaffolding: containers, the editorial content grid, sections.
+
+.container {
+  width: min(100% - 2 * var(--gutter), var(--max));
+  margin-inline: auto;
+}
+.container--wide { width: min(100% - 2 * var(--gutter), var(--wide)); margin-inline: auto; }
+.container--text { width: min(100% - 2 * var(--gutter), var(--content)); margin-inline: auto; }
+
+// Content grid with named lines: children sit in "content" by default and can
+// break out to "wide" or "full".
+.flow-grid {
+  display: grid;
+  grid-template-columns:
+    [full-start] minmax(var(--gutter), 1fr)
+    [wide-start] minmax(0, calc((var(--wide) - var(--content)) / 2))
+    [content-start] min(var(--content), 100% - 2 * var(--gutter))
+    [content-end] minmax(0, calc((var(--wide) - var(--content)) / 2))
+    [wide-end] minmax(var(--gutter), 1fr) [full-end];
+}
+.flow-grid > * { grid-column: content; }
+.flow-grid > .is-wide { grid-column: wide; }
+.flow-grid > .is-full { grid-column: full; }
+
+.section {
+  position: relative;
+  padding-block: var(--sp-9);
+  background: var(--bg);
+  color: var(--fg-2);
+}
+.section--tight { padding-block: var(--sp-8); }
+.section + .section:not([data-palette]) { padding-top: 0; }
+.section[data-palette] + .section { padding-top: var(--sp-9); }
+
+// When JS drives palette crossfades, sections go transparent and the body
+// colour animates instead. Without JS each section paints itself.
+.has-palette-fade main > [data-palette] {
+  --bg: inherit; --bg-2: inherit; --fg: inherit; --fg-2: inherit; --fg-3: inherit;
+  --line: inherit; --accent: inherit; --on-accent: inherit;
+  --c-cat-ds: inherit; --c-cat-ml: inherit; --c-cat-genai: inherit; --c-cat-other: inherit;
+  background: transparent;
+}
+.has-palette-fade main > .section { background: transparent; }
+
+.section-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--sp-4) var(--sp-6);
+  padding-bottom: var(--sp-5);
+  margin-bottom: var(--sp-6);
+  border-bottom: 1px solid var(--line);
+}
+.section-head__title {
+  font-size: var(--step-3);
+  max-width: 22ch;
+}
+.section-head .label { grid-column: 1 / -1; }
+@media (max-width: 40rem) {
+  .section-head { grid-template-columns: 1fr; }
+}
+
+.page-head {
+  padding-top: var(--sp-8);
+  padding-bottom: var(--sp-7);
+}
+.page-head__title {
+  font-size: var(--step-5);
+  max-width: 16ch;
+  margin-top: var(--sp-4);
+}
+.page-head__dek {
+  margin-top: var(--sp-5);
+  font-size: var(--step-1);
+  line-height: 1.45;
+  color: var(--fg-2);
+  max-width: 38ch;
+}
+.page-head__meta { margin-top: var(--sp-5); }
+
+.two-col {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--sp-7);
+}
+@media (min-width: 60rem) {
+  .two-col { grid-template-columns: minmax(12rem, 1fr) minmax(0, 2.4fr); gap: var(--sp-8); }
+  .two-col__aside { position: sticky; top: calc(var(--header-h) + var(--sp-6)); align-self: start; }
+}
+
+// Utilities
+.label {
+  font-family: var(--mono);
+  font-size: var(--step--2);
+  font-weight: 500;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--fg-3);
+  line-height: 1.4;
+}
+.label--accent { color: var(--accent); }
+.meta {
+  font-family: var(--mono);
+  font-size: var(--step--1);
+  color: var(--fg-3);
+  line-height: 1.5;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.9em;
+}
+.meta > * + *::before {
+  content: "/";
+  margin-right: 0.9em;
+  color: var(--line);
+}
+.lead {
+  font-size: var(--step-1);
+  line-height: 1.5;
+  color: var(--fg);
+}
+.measure { max-width: var(--content); }
+.sr-only {
+  position: absolute !important;
+  width: 1px !important; height: 1px !important;
+  padding: 0 !important; margin: -1px !important;
+  overflow: hidden !important; clip: rect(0 0 0 0) !important;
+  white-space: nowrap !important; border: 0 !important;
+}
+.no-js .js-only { display: none !important; }

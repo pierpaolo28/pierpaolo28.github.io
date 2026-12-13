@@ -1,158 +1,279 @@
 ---
-layout: compress
+layout: default
+body_class: page-home
 ---
-<!DOCTYPE html>
-<html lang="{{ page.lang | default: site.lang | default: "en-US" }}">
+{%- assign a = site.data.archive -%}
+{%- assign g = site.data.github -%}
+{%- assign latest = site.posts | slice: 0, 6 -%}
+{%- assign lead = latest.first -%}
 
-{% include head.html %}
+<article class="story" data-story aria-labelledby="story-title">
+  <header class="story__step story__cover" data-step="intro">
+      <p class="label">Data Science · Machine Learning · Product Development</p>
+      <h1 class="story__title" id="story-title">Pier Paolo Ippolito</h1>
+      <p class="story__dek">Staff Forward Deployed Product Manager at Google, Angel Investor and INSEAD Alumni with an interest in research areas such as Data Science, Machine Learning and Product Development.</p>
+      <dl class="story__facts">
+        <div><dt>Essays</dt><dd>{{ a.total }}</dd></div>
+        <div><dt>Tips</dt><dd>{{ a.tips_total }}</dd></div>
+        <div><dt>Views</dt><dd>1.5M+</dd></div>
+        {%- if g %}
+        <div><dt>GitHub stars</dt><dd>{{ g.stars | compact }}</dd></div>
+        {%- endif %}
+      </dl>
+      <a class="story__cue js-only" href="#story-1"><span>Scroll through the archive</span></a>
+    </header>
 
-<body class="site">
-
-  {% if site.google_tag_manager %}
-
-  <!-- Google Tag Manager (noscript) -->
-  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{ site.google_tag_manager }}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-  <!-- End Google Tag Manager (noscript) -->
-
-  {% endif %}
-
-  {% include header.html %}
-
-  <div class="hero lazyload" data-bg="{{ site.baseurl }}/assets/img/{{ site.hero_img }}">
-    <div class="hero__wrap">
-      <h1 class="hero__title">{{ site.title | escape }}</h1>
-      <p class="hero__meta">{{ site.tagline }}</p>
-
-      <div id="content-desktop">
-        <br>
-        <section class="subscribe" className=" inline-block">
-          <!-- Begin Mailchimp Signup Form -->
-          <div class="container">
-          <form action="https://github.us3.list-manage.com/subscribe/post?u=ef500ef45f8aed2f720046461&amp;id=f27cd55314&amp;f_id=00774ae2f0" method="post" id="mc-embedded-subscribe-form" name="mc-embedded-subscribe-form" class="validate" target="_blank" novalidate>
-          <div class="form-row justify-content-center">
-            <div class="col-auto">
-          	<input type="email" value="" name="EMAIL" id="mce-EMAIL" class="required email" placeholder="Join 200+ engineers in the Data Blog Newsletter by entering your email">
-            </div>
-          <div class="col-auto">
-              <button type="submit" value="Subscribe" onClick={subscribeClick} name="subscribe" id="mc-embedded-subscribe" class="button">Subscribe</button>
-          </div>
-          </div>
-          </form>
-          </div>
-          <script type='text/javascript' src='//s3.amazonaws.com/downloads.mailchimp.com/js/mc-validate.js'></script><script type='text/javascript'>(function($) {window.fnames = new Array(); window.ftypes = new Array();fnames[0]='EMAIL';ftypes[0]='email';fnames[1]='FNAME';ftypes[1]='text';}(jQuery));var $mcj = jQuery.noConflict(true);</script>
-          <!--End mc_embed_signup-->
-        </section>
+  <div class="story__stage">
+    <figure class="chart" data-chart>
+      <div class="chart__plot" data-chart-plot>
+        <svg class="chart__svg" data-chart-svg aria-hidden="true" focusable="false"></svg>
+        <div class="chart__tip" data-chart-tip hidden></div>
+        {%- if g %}
+        <div class="chart__stat" aria-hidden="true">
+          {%- assign g_total = g.total | approx %}
+          <p class="chart__stat-num" data-count-to="{{ g_total | remove: ',' | remove: '+' }}" data-count-suffix="{% if g_total contains '+' %}+{% endif %}">{{ g_total }}</p>
+          <p class="chart__stat-cap">GitHub contributions since {{ g.first_year }}</p>
+          <dl class="chart__stat-row">
+            <div><dt>Busiest year</dt><dd>{{ g.peak_year }} · {{ g.peak_count | approx }}</dd></div>
+            <div><dt>Stars</dt><dd>{{ g.stars | compact }}</dd></div>
+            <div><dt>Public repos</dt><dd>{{ g.public_repos }}</dd></div>
+          </dl>
+        </div>
+        {%- endif %}
       </div>
-
-    </div>
+      <figcaption class="chart__legend" data-chart-legend>
+        <span class="chart__key" data-key="ds"><i></i>Data science</span>
+        <span class="chart__key" data-key="ml"><i></i>Machine learning</span>
+        <span class="chart__key" data-key="genai"><i></i>Generative AI</span>
+        <span class="chart__key" data-key="other"><i></i>Other</span>
+        <span class="chart__key chart__key--tip" data-key="tip"><i></i>Tips</span>
+        {%- if g %}<span class="chart__key chart__key--code" data-key="code"><i></i><span data-chart-unit-label>GitHub contributions</span></span>{% endif %}
+      </figcaption>
+    </figure>
+    <script type="application/json" data-chart-data>{{ a | jsonify }}</script>
+    {%- if g %}<script type="application/json" data-chart-github>{{ g | jsonify }}</script>{% endif %}
   </div>
 
-  <main class="site__content">
-    <section class="blog">
-      <div class="container">
-        <div class="post-list" itemscope="" itemtype="http://schema.org/Blog">
-          {% assign sorted = site.sections | reverse %}
-          {% for post in sorted %}
-          {% include card_intro.html %}
-          {% endfor %}
-          {{ content }}
+  <div class="story__steps">
 
-        </div>
+    <section class="story__step" id="story-1" data-step="dots" aria-label="The archive">
+      <div class="story__card">
+        <p class="label">The archive</p>
+        <p class="story__text">Each dot is one of the {{ a.total }} essays published here since {{ a.first_year }}.</p>
+        <p class="story__hint js-only">Point at a dot to see its title.</p>
       </div>
     </section>
-  </main>
 
-  {% include footer.html %}
+    <section class="story__step" data-step="years" aria-label="Essays per year">
+      <div class="story__card">
+        <p class="label">By year</p>
+        <p class="story__text">{{ a.peak_count }} of them were written in {{ a.peak_year }}, the busiest year so far.</p>
+      </div>
+    </section>
 
-</body>
+    <section class="story__step" data-step="topics" aria-label="Essays by topic">
+      <div class="story__card">
+        <p class="label">By topic</p>
+        <p class="story__text">Until {{ a.before_genai_year }}, {{ a.before_genai_dsml }} of {{ a.before_genai_total }} essays were about <span class="hl hl--ds">data science</span> or <span class="hl hl--ml">machine learning</span>.</p>
+      </div>
+    </section>
 
-<!-- <script src="https://unpkg.com/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js"></script>
+    <section class="story__step" data-step="genai" aria-label="Generative AI">
+      <div class="story__card">
+        <p class="label">Since {{ a.first_genai_year }}</p>
+        <p class="story__text">The first essay on <span class="hl hl--genai">generative AI</span> arrived in {{ a.first_genai_year }}. Since {{ a.recent_from }}, {{ a.recent_genai }} of {{ a.recent_total }} have been about it.</p>
+      </div>
+    </section>
+
+    <section class="story__step" data-step="tips" aria-label="Tips">
+      <div class="story__card">
+        <p class="label">Shorter notes</p>
+        <p class="story__text">Alongside the essays sit {{ a.tips_total }} shorter <span class="hl hl--tip">tips</span>.</p>
+        <p class="story__links"><a class="arrow-link" href="{{ '/blog/' | relative_url }}">Browse all essays</a> <a class="arrow-link" href="{{ '/blog/tips.html' | relative_url }}">Browse tips</a></p>
+      </div>
+    </section>
+    {%- if g %}
+
+    <section class="story__step" data-step="code" aria-label="Code on GitHub">
+      <div class="story__card">
+        <p class="label">The code</p>
+        <p class="story__text">Beyond the writing, <span class="hl hl--code">the code</span>: {{ g.total | approx }} contributions on GitHub.</p>
+        <p class="story__links"><a class="arrow-link" href="{{ g.url }}" rel="me noopener" target="_blank">GitHub profile</a> <a class="arrow-link" href="{{ '/work.html' | relative_url }}">Selected projects</a></p>
+      </div>
+    </section>
+    {%- endif %}
+  </div>
+
+  <div class="sr-only"><table>
+    <caption>Essays published per year, by topic</caption>
+    <thead><tr><th scope="col">Year</th><th scope="col">Data science</th><th scope="col">Machine learning</th><th scope="col">Generative AI</th><th scope="col">Other</th><th scope="col">Total</th></tr></thead>
+    <tbody>
+      {%- for y in a.years %}
+      <tr><th scope="row">{{ y.year }}</th><td>{{ y.buckets.ds }}</td><td>{{ y.buckets.ml }}</td><td>{{ y.buckets.genai }}</td><td>{{ y.buckets.other }}</td><td>{{ y.count }}</td></tr>
+      {%- endfor %}
+    </tbody>
+  </table>
+  {%- if g %}
+  <table>
+    <caption>GitHub contributions per year</caption>
+    <thead><tr><th scope="col">Year</th><th scope="col">Contributions</th></tr></thead>
+    <tbody>
+      {%- for y in g.years %}
+      <tr><th scope="row">{{ y.year }}</th><td>{{ y.contributions }}</td></tr>
+      {%- endfor %}
+    </tbody>
+  </table>
+  {%- endif %}</div>
+</article>
+
+<section class="section" id="latest" aria-labelledby="latest-title">
+  <div class="container">
+    <header class="section-head">
+      <p class="label">Writing</p>
+      <h2 class="section-head__title" id="latest-title">Latest writing</h2>
+      <a class="arrow-link" href="{{ '/blog/' | relative_url }}">All {{ site.posts.size }} essays</a>
+    </header>
+
+    <a class="feature" href="{{ lead.url | relative_url }}">
+      {%- if lead.cover %}
+      <div class="feature__media">
+        <img src="{{ lead.cover.src }}" alt="{{ lead.cover.alt | strip_html | escape }}" loading="lazy" decoding="async">
+      </div>
+      {%- endif %}
+      <div class="feature__body">
+        <p class="meta"><time datetime="{{ lead.date | date_to_xmlschema }}">{{ lead.date | date: '%-d %B %Y' }}</time><span>{{ lead.reading_minutes }} min read</span>{% if lead.categories.first %}<span>{{ lead.categories.first }}</span>{% endif %}</p>
+        <h3 class="feature__title">{{ lead.title }}</h3>
+        {%- assign lead_dek = lead.dek | default: lead.description -%}
+        {%- if lead_dek %}<p class="feature__dek">{{ lead_dek }}</p>{% endif %}
+        <span class="arrow-link" aria-hidden="true">Read the essay</span>
+      </div>
+    </a>
+
+    <ul class="index-list index-list--after-feature">
+      {%- for post in latest offset: 1 %}
+      <li>
+        <a class="index-row" href="{{ post.url | relative_url }}">
+          <time class="index-row__date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %Y' }}</time>
+          <span class="index-row__title"><span>{{ post.title }}</span></span>
+          <span class="index-row__kind">{{ post.categories.first }}</span>
+        </a>
+      </li>
+      {%- endfor %}
+    </ul>
+    <p class="section-note">Personal research blog containing some of my favourite articles published for publications such as Towards Data Science and KDNuggets.</p>
+  </div>
+</section>
+
+<section class="section" data-palette="night" aria-labelledby="tips-title">
+  <div class="container">
+    <header class="section-head">
+      <p class="label">Tips</p>
+      <h2 class="section-head__title" id="tips-title">Recent tips</h2>
+      <a class="arrow-link" href="{{ '/blog/tips.html' | relative_url }}">All {{ site.tips.size }} tips</a>
+    </header>
+    {%- assign tips = site.tips | sort: 'date' | reverse | slice: 0, 6 %}
+    <ul class="index-list">
+      {%- for tip in tips %}
+      <li>
+        <a class="index-row" href="{{ tip.url | relative_url }}">
+          <time class="index-row__date" datetime="{{ tip.date | date_to_xmlschema }}">{{ tip.date | date: '%b %Y' }}</time>
+          <span class="index-row__title"><span>{{ tip.title }}</span></span>
+          <span class="index-row__kind">{{ tip.reading_minutes }} min</span>
+        </a>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="projects-title">
+  <div class="container">
+    <header class="section-head">
+      <p class="label">Projects</p>
+      <h2 class="section-head__title" id="projects-title">Selected projects</h2>
+      <a class="arrow-link" href="{{ '/work.html' | relative_url }}">All {{ site.work.size }} projects</a>
+    </header>
+    <p class="section-intro">Collection of some of my open-source projects realised and deployed during the last few years.</p>
+    {%- assign projects = site.work | where_exp: "p", "p.featured-img" | sort: 'date' | reverse | slice: 0, 6 %}
+    <ul class="tile-grid tile-grid--3" role="list">
+      {%- for p in projects %}
+      <li>
+        <a class="tile" href="{{ p.url | relative_url }}">
+          <div class="tile__media">{% include project-img.html name=p.featured-img type=p.img-type alt="" %}</div>
+          <div class="tile__caption">
+            <span class="tile__title">{{ p.title }}</span>
+            {%- if p.summary %}<span class="tile__desc">{{ p.summary }}</span>{% endif %}
+            <span class="tile__meta">{{ p.date | date: '%Y' }}{% if p.tags %} · {{ p.tags | join: ', ' }}{% endif %}</span>
+          </div>
+        </a>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section" data-palette="sunk" aria-labelledby="pubs-title">
+  <div class="container">
+    <header class="section-head">
+      <p class="label">Publications &amp; Talks</p>
+      <h2 class="section-head__title" id="pubs-title">Research, talks and books</h2>
+      <a class="arrow-link" href="{{ '/blog/publications.html' | relative_url }}">Publications &amp; Talks</a>
+    </header>
+    <p class="section-intro">List of published research articles/books, talks and summaries of some of my favourite books!</p>
+    {%- assign pinned = site.publications | where_exp: "p", "p.pinned" | sort: "pinned" -%}
+    {%- assign unpinned = site.publications | where_exp: "p", "p.pinned == nil" | sort: "date" | reverse -%}
+    {%- assign pubs = pinned | concat: unpinned %}
+    <ul class="index-list">
+      {%- for p in pubs %}
+      <li>
+        <a class="index-row" href="{{ p.url | relative_url }}">
+          <time class="index-row__date" datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: '%Y' }}</time>
+          <span class="index-row__title"><span>{{ p.title }}</span></span>
+          <span class="index-row__kind">{% if p.pinned %}Pinned{% elsif p.sticky %}Collection{% else %}Publication{% endif %}</span>
+        </a>
+      </li>
+      {%- endfor %}
+      <li>
+        <a class="index-row" href="{{ '/blog/books.html' | relative_url }}">
+          <span class="index-row__date">{{ site.books.size }} books</span>
+          <span class="index-row__title"><span>My Favourite Books</span></span>
+          <span class="index-row__kind">Notes</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" aria-label="Products and services">
+  <div class="container">
+    <div class="duo">
+      <a class="duo__item" href="{{ '/products/' | relative_url }}">
+        <p class="label">Products</p>
+        <p class="duo__text">Catalogue of free/paid products I helped developing.</p>
+        <span class="arrow-link" aria-hidden="true">Products</span>
+      </a>
+      <a class="duo__item" href="{{ '/services/' | relative_url }}">
+        <p class="label">Services</p>
+        <p class="duo__text">Details about the various professional services I can provide.</p>
+        <span class="arrow-link" aria-hidden="true">Services</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+{%- comment -%} Crisp live chat (restored from the original home page). Loaded only after the first interaction so it never blocks first paint, and only with consent for third-party content. {%- endcomment -%}
 <script>
-  addBackToTop({
-    diameter: 56,
-    backgroundColor: '#313237',
-    textColor: '#fff'
-  })
-</script> -->
-
-<script type="text/javascript"> window.$crisp=[];window.CRISP_WEBSITE_ID="9265911c-3c56-49ed-8f94-110548900d3c";(function(){ d=document;s=d.createElement("script"); s.src="https://client.crisp.chat/l.js"; s.async=1;d.getElementsByTagName("head")[0].appendChild(s);})(); </script>
-
-<!-- Javascript script credits to: https://victordibia.com/blog/add-newsletter-static-site/ -->
-<script>
-  function subscribeClick(e) {
-    e.preventDefault();
-    const email = currentForm.querySelector("#mce-EMAIL").value;
-    const isEmailValid = validateEmail(email);
-
-    const emailError = currentForm.querySelector("#email_error");
-    const subSuccess = currentForm.querySelector("#subscribe_success");
-    const subLoading = currentForm.querySelector("#subscribe_loading");
-    const revueForm = currentForm.querySelector("#mc-embedded-subscribe-form");
-
-    if (isEmailValid) {
-      subLoading.classList.remove("hidden");
-      emailError.classList.add("hidden");
-      setTimeout(() => {
-        subLoading.classList.add("hidden");
-        subSuccess.classList.remove("hidden");
-        revueForm.submit();
-      }, loadDuration);
-    } else {
-      subLoading.classList.remove("hidden");
-      setTimeout(() => {
-        resetViews();
-        emailError.classList.remove("hidden");
-      }, loadDuration);
-    }
-  }
+(() => {
+  const load = () => {
+    if (window.$crisp) return;
+    window.$crisp = []; window.CRISP_WEBSITE_ID = "9265911c-3c56-49ed-8f94-110548900d3c";
+    const s = document.createElement("script"); s.src = "https://client.crisp.chat/l.js"; s.async = true; document.head.appendChild(s);
+  };
+  const evs = ["pointerdown", "keydown", "scroll", "touchstart"];
+  const once = () => { evs.forEach(e => removeEventListener(e, once)); load(); };
+  const arm = () => evs.forEach(e => addEventListener(e, once, { passive: true, once: true }));
+  // Crisp sets cookies: only with consent for third-party content.
+  if (window.ppiConsent && ppiConsent.get("embeds")) arm();
+  else document.addEventListener("ppi:consent", (e) => { if (e.detail.embeds) load(); });
+})();
 </script>
-
-<!-- CSS Style credits to https://codepen.io/baahubali92/pen/OrEjQa -->
-<style>
-  .subscribe input {
-    background: #fff;
-    color: #060c22;
-    border: 0;
-    outline: none;
-    margin: 0;
-    padding: 9px 20px;
-    border-radius: 50px;
-    font-size: 14px;
-  }
-
-  .subscribe button {
-    border: 0;
-    padding: 9px 25px;
-    cursor: pointer;
-    background: #277cea;
-    color: #fff;
-    transition: all 0.3s ease;
-    outline: none;
-    font-size: 14px;
-    border-radius: 50px;
-  }
-
-  .subscribe button:hover {
-    background: #68a4f1;
-  }
-
-  @media only screen and (min-width: 768px) {
-    .subscribe input {
-      min-width: 400px;
-    }
-  }
-
-  #content-desktop {
-    display: block;
-  }
-
-  @media screen and (max-width: 768px) {
-
-    #content-desktop {
-      display: none;
-    }
-
-  }
-</style>
-
-</html>

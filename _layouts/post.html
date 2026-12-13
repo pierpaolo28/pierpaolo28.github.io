@@ -1,141 +1,120 @@
 ---
-layout: compress
+layout: default
+body_class: page-post
 ---
-<!DOCTYPE html>
-<html lang="{{ page.lang | default: site.lang | default: "en-US" }}">
+{%- if page.collection == 'tips' -%}
+  {%- assign kind = 'Tip' -%}{%- assign kind_url = '/blog/tips.html' -%}{%- assign kind_list = 'All tips' -%}
+{%- else -%}
+  {%- assign kind = 'Essay' -%}{%- assign kind_url = '/blog/' -%}{%- assign kind_list = 'All essays' -%}
+{%- endif -%}
+{%- capture toc -%}{% include toc.html html=content sanitize=true h_min=2 h_max=3 %}{%- endcapture -%}
+{%- assign toc_items = toc | split: '<li' | size | minus: 1 -%}
+<div class="progress" aria-hidden="true"><div class="progress__bar" data-progress></div></div>
 
-{% include head.html %}
+<article class="post" data-article itemscope itemtype="https://schema.org/BlogPosting">
+  <header class="post-head flow-grid">
+    <p class="post-head__kicker label"><a href="{{ kind_url | relative_url }}">{{ kind }}</a>{% if page.categories.first %} <span aria-hidden="true">/</span> <a href="{{ '/categories/' | relative_url }}#{{ page.categories.first | slugify }}">{{ page.categories.first }}</a>{% endif %}</p>
+    <h1 class="post-head__title" itemprop="headline">{{ page.title }}</h1>
+    {%- if page.dek %}<p class="post-head__dek">{{ page.dek }}</p>{% endif %}
+    <p class="post-head__meta meta">
+      <span>By {{ site.author.name }}</span>
+      <time datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">{{ page.date | date: '%-d %B %Y' }}</time>
+      <span>{{ page.reading_minutes }} min read</span>
+    </p>
+  </header>
 
-<body class="site">
+  {%- if page.cover %}
+  <figure class="post-cover">
+    <img src="{{ page.cover.src }}" alt="{{ page.cover.alt | strip_html | escape }}" fetchpriority="high" decoding="async">
+    {%- if page.cover.caption %}<figcaption>{{ page.cover.caption }}</figcaption>{% endif %}
+  </figure>
+  {%- endif %}
 
-	{% if site.google_tag_manager %}
+  <div class="post-body">
+    {%- if toc_items >= 3 %}
+    <nav class="toc-side" aria-label="Contents">
+      <div class="toc-side__inner" data-toc>
+        <p class="label">Contents</p>
+        {{ toc }}
+      </div>
+    </nav>
+    {%- endif %}
+    <div class="post-body__text">
+      {%- if toc_items >= 3 %}
+      <details class="toc-inline" data-toc>
+        <summary><span class="label">Contents</span><span class="toc-inline__count">{{ toc_items }} sections</span></summary>
+        {{ toc }}
+      </details>
+      {%- endif %}
+      <div class="prose" itemprop="articleBody">
+        {{ content }}
+      </div>
+    </div>
+  </div>
 
-	<!-- Google Tag Manager (noscript) -->
-	<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{ site.google_tag_manager }}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-	<!-- End Google Tag Manager (noscript) -->
+  <footer class="post-foot container--text">
+    <div class="post-foot__row">
+      <div>
+        <p class="label">Filed under</p>
+        <ul class="tags">
+          {%- for c in page.categories %}<li><a href="{{ '/categories/' | relative_url }}#{{ c | slugify }}">{{ c }}</a></li>{% endfor %}
+          {%- for t in page.tags %}<li><a href="{{ '/tags/' | relative_url }}#{{ t | slugify }}">#{{ t }}</a></li>{% endfor %}
+          {%- if page.categories.size == 0 and page.tags.size == 0 %}<li><a href="{{ kind_url | relative_url }}">{{ kind_list }}</a></li>{% endif %}
+        </ul>
+      </div>
+      <div>
+        <p class="label">Share</p>
+        {% include share.html %}
+      </div>
+    </div>
 
-	{% endif %}
+    <nav class="post-nav" aria-label="More {{ kind | downcase }}s">
+      {%- if page.previous %}
+      <a class="post-nav__link" href="{{ page.previous.url | relative_url }}" rel="prev">
+        <span class="label">Previous</span>
+        <span class="post-nav__title">{{ page.previous.title }}</span>
+      </a>
+      {%- else %}<span></span>{% endif %}
+      {%- if page.next %}
+      <a class="post-nav__link post-nav__link--next" href="{{ page.next.url | relative_url }}" rel="next">
+        <span class="label">Next</span>
+        <span class="post-nav__title">{{ page.next.title }}</span>
+      </a>
+      {%- endif %}
+    </nav>
 
-	{% include header.html %}
-	<div id="reading-bar"></div>
-	<script src="/../assets/js/progressbar.js" type="text/javascript"></script>
-	{% if page.featured-img %}
-	<div class="hero lazyload" data-bg="{{ site.baseurl }}/assets/img/posts/{{ page.featured-img }}.{{page.img-type}}">
-		{% else %}
-		<div class="hero dark-bg">
-			{% endif %}
-			<div class="hero__wrap">
-				{% if post.categories or page.categories %}
-				<div class="hero__categories">
-					{% if post %}
-					{% assign categories = post.categories %}
-					{% else %}
-					{% assign categories = page.categories %}
-					{% endif %}
-					{% for category in categories %}
-					<a class="label" href="{{site.baseurl}}/categories/#{{category|slugize}}">{{category}}</a>
-					{% unless forloop.last %}&nbsp;{% endunless %}
-					{% endfor %}
-				</div>
-				{% endif %}
-				<h1 class="hero__title">{{ page.title }}</h1>
-				<p class="hero__meta">
-					<span>
-						<time>{{ page.date | date_to_string }}</time>&nbsp;&middot;
-					</span>
-					<span>
-						{% assign words = content | number_of_words %}
-						{% if words < 360 %}
-						1 min
-						{% else %}
-						{{ words | divided_by:180 }} mins
-						{% endif %} read
-					</span>
-				</p>
-			</div>
-		</div>
+    <div class="post-subscribe">
+      <p class="post-subscribe__text">Join 200+ engineers in the Data Blog Newsletter.</p>
+      {% include subscribe.html id="post-email" %}
+    </div>
 
-		<main class="site__content">
-			<div class="container">
-				<article class="post-content" itemprop="articleBody">
-					<h1 class="hero__title">Contents</h1>
-					{% include toc.html html=content %}
-					{{ content }}
-					<p></p>
-					<h2>Contacts</h2>
-					<p>If you want to keep updated with my latest articles and projects <a href="https://medium.com/@pierpaoloippolito28?source=post_page---------------------------" target="_blank" rel="noopener noreferrer">follow me on Medium</a> and
-						subscribe to my <a href="http://eepurl.com/gwO-Dr?source=post_page---------------------------" target="_blank" rel="noopener noreferrer">mailing list</a>. These are some of my contacts details:</p>
-					<ul>
-						<li><a href="https://uk.linkedin.com/in/pier-paolo-ippolito-202917146?source=post_page---------------------------" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-						<li><a href="https://www.patreon.com/user?u=32155890" target="_blank" rel="noopener noreferrer">Patreon</a></li>
-						<li><a href="https://towardsdatascience.com/@pierpaoloippolito28?source=post_page---------------------------" target="_blank" rel="noopener noreferrer">Medium Profile</a></li>
-						<li><a href="https://github.com/pierpaolo28?source=post_page---------------------------" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-						<li><a href="https://www.kaggle.com/pierpaolo28?source=post_page---------------------------" target="_blank" rel="noopener noreferrer">Kaggle</a></li>
-					</ul>
-					{% include sharebar.html %}
-					<a href="https://www.buymeacoffee.com/pierpaolo" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" style="height: 60px !important;width: 217px !important;"></a>
-					<p></p>
-				</article>
+    {% include comments.html %}
+  </footer>
+</article>
 
-				<div class="post-content controls__inner">
-					<div class="controls__item prev">
-						{% if page.previous.url %}
-
-						<span>Previous</span>
-						<a href="{{page.previous.url | relative_url }}">
-							<span>
-								<svg xmlns="http://www.w3.org/2000/svg" width="6" height="11">
-									<path fill="fillColor" d="M5.647 1.718c.37-.434.323-1.09-.106-1.465A1.016 1.016 0 0 0 4.095.36L.25 4.875a1.05 1.05 0 0 0 .017 1.378l3.95 4.407c.38.424 1.03.456 1.448.07a1.05 1.05 0 0 0 .07-1.468l-3.34-3.725 3.253-3.819z" />
-								</svg>
-							</span>
-							{{page.previous.title | strip_html | truncate: 30}}
-						</a>
-						{% endif %}
-					</div>
-
-					<div class="controls__item next">
-						{% if page.next.url %}
-						<span>Next</span>
-						<a href="{{page.next.url | relative_url }}">
-							{{page.next.title | strip_html | truncate: 30}}
-							<span>
-								<svg xmlns="http://www.w3.org/2000/svg" width="6" height="11">
-									<path fill="#fillColor" d="M.353 9.282c-.37.434-.323 1.09.106 1.465a1.016 1.016 0 0 0 1.446-.107L5.75 6.125a1.05 1.05 0 0 0-.017-1.378L1.784.34A1.015 1.015 0 0 0 .336.27a1.05 1.05 0 0 0-.07 1.468l3.34 3.725L.353 9.282z" />
-								</svg>
-							</span>
-						</a>
-						{% endif %}
-					</div>
-				</div>
-			</div>
-			{% if site.disqus.shortname %}
-
-			<div class="comments" style="padding: 5px 0;">
-				<div class="container" style="padding: 5px 0;">
-					<div class="post-content" style="padding: 5px 0;">
-
-						{% include disqus.html %}
-
-
-					</div>
-				</div>
-			</div>
-
-			{% endif %}
-
-		</main>
-
-		{% include footer.html %}
-		{% include mathjax.html %}
-</body>
-
-<script src="https://unpkg.com/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js"></script>
-<script>
-	addBackToTop({
-		diameter: 56,
-		backgroundColor: '#313237',
-		textColor: '#fff'
-	})
-</script>
-
-</html>
+{%- if page.collection == 'posts' and page.categories.first %}
+{%- assign rel_cat = page.categories.first -%}{%- assign rel_url = page.url -%}
+{%- assign related = site.posts | where_exp: "p", "p.categories contains rel_cat" | where_exp: "p", "p.url != rel_url" | slice: 0, 3 %}
+{%- if related.size > 0 %}
+<section class="section section--tight related" aria-labelledby="related-title">
+  <div class="container">
+    <header class="section-head">
+      <p class="label">More on {{ page.categories.first }}</p>
+      <h2 class="section-head__title" id="related-title">Related essays</h2>
+      <a class="arrow-link" href="{{ '/blog/' | relative_url }}?tag={{ page.categories.first | uri_escape }}">All on {{ page.categories.first }}</a>
+    </header>
+    <ul class="related__grid" role="list">
+      {%- for p in related %}
+      <li>
+        <a class="related__item" href="{{ p.url | relative_url }}">
+          {%- if p.cover %}<span class="related__media"><img src="{{ p.cover.src }}" alt="" loading="lazy" decoding="async"></span>{% endif %}
+          <span class="meta"><time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: '%b %Y' }}</time><span>{{ p.reading_minutes }} min</span></span>
+          <span class="related__title">{{ p.title }}</span>
+        </a>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+{%- endif %}
+{%- endif %}

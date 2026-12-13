@@ -5,6 +5,7 @@ tags: [Data Science]
 featured-img: slides
 img-type: jpg
 summary: Example Exporting a Jupyter Notebook online as a slideshow for business presentations using the Facebook Performance Metrics Dataset.
+isolate: slides
 github: https://github.com/pierpaolo28/Companies-Data-Science-Challenges/tree/master/Facebook%20Performance%20Metrics%20Dataset
 ---
 
@@ -13243,7 +13244,6 @@ a.anchor-link {
 </style>
 
 <!-- Custom stylesheet, it must be in the same directory as the html file -->
-<link rel="stylesheet" href="custom.css">
 
 <div class="reveal">
 <div class="slides">

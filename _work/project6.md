@@ -5,6 +5,7 @@ tags: [Artificial Intelligence, Data Science]
 featured-img: micro
 img-type: jpg
 summary: Kaggle Pima Indians Diabetes Database Interactive Jupyter Notebook Analysis created in Python.
+isolate: true
 github: https://github.com/pierpaolo28/Companies-Data-Science-Challenges/blob/master/Microsoft%20Workshop%20-%20Deep%20Learning%20Data%20Analysis%20in%20Azure.ipynb
 ---
 
@@ -20,18 +21,6 @@ github: https://github.com/pierpaolo28/Companies-Data-Science-Challenges/blob/ma
 name="google-site-verification"
 content="Zkrpcge71CkhGPEkXP2eq2Bqe4Glh5q_uvpt2Ond624"
 />
-<!-- Global site tag (gtag.js) - Google Analytics -->
-<script
-async
-src="https://www.googletagmanager.com/gtag/js?id=UA-138942304-1"></script>
-<script>
-window.dataLayer = window.dataLayer || [];
-function gtag() {
-  dataLayer.push(arguments);
-}
-gtag("js", new Date());
-gtag("config", "UA-138942304-1");
-</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Online Jupyter Notebook | Pier Paolo Ippolito</title>
 <script src="http://code.jquery.com/jquery-1.11.0.min.js"></script>
