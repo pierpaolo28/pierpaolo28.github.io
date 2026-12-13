@@ -34,6 +34,7 @@ redirect_from:
   <div class="prose">
     <ul>
       <li><strong>Agents CLI in Agent Platform:</strong> Spearheaded the product strategy and announcement of the Agents CLI at Google Cloud Next 2026. This tool provides an end-to-end workflow from creation to production in a single CLI for building agents on the Gemini Enterprise Agent Platform. Browse the <a href="https://github.com/google/agents-cli" target="_blank" rel="noopener">Agents CLI on GitHub</a>.</li>
+      <li><strong>ADK Recipes:</strong> Product Manager for <a href="https://github.com/google/adk-recipes" target="_blank" rel="noopener">google/adk-recipes</a>, an open-source repository that serves as the single source of truth for building and shipping production AI agents with the Agent Development Kit (ADK).</li>
       <li><strong>Google ADK Dev Skills:</strong> Product Manager behind the Google launch of "<a href="https://adk.dev/tutorials/coding-with-ai/#adk-dev-skills" target="_blank" rel="noopener">ADK Dev Skills</a>". ADK provides a set of development skills that cover APIs, coding patterns, deployment, and evaluation. Browse the <a href="https://github.com/google/adk-docs/tree/main/skills" target="_blank" rel="noopener">ADK Dev Skills on GitHub</a>.</li>
     </ul>
   </div>
