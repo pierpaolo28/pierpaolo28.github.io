@@ -126,6 +126,8 @@
 .comments__gate { padding: var(--sp-5); border: 1px solid var(--line); background: var(--bg-2); }
 .comments__gate p { margin: 0 0 var(--sp-3); }
 .comments__gate p:last-child { margin-bottom: 0; }
+.consent-note { font-size: var(--step--1); color: var(--fg-3); max-width: 46ch; }
+.consent-note .link-button { font-size: inherit; color: inherit; text-decoration: underline; text-underline-offset: 0.15em; }
 
 [data-consent-fallback] { display: none; }
 [data-consent-embeds="denied"] [data-consent-fallback] { display: block; }
