@@ -45,12 +45,17 @@
 .chart__key--tip { display: none; }
 [data-state="topics"] .chart__legend,
 [data-state="genai"] .chart__legend,
-[data-state="tips"] .chart__legend { opacity: 1; }
+[data-state="tips"] .chart__legend,
+[data-state="code"] .chart__legend { opacity: 1; }
 [data-state="genai"] .chart__key:not([data-key="genai"]) { opacity: 0.4; }
 [data-state="tips"] .chart__key--tip { display: inline-flex; }
+.chart__key--code { --key: var(--c-code); display: none; }
+.chart__key--code i { border-radius: 1px; }
+[data-state="code"] .chart__key--code { display: inline-flex; }
+[data-state="code"] .chart__key:not(.chart__key--code) { opacity: 0.4; }
 
 // Dots: positioned with transforms so moves can be transitioned.
-.is-measuring .dot, .is-measuring .axis * { transition: none !important; }
+.is-measuring .dot, .is-measuring .sq, .is-measuring .axis * { transition: none !important; }
 .story:not(.is-ready) .dot { opacity: 0 !important; }
 .dot {
   fill: var(--fg);
@@ -72,7 +77,8 @@
 [data-state="years"] .dot.is-dim { opacity: 0.22; }
 [data-state="topics"] .dot,
 [data-state="genai"] .dot,
-[data-state="tips"] .dot {
+[data-state="tips"] .dot,
+[data-state="code"] .dot {
   &[data-b="ds"] { fill: var(--c-cat-ds); }
   &[data-b="ml"] { fill: var(--c-cat-ml); }
   &[data-b="genai"] { fill: var(--c-cat-genai); }
@@ -82,6 +88,21 @@
 [data-state] .dot.dot--tip { fill: transparent; }
 .story[data-state="tips"] .dot--tip { opacity: 1; pointer-events: auto; }
 [data-state="tips"] .dot:not(.dot--tip) { opacity: 0.35; }
+[data-state="code"] .dot { opacity: 0.3; pointer-events: none; }
+
+// GitHub contributions: unit squares that grow down from the year axis.
+.sq {
+  fill: var(--c-code);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform var(--t-slow) var(--ease-in-out),
+    opacity var(--t-med) var(--ease);
+  transition-delay: var(--delay, 0ms);
+  cursor: pointer;
+}
+[data-state="code"] .sq { opacity: 1; pointer-events: auto; }
+[data-state="code"] .code:has(.is-active) .sq:not(.is-active) { opacity: 0.35; }
 
 .axis text {
   font-family: var(--mono);
@@ -92,12 +113,14 @@
 }
 .axis line { stroke: var(--line); stroke-width: 1; transition: opacity var(--t-med) var(--ease); }
 .axis .is-peak { fill: var(--fg); font-weight: 500; }
-.axis--time, .axis--years, .axis--tips { opacity: 0; transition: opacity var(--t-med) var(--ease); }
+.axis--time, .axis--years, .axis--tips, .axis--code { opacity: 0; transition: opacity var(--t-med) var(--ease); }
 [data-state="dots"] .axis--time { opacity: 1; }
 [data-state="years"] .axis--years,
 [data-state="topics"] .axis--years,
 [data-state="genai"] .axis--years,
-[data-state="tips"] .axis--years { opacity: 1; }
+[data-state="tips"] .axis--years,
+[data-state="code"] .axis--years { opacity: 1; }
+[data-state="code"] .axis--code { opacity: 1; }
 [data-state="tips"] .axis--tips { opacity: 1; }
 
 .chart__tip {
@@ -114,7 +137,7 @@
   transform: translate(-50%, calc(-100% - 12px));
   white-space: normal;
 }
-.chart__tip b { display: block; font-family: var(--serif); font-size: 0.95rem; font-weight: 400; letter-spacing: 0; margin-bottom: 2px; }
+.chart__tip b { display: block; color: inherit; font-family: var(--serif); font-size: 0.95rem; font-weight: 400; letter-spacing: 0; margin-bottom: 2px; }
 
 // Steps -------------------------------------------------------------------
 .story__step {
@@ -141,6 +164,7 @@
 .hl--ds { --hl: var(--c-cat-ds); }
 .hl--ml { --hl: var(--c-cat-ml); }
 .hl--genai { --hl: var(--c-cat-genai); }
+.hl--code { --hl: var(--c-code); }
 .hl--tip { --hl: var(--fg-2); border-bottom-style: dotted; }
 
 .story__cover {

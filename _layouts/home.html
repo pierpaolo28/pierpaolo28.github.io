@@ -3,6 +3,7 @@ layout: default
 body_class: page-home
 ---
 {%- assign a = site.data.archive -%}
+{%- assign g = site.data.github -%}
 {%- assign latest = site.posts | slice: 0, 6 -%}
 {%- assign lead = latest.first -%}
 
@@ -15,6 +16,9 @@ body_class: page-home
         <div><dt>Essays</dt><dd>{{ a.total }}</dd></div>
         <div><dt>Tips</dt><dd>{{ a.tips_total }}</dd></div>
         <div><dt>Views</dt><dd>1.5M+</dd></div>
+        {%- if g %}
+        <div><dt>GitHub stars</dt><dd>{{ g.stars | thousands }}</dd></div>
+        {%- endif %}
       </dl>
       <a class="story__cue js-only" href="#story-1"><span>Scroll through the archive</span></a>
     </header>
@@ -31,9 +35,11 @@ body_class: page-home
         <span class="chart__key" data-key="genai"><i></i>Generative AI</span>
         <span class="chart__key" data-key="other"><i></i>Other</span>
         <span class="chart__key chart__key--tip" data-key="tip"><i></i>Tips</span>
+        {%- if g %}<span class="chart__key chart__key--code" data-key="code"><i></i><span data-chart-unit-label>GitHub contributions</span></span>{% endif %}
       </figcaption>
     </figure>
     <script type="application/json" data-chart-data>{{ a | jsonify }}</script>
+    {%- if g %}<script type="application/json" data-chart-github>{{ g | jsonify }}</script>{% endif %}
   </div>
 
   <div class="story__steps">
@@ -74,9 +80,20 @@ body_class: page-home
         <p class="story__links"><a class="arrow-link" href="{{ '/blog/' | relative_url }}">Browse all essays</a> <a class="arrow-link" href="{{ '/blog/tips.html' | relative_url }}">Browse tips</a></p>
       </div>
     </section>
+    {%- if g %}
+
+    <section class="story__step" data-step="code" aria-label="Code on GitHub">
+      <div class="story__card">
+        <p class="label">The code</p>
+        <p class="story__text">Alongside the writing: {{ g.total | thousands }} <span class="hl hl--code">contributions on GitHub</span> since {{ g.first_year }}. {{ g.peak_year }} is the busiest year so far, with {{ g.peak_count | thousands }}.</p>
+        <p class="story__hint js-only" data-chart-unit-hint hidden></p>
+        <p class="story__links"><a class="arrow-link" href="{{ g.url }}" rel="me noopener" target="_blank">GitHub profile</a> <a class="arrow-link" href="{{ '/work.html' | relative_url }}">Selected projects</a></p>
+      </div>
+    </section>
+    {%- endif %}
   </div>
 
-  <table class="sr-only">
+  <div class="sr-only"><table>
     <caption>Essays published per year, by topic</caption>
     <thead><tr><th scope="col">Year</th><th scope="col">Data science</th><th scope="col">Machine learning</th><th scope="col">Generative AI</th><th scope="col">Other</th><th scope="col">Total</th></tr></thead>
     <tbody>
@@ -85,6 +102,17 @@ body_class: page-home
       {%- endfor %}
     </tbody>
   </table>
+  {%- if g %}
+  <table>
+    <caption>GitHub contributions per year</caption>
+    <thead><tr><th scope="col">Year</th><th scope="col">Contributions</th></tr></thead>
+    <tbody>
+      {%- for y in g.years %}
+      <tr><th scope="row">{{ y.year }}</th><td>{{ y.contributions }}</td></tr>
+      {%- endfor %}
+    </tbody>
+  </table>
+  {%- endif %}</div>
 </article>
 
 <section class="section" id="latest" aria-labelledby="latest-title">
@@ -181,14 +209,16 @@ body_class: page-home
       <a class="arrow-link" href="{{ '/blog/publications.html' | relative_url }}">Publications &amp; Talks</a>
     </header>
     <p class="section-intro">List of published research articles/books, talks and summaries of some of my favourite books!</p>
-    {%- assign pubs = site.publications | sort: 'date' | reverse %}
+    {%- assign pinned = site.publications | where_exp: "p", "p.pinned" | sort: "pinned" -%}
+    {%- assign unpinned = site.publications | where_exp: "p", "p.pinned == nil" | sort: "date" | reverse -%}
+    {%- assign pubs = pinned | concat: unpinned %}
     <ul class="index-list">
       {%- for p in pubs %}
       <li>
         <a class="index-row" href="{{ p.url | relative_url }}">
           <time class="index-row__date" datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: '%Y' }}</time>
           <span class="index-row__title"><span>{{ p.title }}</span></span>
-          <span class="index-row__kind">{% if p.sticky %}Collection{% else %}Publication{% endif %}</span>
+          <span class="index-row__kind">{% if p.pinned %}Pinned{% elsif p.sticky %}Collection{% else %}Publication{% endif %}</span>
         </a>
       </li>
       {%- endfor %}

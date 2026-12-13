@@ -55,6 +55,11 @@ newsletter:
 
 disqus:
   shortname: pier-paolo-website
+  # Existing threads are keyed by the identifier the old site generated:
+  # "https://ppiconsulting.dev/" + page.url (note the resulting double slash,
+  # e.g. https://ppiconsulting.dev//blog/blog1/). Keep this exactly as is or
+  # every post's comment history will appear empty.
+  identifier_base: "https://ppiconsulting.dev/"
 
 # Google Analytics 4 measurement ID (G-XXXXXXX). The old Universal Analytics
 # property (UA-138942304-1) stopped collecting data in 2024, so analytics is

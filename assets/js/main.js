@@ -225,20 +225,28 @@ const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
   });
 })();
 
-// Comments: load Disqus only on request -------------------------------------
+// Comments: Disqus loads by itself about a screen before the reader reaches
+// it (or straight away for #comments links), so it never delays the article.
 (() => {
-  const btn = $('[data-load-comments]');
-  if (!btn) return;
-  btn.addEventListener('click', () => {
-    const { shortname, url, identifier } = btn.dataset;
+  const thread = $('[data-disqus]');
+  if (!thread) return;
+  let loaded = false;
+  const load = () => {
+    if (loaded) return;
+    loaded = true;
+    const { shortname, url, identifier } = thread.dataset;
     window.disqus_config = function () { this.page.url = url; this.page.identifier = identifier; };
     const s = document.createElement('script');
     s.src = `https://${shortname}.disqus.com/embed.js`;
     s.setAttribute('data-timestamp', String(Date.now()));
     s.async = true;
     document.head.append(s);
-    btn.closest('[data-comments-gate]')?.remove();
-  }, { once: true });
+  };
+  if (location.hash.startsWith('#comment') || !('IntersectionObserver' in window)) { load(); return; }
+  const io = new IntersectionObserver((entries) => {
+    if (entries.some((e) => e.isIntersecting)) { io.disconnect(); load(); }
+  }, { rootMargin: '0px 0px 100% 0px' });
+  io.observe(thread);
 })();
 
 // Home-page chart -------------------------------------------------------------
@@ -301,3 +309,22 @@ $$('iframe.nb-frame:not(.nb-frame--slides)').forEach((frame) => {
   });
   if (frame.contentDocument && frame.contentDocument.readyState === 'complete') fit();
 });
+
+// Fade the side contents while a wide/full figure overlaps its column ---------
+(() => {
+  const toc = $('.toc-side');
+  const figs = $$('.prose .fig--wide, .prose .fig--full');
+  if (!toc || !figs.length || !('IntersectionObserver' in window)) return;
+  const visible = new Set();
+  const update = () => {
+    const t = toc.getBoundingClientRect();
+    const hit = [...visible].some((f) => f.getBoundingClientRect().right > t.left + 4);
+    toc.classList.toggle('is-obscured', hit);
+  };
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)));
+    update();
+  }, { rootMargin: '-10% 0px -10% 0px' });
+  figs.forEach((f) => io.observe(f));
+  addEventListener('resize', update, { passive: true });
+})();

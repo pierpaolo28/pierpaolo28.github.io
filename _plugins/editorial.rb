@@ -14,6 +14,7 @@
 require "nokogiri"
 require "cgi"
 require "fileutils"
+require "json"
 
 module Editorial
   STORY_COLLECTIONS = %w(posts tips).freeze
@@ -36,11 +37,19 @@ module Editorial
     text.to_s.strip.match?(/\A\(?\s*(photo|image|source|credit|ai generated|gif|video|figure|picture)/i)
   end
 
+  # Legacy Medium CDN URLs (cdn-images-1.medium.com/max/N/<id>) are served from
+  # Medium's current CDN instead (miro.medium.com/v2/resize:fit:N/<id>), which
+  # never upscales past the original and isn't rate-limited like the old host.
+  MEDIUM_LEGACY = %r{\Ahttps?://cdn-images-1\.medium\.com/max/(\d+)/(.+)\z}.freeze
+
+  def medium_url(src, width)
+    m = src.to_s.match(MEDIUM_LEGACY)
+    m ? "https://miro.medium.com/v2/resize:fit:#{width}/#{m[2]}" : src
+  end
+
   def medium_resize(src)
-    src.to_s.sub(%r{(cdn-images-1\.medium\.com/max/)(\d+)/}) do
-      w = Regexp.last_match(2).to_i
-      "#{Regexp.last_match(1)}#{[w, MEDIUM_MAX].min}/"
-    end
+    m = src.to_s.match(MEDIUM_LEGACY)
+    m ? medium_url(src, [m[1].to_i, MEDIUM_MAX].min) : src
   end
 
   def blank_node?(node)
@@ -108,7 +117,10 @@ module Editorial
       level = head.name[1].to_i
       head.remove
       sub = first_element(frag)
-      if sub&.element? && sub.name == "h#{level + 1}" && !out[:dek]
+      # A Medium subtitle is the only heading at its level (sections sit one
+      # level deeper). If siblings share its level it is a section heading
+      # ("Introduction", "Set-Up", …) and must stay in the body.
+      if sub&.element? && sub.name == "h#{level + 1}" && !out[:dek] && frag.css(sub.name).size == 1
         out[:dek] = sub.inner_html.strip
         sub.remove
       end
@@ -125,6 +137,98 @@ module Editorial
     heads.each do |h|
       lvl = (h.name[1].to_i - shift).clamp(2, 6)
       h.name = "h#{lvl}"
+    end
+  end
+
+  # libxml2 caps text nodes at 10,000,000 bytes unless HUGE is set, and it
+  # truncates silently. Some project pages inline multi-MB scripts (Plotly),
+  # so always parse with HUGE.
+  PARSE_OPTIONS = Nokogiri::XML::ParseOptions::DEFAULT_HTML | Nokogiri::XML::ParseOptions::HUGE
+
+  def parse(html)
+    Nokogiri::HTML4::DocumentFragment.parse(html.to_s, "UTF-8", PARSE_OPTIONS)
+  end
+
+  # --- Figure sizing ---------------------------------------------------------
+  # Image-only paragraphs/figures are "figures". Each gets intrinsic width/height
+  # (from _data/image_dims.json, written by script/image-dims.mjs) and a size:
+  #   explicit:  {: .wide} / {: .full} / {: .narrow} on the paragraph or image
+  #   automatic: large landscape images (>= WIDE_MIN px, ratio >= WIDE_RATIO) go wide
+  # Front matter `images: text` turns the automatic rule off for a page.
+  WIDE_MIN = 1200
+  WIDE_RATIO = 1.2
+  SIZES = {
+    "text" => "(min-width: 46rem) 43rem, calc(100vw - 2.5rem)",
+    "wide" => "(min-width: 76rem) 72rem, calc(100vw - 2.5rem)",
+    "full" => "100vw",
+  }.freeze
+  SRCSET_WIDTHS = [700, 1400, 2400].freeze
+
+  def dims_for(dims, src)
+    return nil unless dims && src
+    key = src.start_with?("/") ? File.expand_path(src.split(/[?#]/).first, "/") : src
+    d = dims[src] || dims[key]
+    d if d.is_a?(Array) && d.size == 2 && d.all? { |v| v.to_i.positive? }
+  end
+
+  def figure_container(img)
+    holder = img.parent && img.parent.name == "a" ? img.parent : img
+    box = holder.parent
+    return nil unless box && %w(p figure).include?(box.name)
+    others = box.children.reject { |n| n == holder || blank_node?(n) }
+    return box if box.name == "p" && others.empty?
+    return box if box.name == "figure" && others.all? { |n| n.name == "figcaption" }
+    return to_figure(box, holder, others) if box.name == "p" && caption_nodes?(box, holder, others)
+    nil
+  end
+
+  # Medium-era captions live in the image's paragraph, after a <br>:
+  #   <p><img><br><span class="figcaption_hack">…</span></p>  or  <p><img><br><em>…</em></p>
+  def caption_nodes?(box, holder, others)
+    return false unless box.children.index(holder) < box.children.index(others.first)
+    others.all? { |n| n.element? && (n["class"].to_s.include?("figcaption_hack") || n.name == "em") }
+  end
+
+  def to_figure(box, holder, others)
+    fig = Nokogiri::XML::Node.new("figure", box.document)
+    fig["class"] = box["class"] if box["class"]
+    cap = Nokogiri::XML::Node.new("figcaption", box.document)
+    cap.inner_html = others.map(&:inner_html).join(" ").strip
+    fig.add_child(holder)
+    fig.add_child(cap)
+    box.replace(fig)
+    fig
+  end
+
+  def size_figures(frag, dims, auto: true)
+    frag.css("img").each do |img|
+      next if img.ancestors("table, li, pre, .nb-embed").any?
+      src = img["src"].to_s
+      d = dims_for(dims, src)
+      box = figure_container(img)
+      if d && !img["width"]
+        w, h = d.map(&:to_i)
+        img["width"] = w.to_s
+        img["height"] = h.to_s
+      end
+      next unless box
+      classes = (box["class"].to_s.split + img["class"].to_s.split)
+      size =
+        if classes.include?("full") then "full"
+        elsif classes.include?("wide") then "wide"
+        elsif classes.include?("narrow") then "text"
+        elsif auto && d && d[0].to_i >= WIDE_MIN && d[0].to_f / d[1].to_f >= WIDE_RATIO then "wide"
+        else "text"
+        end
+      box["class"] = (box["class"].to_s.split - %w(wide full narrow) + ["fig", "fig--#{size}"]).uniq.join(" ")
+      img["class"] = (img["class"].to_s.split - %w(wide full narrow)).join(" ")
+      img.remove_attribute("class") if img["class"].empty?
+      next unless src.match?(MEDIUM_LEGACY)
+      natural = d ? d[0].to_i : src[%r{/max/(\d+)/}, 1].to_i
+      widths = SRCSET_WIDTHS.select { |x| x < natural }
+      widths << [natural, SRCSET_WIDTHS.last].min if widths.empty? || natural.between?(widths.last + 1, SRCSET_WIDTHS.last)
+      img["srcset"] = widths.uniq.map { |x| "#{medium_url(src, x)} #{x}w" }.join(", ")
+      img["sizes"] = SIZES[size]
     end
   end
 
@@ -194,11 +298,12 @@ end
 
 Jekyll::Hooks.register :documents, :post_convert do |doc|
   next unless Editorial.html_doc?(doc)
-  frag = Nokogiri::HTML::DocumentFragment.parse(doc.content)
+  frag = Editorial.parse(doc.content)
   if Editorial.story?(doc)
     Editorial.extract(frag, doc.data["title"])
     Editorial.normalise_headings(frag)
   end
+  Editorial.size_figures(frag, doc.site.data["image_dims"], auto: doc.data["images"] != "text")
   Editorial.enhance(frag)
   doc.content = frag.to_html
 end
@@ -206,7 +311,7 @@ end
 Jekyll::Hooks.register :pages, :post_convert do |page|
   next unless page.output_ext == ".html" && page.content.include?("<")
   next unless page.respond_to?(:path) && page.path.end_with?(".md")
-  frag = Nokogiri::HTML::DocumentFragment.parse(page.content)
+  frag = Editorial.parse(page.content)
   Editorial.enhance(frag)
   page.content = frag.to_html
 end
@@ -223,7 +328,7 @@ module Editorial
         next unless coll
         coll.docs.each do |doc|
           html = md.convert(doc.content.to_s.gsub(/\{%.*?%\}/m, ""))
-          frag = Nokogiri::HTML::DocumentFragment.parse(html)
+          frag = Editorial.parse(html)
           found = Editorial.extract(frag, doc.data["title"])
           if found[:cover]
             doc.data["cover"] ||= found[:cover]
@@ -356,3 +461,83 @@ Jekyll::Hooks.register :site, :post_write do |site|
   end
   EditorialIsolate::STASH.clear
 end
+
+# ---------------------------------------------------------------------------
+# Share cards. Every content page gets a 1200x630 card rendered by
+# script/og-cards.mjs into assets/img/og/<slug>.jpg. This generator:
+#   1. points page.image (used by jekyll-seo-tag for og:image/twitter:image)
+#      at the page's card when it exists, else the cover, else the site default;
+#   2. publishes /og-manifest.json, which the card script renders from.
+# Opt a page out with `og_card: false`.
+module EditorialShare
+  COLLECTIONS = {
+    "posts" => "Essay", "tips" => "Tip", "work" => "Project",
+    "publications" => "Publications & Talks", "books" => "Book notes",
+  }.freeze
+  SKIP_PAGES = %w(/ /404.html).freeze
+
+  def self.slug(url)
+    s = url.to_s.sub(/\.html\z/, "").gsub(%r{\A/+|/+\z}, "").gsub(/[^A-Za-z0-9_-]+/, "-")
+    s.empty? ? "home" : s
+  end
+
+  class Generator < Jekyll::Generator
+    priority :lowest
+    safe true
+
+    def generate(site)
+      items = []
+      default = site.config["image"] && { "path" => site.config["image"], "width" => 1200, "height" => 630, "alt" => site.config["title"].to_s }
+      targets = []
+      COLLECTIONS.each do |label, kind|
+        (site.collections[label]&.docs || []).each { |d| targets << [d, kind] }
+      end
+      site.pages.each do |p|
+        p.data["image"] ||= default if p.output_ext == ".html" # home, 404 etc. share the site card
+        next unless p.output_ext == ".html" && p.data["title"] && !p.data["redirect_to"]
+        next if SKIP_PAGES.include?(p.url) || p.data["sitemap"] == false
+        targets << [p, nil]
+      end
+
+      targets.each do |doc, kind|
+        next if doc.data["og_card"] == false
+        url = doc.url
+        slug = EditorialShare.slug(url)
+        title = Nokogiri::HTML.fragment(doc.data["title"].to_s).text.strip
+        cats = Array(doc.data["categories"]) + Array(doc.data["tags"])
+        kicker =
+          if kind == "Essay" || kind == "Project" then [kind, cats.first].compact.join(" · ")
+          elsif kind then kind
+          else (doc.data["eyebrow"] || doc.data["nav"] || "").to_s
+          end
+        cover = doc.data["cover"].is_a?(Hash) ? doc.data["cover"]["src"] : nil
+        if !cover && doc.data["featured-img"]
+          cover = "/assets/img/posts/#{doc.data['featured-img']}_md.#{doc.data['img-type'] || 'jpg'}"
+        end
+        card = "/assets/img/og/#{slug}.jpg"
+        if File.exist?(File.join(site.source, card))
+          doc.data["image"] = { "path" => card, "width" => 1200, "height" => 630, "alt" => title }
+        elsif !doc.data["image"]
+          doc.data["image"] = cover || default
+        end
+        items << { "slug" => slug, "url" => url, "kicker" => Nokogiri::HTML.fragment(kicker).text,
+                   "title" => title, "cover" => cover,
+                   "date" => doc.respond_to?(:date) && doc.date && kind ? doc.date.strftime("%Y") : nil }
+      end
+
+      manifest = Jekyll::PageWithoutAFile.new(site, site.source, "", "og-manifest.json")
+      manifest.content = JSON.pretty_generate(items)
+      manifest.data["layout"] = nil
+      manifest.data["sitemap"] = false
+      site.pages << manifest
+    end
+  end
+end
+
+# {{ 2928 | thousands }} -> "2,928"
+module EditorialFilters
+  def thousands(input)
+    input.to_i.to_s.reverse.scan(/\d{1,3}/).join(",").reverse
+  end
+end
+Liquid::Template.register_filter(EditorialFilters)

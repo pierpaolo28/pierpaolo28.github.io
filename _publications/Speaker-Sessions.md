@@ -2,6 +2,7 @@
 layout: post_body
 date: 2020-12-03
 sticky: true
+pinned: 2
 ---
 
 Collection of some freely available talks in which I have been involved as a speaker for conferences, events and podcasts.
