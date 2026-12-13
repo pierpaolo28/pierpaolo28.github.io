@@ -332,7 +332,7 @@ Exploring the intersection of human creativity, philosophy, and Artificial Intel
   <!-- Post 7: Progress as Abstraction (Nov 2025) -->
   <div class="thought-card">
     <div class="thought-image-container">
-      <img src="https://media.licdn.com/dms/image/v2/D4D22AQEctjPt8xoqbA/feedshare-shrink_800/B4DZmQU0.DJUAg-/0/1759063004214?e=2147483647&v=beta&t=9rgucWRzi9Ry3IjUTI3sjUU7DYOREQL_h5wafwPNagk" alt="Progress as Abstraction" class="thought-image" onerror="this.style.display='none'">
+      <img src="/assets/img/thoughts/progress-as-abstraction.jpg" alt="Progress as Abstraction" class="thought-image" onerror="this.style.display='none'">
     </div>
     <div class="thought-body">
       <div class="thought-header">
@@ -351,7 +351,7 @@ Exploring the intersection of human creativity, philosophy, and Artificial Intel
   <!-- Post 8: The Cost of Starting (Oct 2025) -->
   <div class="thought-card">
     <div class="thought-image-container">
-      <img src="https://media.licdn.com/dms/image/v2/D4D22AQFXLp2QAaNAmQ/feedshare-shrink_1280/B4DZlC1rIwIgAs-/0/1757762991924?e=2147483647&v=beta&t=xgmJh2YZf3br5nB_sRheCJjDcoP9vn4sJwkIKK5vDuQ" alt="The Cost of Starting" class="thought-image" onerror="this.style.display='none'">
+      <img src="/assets/img/thoughts/the-cost-of-starting.jpg" alt="The Cost of Starting" class="thought-image" onerror="this.style.display='none'">
     </div>
     <div class="thought-body">
       <div class="thought-header">
@@ -418,7 +418,7 @@ Exploring the intersection of human creativity, philosophy, and Artificial Intel
   <!-- Post 12: LEGOs and Creativity (Sep 2025) -->
   <div class="thought-card">
     <div class="thought-image-container">
-      <img src="https://media.licdn.com/dms/image/v2/D4D22AQH81-K3NSNh-A/feedshare-shrink_800/B4DZjYq.bIHsAc-/0/1755981803133?e=2147483647&v=beta&t=3ZASORN-Jq9sAZItD6j3aCt4B6q8SoE9SwULABb2rX0" alt="LEGOs and Creativity" class="thought-image" onerror="this.style.display='none'">
+      <img src="/assets/img/thoughts/legos-and-creativity.jpg" alt="LEGOs and Creativity" class="thought-image" onerror="this.style.display='none'">
     </div>
     <div class="thought-body">
       <div class="thought-header">
@@ -437,7 +437,7 @@ Exploring the intersection of human creativity, philosophy, and Artificial Intel
   <!-- Post 13: Directing AI Video (Sep 2025) -->
   <div class="thought-card">
     <div class="thought-image-container">
-      <img src="https://media.licdn.com/dms/image/v2/D4D22AQEnjs8a4ezS-g/feedshare-shrink_2048_1536/B4DZjb7VWbHYA0-/0/1756036421936?e=2147483647&v=beta&t=5VrJB5xLIvvPAGEwXNOkky9DROYm7ng6dig4FDi95QQ" alt="Directing AI: Hemingway vs. García Márquez" class="thought-image" onerror="this.style.display='none'">
+      <img src="/assets/img/thoughts/directing-ai-hemingway-vs-garcia-marquez.jpg" alt="Directing AI: Hemingway vs. García Márquez" class="thought-image" onerror="this.style.display='none'">
     </div>
     <div class="thought-body">
       <div class="thought-header">
@@ -456,7 +456,7 @@ Exploring the intersection of human creativity, philosophy, and Artificial Intel
   <!-- Post 14: Cognitive Offloading (Aug 2025) -->
   <div class="thought-card">
     <div class="thought-image-container">
-      <img src="https://media.licdn.com/dms/image/v2/D4D22AQGx1z_W3t-XGw/feedshare-shrink_1280/B4DZjYwBYYG8Aw-/0/1755983124740?e=2147483647&v=beta&t=cq8ThfhsLRZnoifhSthfH7wAuiAjYTL7yZCIozDbDXk" alt="The Era of Cognitive Offloading" class="thought-image" onerror="this.style.display='none'">
+      <img src="/assets/img/thoughts/the-era-of-cognitive-offloading.jpg" alt="The Era of Cognitive Offloading" class="thought-image" onerror="this.style.display='none'">
     </div>
     <div class="thought-body">
       <div class="thought-header">
@@ -475,7 +475,7 @@ Exploring the intersection of human creativity, philosophy, and Artificial Intel
   <!-- Post 15: Self-Improvement Books vs. Fiction (Jun 2025) -->
   <div class="thought-card">
     <div class="thought-image-container">
-      <img src="https://media.licdn.com/dms/image/v2/D4D22AQGJztVKUzTLrQ/feedshare-shrink_800/B4DZc88MfUGUAg-/0/1749074106201?e=2147483647&v=beta&t=FI3a4rk7fF8OdI0pVXui-ApuOYSdPZ457UPxEEmEiiE" alt="Self-Improvement Books vs. Fiction" class="thought-image" onerror="this.style.display='none'">
+      <img src="/assets/img/thoughts/self-improvement-books-vs-fiction.jpg" alt="Self-Improvement Books vs. Fiction" class="thought-image" onerror="this.style.display='none'">
     </div>
     <div class="thought-body">
       <div class="thought-header">

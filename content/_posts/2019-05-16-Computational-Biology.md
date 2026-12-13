@@ -65,7 +65,7 @@ in which, depending on the probability of the state we are in, we emit a letter
 and then move to the next state. The next state can possibly be equal to the
 original one.
 
-![](https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Hmm_temporal_bayesian_net.svg/2880px-Hmm_temporal_bayesian_net.svg.png)
+![](https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Hmm_temporal_bayesian_net.svg/1280px-Hmm_temporal_bayesian_net.svg.png)
 <span class="figcaption_hack">Figure 1: Hidden Markov Model [2]</span>
 
 **Population genetics** tries to model evolution. To do so, it commonly makes
@@ -100,8 +100,8 @@ important (Figure 4). Currently, applications are genomics (to study an
 organism’s DNA sequence), proteomics (to better understand the structure and
 function of different proteins) and cancer detection.
 
-![](https://www.embopress.org/cms/asset/4562d390-ceb3-483a-83b6-8e265fac3483/msb156651-fig-0001-m.jpg)
-<span class="figcaption_hack">Figure 4: Machine Learning workflow in Biological Data Analysis [5]</span>
+![](/assets/img/posts/deep-learning-computational-biology-fig1.jpg)
+<span class="figcaption_hack">Figure 4: Machine Learning workflow in Biological Data Analysis [5] (licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/))</span>
 
 Researchers demonstrated that using Convolutional Neural Networks (CNN) and
 Computer Vision, on cancer detection through image classification, can result in

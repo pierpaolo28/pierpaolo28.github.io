@@ -89,9 +89,9 @@ local server. If we want instead to make our model available on the Web, we can
 deploy our Flask App to an online platform such as Heroku.
 
 ## Heroku
-![](https://pbs.twimg.com/profile_images/689189555765784576/3wgIDj3j.png) <br>
+![Heroku logo](https://upload.wikimedia.org/wikipedia/commons/e/ec/Heroku_logo.svg){: .narrow} <br>
 <span class="figcaption_hack">(Source =
-[https://pbs.twimg.com/profile_images/689189555765784576/3wgIDj3j.png](https://pbs.twimg.com/profile_images/689189555765784576/3wgIDj3j.png))</span>
+[https://commons.wikimedia.org/wiki/File:Heroku_logo.svg](https://commons.wikimedia.org/wiki/File:Heroku_logo.svg))</span>
 
 Heroku is a cloud platform which can be used to deploy websites and other
 services. In order to use Heroku, it is necessary to have: a [Heroku
