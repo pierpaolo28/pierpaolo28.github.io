@@ -56,6 +56,13 @@ You can find the project repository at [GitHub - google/agents-cli](https://gith
 *   [A closer look at Agents CLI](https://www.youtube.com/watch?v=X-5C_LZK_Js)
 *   [What is Agent Platform explainer](https://www.youtube.com/watch?v=j8qW5poBkEU&t=178s)
 
+### Community Talks
+
+*   [AI Agents from Prototype to Production](https://www.youtube.com/watch?v=s89yER2PYAM) (FDE of NY, Datadog HQ)
+*   [Fix Silent Agent Bugs and Cut Token Spend with Agents CLI](https://adventofagents.com/2026/12/06) (Advent of Agents 2026, Day 6)
+*   [Skills for agents: vertical vs horizontal](https://www.linkedin.com/feed/update/urn:li:activity:7493390859653255168/) (short video)
+*   More on the [Speaker Sessions](/blog/publications/Speaker-Sessions/) page
+
 ### Resources & Documentation
 
 *   **Launch Blogpost:** [Create to production in one CLI](https://developers.googleblog.com/agents-cli-in-agent-platform-create-to-production-in-one-cli/)
@@ -130,6 +137,8 @@ It provides a structured learning path covering:
 - **Resources & Interview Prep:** Scoping templates, case studies, and interview guides.
 
 Find the repository on [GitHub - pierpaolo28/Awesome-FDE-Roadmap](https://github.com/pierpaolo28/Awesome-FDE-Roadmap?ref=producthunt).
+
+Presented at the FDE of NY meetup at Datadog HQ, followed by the panel [The FDE Operating Model](https://www.youtube.com/watch?v=a0IVSuvEwjk).
 
 <a href="https://www.producthunt.com/products/awesome-forward-deployment-engineering?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-awesome-forward-deployment-engineering" target="_blank" rel="noopener noreferrer" class="ph-badge"><img loading="lazy" alt="Awesome Forward Deployment Engineering - The definitive guide to becoming an AI FDE | Product Hunt" width="250" height="54" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1217698&amp;theme=light&amp;t=1786196088947"></a>
 

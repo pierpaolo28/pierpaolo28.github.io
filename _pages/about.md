@@ -55,6 +55,7 @@ redirect_from:
   <div class="block__aside"><h2 class="label" id="conf">Conferences</h2></div>
   <div class="prose">
     <ul>
+      <li><strong>Speaker &amp; Panelist (2026):</strong> FDE of NY at Datadog HQ, GLG Frontier x AI Circle (New York), Advent of Agents and the TopCoding community. More on the <a href="{{ '/blog/publications/Speaker-Sessions/' | relative_url }}">Speaker Sessions</a> page.</li>
       <li><strong>Meetups Speaker:</strong> Participated as a speaker in various online conferences and meetups such as the Microsoft Reactor of London and Google Developers Group (Zurich).</li>
       <li><strong>Open Data Science Conference 2020 (Europe):</strong> Took part at the 2020 Open Data Science Conference as a team member of the SAS UK booth, in order to showcase the latest advancements of the SAS Viya data analytics platform.</li>
       <li><strong>Mobile World Congress 2019:</strong> Attended the 2019 Mobile World Congress in Los Angeles (USA) as press member to find out how upcoming 5G technologies can be used to enhance AI powered applications.</li>
