@@ -1,6 +1,7 @@
 ---
 layout: null
 sitemap: false
+permalink: /robots.txt
 ---
 # Search engines and AI agents are welcome to read and cite this site.
 # A Markdown index of every article for language models: {{ '/llms.txt' | absolute_url }}

@@ -6,6 +6,7 @@ wide: true
 dek: Collection of some of my open-source projects realised and deployed during the last few years.
 redirect_from:
   - /sections/projects.html
+permalink: /work.html
 ---
 {%- assign tags = "" | split: "" -%}
 {%- for p in site.work %}{% for t in p.tags %}{% assign tags = tags | push: t %}{% endfor %}{% endfor -%}

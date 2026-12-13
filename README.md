@@ -46,16 +46,16 @@ Analytics only load in production builds, so local visits are never counted.
 
 ## Publishing something new
 
-Every kind of content is a Markdown file in its own folder. Copy a recent file from the
-same folder, change the text, and push.
+Every kind of content is a Markdown file in its own folder under `content/`. Copy a recent
+file from the same folder, change the text, and push.
 
-| To add a…           | Create a file in   | Example name                         | Appears at                    |
-| ------------------- | ------------------ | ------------------------------------ | ----------------------------- |
-| Essay               | `_posts/`          | `2026-12-20-My-New-Essay.md`         | `/blog/blog103/` (set below)  |
-| Tip                 | `_tips/`           | `My-Tip.md`                          | `/blog/tips/My-Tip/`          |
-| Project             | `_work/`           | `my-project.md`                      | `/Projects/my-project.html`   |
-| Publication or talk | `_publications/`   | `My-Talk.md`                         | `/blog/publications/My-Talk/` |
-| Book notes          | `_books/`          | `My-Book.md`                         | `/blog/books/My-Book/`        |
+| To add a…           | Create a file in         | Example name                 | Appears at                    |
+| ------------------- | ------------------------ | ---------------------------- | ----------------------------- |
+| Essay               | `content/_posts/`        | `2026-12-20-My-New-Essay.md` | `/blog/blog103/` (set below)  |
+| Tip                 | `content/_tips/`         | `My-Tip.md`                  | `/blog/tips/My-Tip/`          |
+| Project             | `content/_work/`         | `my-project.md`              | `/Projects/my-project.html`   |
+| Publication or talk | `content/_publications/` | `My-Talk.md`                 | `/blog/publications/My-Talk/` |
+| Book notes          | `content/_books/`        | `My-Book.md`                 | `/blog/books/My-Book/`        |
 
 ### An essay, start to finish
 
@@ -142,13 +142,13 @@ so posts imported from Medium years ago look as good as new ones:
 Visitors in the EU (and everyone else) choose what loads. Until they do, nothing optional
 runs: no Google Analytics, no Disqus, no Crisp chat, no Buy Me a Coffee widget, no
 Spotify, X or LinkedIn embeds. Their choice is remembered for 12 months and can be changed
-from **Cookie settings** in the footer. The policy lives in `cookies.md`.
+from **Cookie settings** in the footer. The policy lives in `_pages/cookies.md`.
 
 To add a new third-party service:
 
 1. Load it only after consent:
    `<script type="text/plain" data-consent="embeds" data-src="https://…"></script>`
-2. List it on the cookie policy page (`cookies.md`) and in the settings dialog
+2. List it on the cookie policy page (`_pages/cookies.md`) and in the settings dialog
    (`_includes/consent.html`).
 3. Increase `V` in `_includes/consent-head.html` so returning visitors are asked again.
 
@@ -203,9 +203,12 @@ Everything site-wide is in `_config.yml`:
 <summary><strong>Where things live</strong></summary>
 
 ```
-_posts/  _tips/  _work/  _publications/  _books/    the content
-about.md  services.md  products.md  contact.md      standalone pages
+content/                  the writing: _posts/ (essays), _tips/, _work/ (projects),
+                          _publications/, _books/
+_pages/                   standalone pages (home, about, services, products, contact,
+                          cookies…) plus robots.txt, llms.txt, manifest.json, sw.js
 blog/                     listing pages (writing, tips, publications, books…)
+Projects/                 older standalone project pages and demos, served as-is
 _layouts/  _includes/     page templates and shared pieces
 _sass/                    styles (design tokens, layout, article, home story…)
 assets/js/                site behaviour, home chart, cookie consent
@@ -213,6 +216,7 @@ assets/img/               images, share cards (og/), icons, badges
 _plugins/editorial.rb     the build plugin described above
 script/                   helper scripts behind the npm commands
 _data/                    generated data: image sizes, share cards, GitHub stats
+docker/                   the image behind `docker compose up`
 .github/workflows/        build and deploy to GitHub Pages
 ```
 

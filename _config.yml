@@ -82,6 +82,12 @@ sass:
   style: compressed
   sass_dir: _sass
 
+# Content lives in content/ (_posts, _tips, _work, _books, _publications).
+collections_dir: content
+# Top-level pages live in _pages/; each sets its own permalink.
+include:
+  - _pages
+
 collections:
   tips:
     output: true
@@ -127,8 +133,8 @@ exclude:
   - LICENSE.md
   - Gemfile
   - Gemfile.lock
-  - Dockerfile
-  - docker-compose.yml
+  - docker
+  - compose.yml
   - node_modules
   - package.json
   - package-lock.json
