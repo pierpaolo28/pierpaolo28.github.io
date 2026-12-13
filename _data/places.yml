@@ -1,0 +1,68 @@
+# Places shown on the home page map (the last two steps of the scroller).
+#
+# places: one entry per city. `role` sets the marker colour: grew-up,
+#   studied or worked. `note` is the tooltip line under "City, Country".
+#   `label` is where the city name sits next to its marker, per view
+#   (left, right, above, below); leave a view out to hide the name there.
+# moves: the route, in order. `view` is the step that draws it (europe or
+#   world); `kind: visit` draws a dashed line for time spent away while
+#   still based in the starting city.
+# The counts in the text ("5 countries", "6 cities") come from this file.
+
+places:
+  - id: naples
+    city: Naples
+    country: Italy
+    lat: 40.85
+    lon: 14.27
+    role: grew-up
+    note: Grew up
+    label: { europe: right }
+  - id: southampton
+    city: Southampton
+    country: United Kingdom
+    lat: 50.91
+    lon: -1.40
+    role: studied
+    note: Studied at the University of Southampton
+    label: { europe: left }
+  - id: london
+    city: London
+    country: United Kingdom
+    lat: 51.51
+    lon: -0.13
+    role: worked
+    note: Worked at SAS Institute, then at Google
+    label: { europe: right, world: above }
+  - id: zurich
+    city: Zurich
+    country: Switzerland
+    lat: 47.37
+    lon: 8.54
+    role: worked
+    note: Worked at Swiss Re
+    label: { europe: right }
+  - id: singapore
+    city: Singapore
+    country: Singapore
+    lat: 1.35
+    lon: 103.82
+    role: studied
+    note: Executive education at INSEAD, part-time
+    label: { world: below }
+  - id: new-york
+    city: New York
+    country: United States
+    lat: 40.71
+    lon: -74.01
+    role: worked
+    note: Works at Google
+    label: { world: below }
+
+moves:
+  - { from: naples, to: southampton, view: europe }
+  - { from: southampton, to: london, view: europe }
+  - { from: london, to: zurich, view: europe }
+  - { from: zurich, to: singapore, view: world, kind: visit }
+  - { from: zurich, to: london, view: world }
+  - { from: london, to: new-york, view: world }
