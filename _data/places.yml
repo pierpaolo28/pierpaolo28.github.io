@@ -48,7 +48,7 @@ places:
     lat: 1.35
     lon: 103.82
     role: studied
-    note: Executive education at INSEAD, part-time
+    note: Completed the INSEAD MAP executive education programme
     label: { world: below }
   - id: new-york
     city: New York
