@@ -151,11 +151,9 @@ export function initChart(story) {
           const rect = el('rect', { class: 'sq', width: side, height: h.toFixed(2), x: -side / 2, y: (side / 2 - h).toFixed(2) });
           rect.dataset.year = yr;
           code.append(rect);
-          squares.push({ el: rect, year: yr, x: left + (k % cols) * cell, y: top + Math.floor(k / cols) * cell + cell / 2, base: base + 2, k });
+          squares.push({ el: rect, year: yr, x: left + (k % cols) * cell, y: top + Math.floor(k / cols) * cell + cell / 2, base: base + 2, delay: years.indexOf(yr) * 90 + Math.floor(k / cols) * 35 });
         }
       });
-      const hint = story.querySelector('[data-chart-unit-hint]');
-      if (hint) { hint.textContent = `Each square is ${unit === 1 ? 'one contribution' : `${fmtNum(unit)} contributions`}. ${matchMedia('(hover: none)').matches ? 'Tap' : 'Point at'} a column for the exact count.`; hint.hidden = false; }
       const key = story.querySelector('[data-chart-unit-label]');
       if (key) key.textContent = `= ${fmtNum(unit)} GitHub contribution${unit === 1 ? '' : 's'}`;
     }
@@ -214,9 +212,30 @@ export function initChart(story) {
     });
     const showCode = state === 'code';
     squares.forEach((sq) => {
-      sq.el.style.setProperty('--delay', animate && showCode ? `${Math.min(sq.k * 14, 520)}ms` : '0ms');
+      sq.el.style.setProperty('--delay', animate && showCode ? `${sq.delay}ms` : '0ms');
       sq.el.style.transform = `translate(${sq.x.toFixed(1)}px, ${(showCode ? sq.y : sq.base).toFixed(1)}px)`;
     });
+  }
+
+  // Headline number in the code step counts up once, the first time it is shown.
+  const statNum = story.querySelector('[data-count-to]');
+  let counted = false;
+  function countUp() {
+    if (counted || !statNum) return;
+    counted = true;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const to = +statNum.dataset.countTo;
+    const final = statNum.textContent;
+    const t0 = performance.now();
+    const dur = 1400;
+    const tick = (now) => {
+      const t = Math.min(1, (now - t0) / dur);
+      const eased = 1 - (1 - t) ** 3;
+      statNum.textContent = t < 1 ? fmtNum(Math.round((to * eased) / 10) * 10) : final;
+      if (t < 1) requestAnimationFrame(tick);
+    };
+    statNum.textContent = '0';
+    requestAnimationFrame(tick);
   }
 
   function setState(next) {
@@ -225,6 +244,7 @@ export function initChart(story) {
     story.dataset.state = state;
     hideTip();
     apply(true);
+    if (state === 'code') countUp();
   }
 
   // Tooltip + click-through

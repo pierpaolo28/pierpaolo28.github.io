@@ -20,9 +20,10 @@
 {% seo %}
 {% feed_meta %}
 <link rel="alternate" type="application/atom+xml" title="{{ site.title }} — Tips" href="{{ '/feed/tips.xml' | relative_url }}">
-<link rel="icon" href="{{ '/assets/img/icons/favicon.ico' | relative_url }}?v=2" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/img/icons/favicon-32x32.png' | relative_url }}?v=2">
-<link rel="apple-touch-icon" href="{{ '/assets/img/icons/apple-touch-icon.png' | relative_url }}?v=2">
+<link rel="icon" href="{{ '/assets/img/icons/favicon.ico' | relative_url }}?v=3" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/img/icons/favicon-32x32.png' | relative_url }}?v=3">
+<link rel="icon" type="image/png" sizes="16x16" href="{{ '/assets/img/icons/favicon-16x16.png' | relative_url }}?v=3">
+<link rel="apple-touch-icon" href="{{ '/assets/img/icons/apple-touch-icon.png' | relative_url }}?v=3">
 <link rel="manifest" href="{{ '/manifest.json' | relative_url }}">
 {% for src in page.extra_scripts %}<script src="{{ src }}" async defer></script>
 {% endfor %}
@@ -32,12 +33,12 @@
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous" onload="renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'\\(',right:'\\)',display:false}]})"></script>
 {% endif %}
 <script type="module" src="{{ '/assets/js/main.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
-{% if site.analytics.ga4 != "" and site.analytics.ga4 and jekyll.environment == "production" %}
+{% if site.analytics.ga4 and site.analytics.ga4 != "" and jekyll.environment == "production" %}
 <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.analytics.ga4 }}"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag() { dataLayer.push(arguments); }
   gtag("js", new Date());
-  gtag("config", "{{ site.analytics.ga4 }}", { anonymize_ip: true });
+  gtag("config", "{{ site.analytics.ga4 }}");
 </script>
 {% endif %}
