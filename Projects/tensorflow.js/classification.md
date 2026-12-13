@@ -7,6 +7,7 @@ featured-img: tfjs
 img-type: jpg
 permalink: Projects/tensorflow.js/classification.html
 github: https://github.com/pierpaolo28/Artificial-Intelligence-Projects/tree/master/Google%20AI%20tools/tensorflow.js
+description: 'The dataset used is for this example is the "Wine Data Set".'
 ---
 
 <script src="script2.js"></script>

@@ -103,7 +103,7 @@ Nowadays it can be quite easy to create a product online and try to sell it on v
 * Books, tutorials, articles, templates
 * Application Programming Interfaces (APIs) available on demand
 
-One of the most commonly used platforms, in order to sell digital products, is [Gumroad](https://gumroad.com/). APIs can instead be publicly advertised on platforms such as [RapidAPI](https://rapidapi.com/hub). In case you are interested in learning more about how to create your own APIs and make them available online in order to generate profit, additional information is available at [this link.](/api-as-a-product-how-to-sell-your-work-when-all-you-know-is-a-back-end-bd78b1449119)
+One of the most commonly used platforms, in order to sell digital products, is [Gumroad](https://gumroad.com/). APIs can instead be publicly advertised on platforms such as [RapidAPI](https://rapidapi.com/hub). In case you are interested in learning more about how to create your own APIs and make them available online in order to generate profit, additional information is available at [this link.](https://towardsdatascience.com/api-as-a-product-how-to-sell-your-work-when-all-you-know-is-a-back-end-bd78b1449119)
 
 For example, I created in the past an API to automatically [convert Medium blogs into a Markdown format](https://rapidapi.com/pierpaolo28/api/towards-data-science-article-to-markdown-blog-converter/) ready to be used for Jekyll based websites, and a digital product in order to [help Notion users to create study notes](https://pierpaolo28.gumroad.com/l/kpaXhZ).
 

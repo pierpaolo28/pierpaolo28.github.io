@@ -1,93 +1,136 @@
-# SITE CONFIGURATION
+# Site
 title: Pier Paolo Ippolito
 name: Pier Paolo Ippolito
-author: pierpaolo28
-description: >
-  Welcome to my website! Here you can find some of my published works and blogs (1.5M+ views). If you have any questions, feel free to get in touch.
-url: "https://ppiconsulting.dev/"
+description: >-
+  Welcome to my website! Here you can find some of my published works and blogs (1.5M+ views).
+  If you have any questions, feel free to get in touch.
+tagline: Data Science · Machine Learning · Product Development
+url: "https://ppiconsulting.dev"
+baseurl: ""
+lang: en-GB
+timezone: Europe/London
 
-# SEO PLUGIN
+author:
+  name: Pier Paolo Ippolito
+  url: https://ppiconsulting.dev/about/
+  twitter: Pier_Paolo_28
+
+twitter:
+  username: Pier_Paolo_28
+  card: summary_large_image
+
 social:
   name: Pier Paolo Ippolito
   links:
     - https://www.linkedin.com/in/pierpaolo28/
+    - https://github.com/pierpaolo28
     - https://www.kaggle.com/pierpaolo28
     - https://pierpaoloippolito28.medium.com/
     - https://twitter.com/Pier_Paolo_28
 
-# THEME SETTINGS
-navigation: # Navigation links
-  - { name: "Home", link: "/" }
-  - { name: "Projects", link: "/work.html" }
-  - { name: "Blog", link: "/blog/index.html" }
-  - { name: "Books", link: "/blog/publications.html" }
-  - { name: "Products", link: "/products/" }
-  - { name: "Services", link: "/services/" }
-  - { name: "About", link: "/about/" }
+webmaster_verifications:
+  google: Zkrpcge71CkhGPEkXP2eq2Bqe4Glh5q_uvpt2Ond624
 
-tagline: >
-  Welcome to my website! Here you can find some of my published works and blogs (1.5M+ views). If you have any questions, feel free to get in touch.
+# Default social-card image for pages without their own.
+image: /assets/img/og-default.png
 
-hero_img: posts/intro.jpg
-excerpt_separator: <!--end_excerpt-->
-
-twitter_username: Pier_Paolo_28
 github_username: pierpaolo28
+twitter_username: Pier_Paolo_28
 medium_username: pierpaoloippolito28
+linkedin_username: pierpaolo28
+kaggle_username: pierpaolo28
+
+# Primary navigation (header). Secondary links live in the footer.
+navigation:
+  - { name: "Writing",      link: "/blog/" }
+  - { name: "Tips",         link: "/blog/tips.html" }
+  - { name: "Projects",     link: "/work.html" }
+  - { name: "Publications", link: "/blog/publications.html" }
+  - { name: "Products",     link: "/products/" }
+  - { name: "Services",     link: "/services/" }
+  - { name: "About",        link: "/about/" }
+
+newsletter:
+  action: "https://github.us3.list-manage.com/subscribe/post?u=ef500ef45f8aed2f720046461&id=f27cd55314&f_id=00774ae2f0"
+  honeypot: "b_ef500ef45f8aed2f720046461_f27cd55314"
 
 disqus:
   shortname: pier-paolo-website
+  # Existing threads are keyed by the identifier the old site generated:
+  # "https://ppiconsulting.dev/" + page.url (note the resulting double slash,
+  # e.g. https://ppiconsulting.dev//blog/blog1/). Keep this exactly as is or
+  # every post's comment history will appear empty.
+  identifier_base: "https://ppiconsulting.dev/"
 
-google_tag_manager: UA-138942304-1
+# Google Analytics 4 measurement ID (property 315032381, web data stream).
+# Only loaded in production builds (JEKYLL_ENV=production).
+analytics:
+  ga4: "G-DY9EDFVT3V"
 
-# BUILD SETTINGS
+excerpt_separator: <!--end_excerpt-->
+
+# Build
 markdown: kramdown
-highlighter: rouge # or pygments or null
-# theme: jekyll-sleek # Uncomment if you're using the theme as a ruby gem
-exclude:
-  - README.md
-  - node_modules
-  - script
-  - package.json
-  - package-lock.json
-  - Gemfile
-  - Gemfile.lock
-  - vendor
-  - npm-debug.log
-  - gulpfile.js
-  - sleek.jpg
+highlighter: rouge
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+  hard_wrap: false
+  auto_ids: true
 
-include: ["_pages"]
-
-compress_html:
-  clippings: all
+sass:
+  style: compressed
+  sass_dir: _sass
 
 collections:
   tips:
-    sort_by: date
     output: true
-    permalink: blog/:collection/:title/
+    permalink: /blog/:collection/:title/
   books:
-    sort_by: date
     output: true
-    permalink: blog/:collection/:title/
+    permalink: /blog/:collection/:title/
   work:
-    sort_by: date
     output: true
-    permalink: Projects/:title.html
-  sections:
-    sort_by: date
-    output: true
+    permalink: /Projects/:title.html
   publications:
-    sort_by: date
     output: true
-    permalink: blog/:collection/:title/
+    permalink: /blog/:collection/:title/
+
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post, comments: true, nav: Writing }
+  - scope: { path: "", type: tips }
+    values: { layout: post, kind: Tip, comments: true, nav: Tips }
+  - scope: { path: "", type: books }
+    values: { layout: post_book, nav: Publications }
+  - scope: { path: "", type: publications }
+    values: { layout: post_body, nav: Publications }
+  - scope: { path: "", type: work }
+    values: { layout: post_body, nav: Projects }
+
+feed:
+  path: feed.xml
+  posts_limit: 30
+  collections:
+    tips:
+      path: "/feed/tips.xml"
 
 plugins:
   - jekyll-sitemap
   - jekyll-seo-tag
-  - jekyll-paginate
+  - jekyll-feed
+  - jekyll-redirect-from
   - jemoji
 
-paginate: 7
-paginate_path: "/blog/blog/page:num/"
+exclude:
+  - README.md
+  - LICENSE.md
+  - Gemfile
+  - Gemfile.lock
+  - Dockerfile
+  - docker-compose.yml
+  - node_modules
+  - vendor
+  - script
+  - .github
+  - .jekyll-cache

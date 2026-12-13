@@ -1,0 +1,47 @@
+{%- assign policy = '/cookies/' | relative_url -%}
+<section class="consent" data-consent-banner aria-labelledby="consent-banner-title" hidden>
+  <div class="consent__inner">
+    <div class="consent__copy">
+      <h2 class="label" id="consent-banner-title">Cookies</h2>
+      <p>With your permission, this site uses Google Analytics to count visits and loads third-party features (Disqus comments, Crisp chat, Buy Me a Coffee and embedded media) that set their own cookies. You can change your mind at any time. <a href="{{ policy }}">Cookie policy</a></p>
+    </div>
+    <div class="consent__actions">
+      <button type="button" class="btn" data-consent-reject>Reject all</button>
+      <button type="button" class="btn" data-consent-accept>Accept all</button>
+      <button type="button" class="consent__more" data-consent-open>Choose</button>
+    </div>
+  </div>
+</section>
+<dialog class="consent-dialog" data-consent-dialog aria-labelledby="consent-dialog-title">
+  <form method="dialog" class="consent-dialog__form">
+    <h2 id="consent-dialog-title">Cookie settings</h2>
+    <p class="consent-dialog__intro">Choose what this site may load. Your choice is stored in your browser for 12 months. <a href="{{ policy }}">Cookie policy</a></p>
+    <div class="consent-opt">
+      <div class="consent-opt__head">
+        <h3 id="c-nec">Necessary</h3>
+        <span class="consent-opt__state">Always on</span>
+      </div>
+      <p>Remembers your theme and these choices in your browser, and protects the contact form from spam with hCaptcha.</p>
+    </div>
+    <div class="consent-opt">
+      <div class="consent-opt__head">
+        <h3><label for="c-analytics">Analytics</label></h3>
+        <input class="switch" type="checkbox" id="c-analytics" name="analytics" autofocus aria-describedby="c-analytics-d">
+      </div>
+      <p id="c-analytics-d">Google Analytics 4 counts visits and shows which pages are read.</p>
+    </div>
+    <div class="consent-opt">
+      <div class="consent-opt__head">
+        <h3><label for="c-embeds">Third-party content</label></h3>
+        <input class="switch" type="checkbox" id="c-embeds" name="embeds" aria-describedby="c-embeds-d">
+      </div>
+      <p id="c-embeds-d">Disqus comments, Crisp live chat, the Buy Me a Coffee widget, and YouTube, Spotify, X and LinkedIn embeds. These providers set their own cookies.</p>
+    </div>
+    <div class="consent-dialog__actions">
+      <button type="button" class="btn" data-consent-reject>Reject all</button>
+      <button type="button" class="btn" data-consent-save>Save choices</button>
+      <button type="button" class="btn" data-consent-accept>Accept all</button>
+    </div>
+    <button type="button" class="consent-dialog__close" data-consent-close aria-label="Close cookie settings">Close</button>
+  </form>
+</dialog>

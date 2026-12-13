@@ -1,6 +1,21 @@
-.sass-cache/
-.jekyll-cache/
+# Jekyll
 _site/
-Gemfile
-Gemfile.lock
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
+
+# Ruby
 vendor/
+.bundle/
+
+# Node (should anyone add a toolchain later)
+node_modules/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
+*.log

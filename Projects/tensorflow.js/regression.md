@@ -7,6 +7,7 @@ featured-img: tfjs
 img-type: jpg
 permalink: Projects/tensorflow.js/regression.html
 github: https://github.com/pierpaolo28/Artificial-Intelligence-Projects/tree/master/Google%20AI%20tools/tensorflow.js
+description: 'The dataset used is for this example is the "Swedish Committee on Analysis of Risk Premium in Motor Insurance" dataset.'
 ---
 
 <script src="script.js"></script>

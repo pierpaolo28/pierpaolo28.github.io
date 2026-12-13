@@ -1,0 +1,10 @@
+---
+layout: null
+sitemap: false
+---
+# Search engines and AI agents are welcome to read and cite this site.
+# A Markdown index of every article for language models: {{ '/llms.txt' | absolute_url }}
+User-agent: *
+Allow: /
+
+Sitemap: {{ '/sitemap.xml' | absolute_url }}

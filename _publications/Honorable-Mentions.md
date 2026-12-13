@@ -2,6 +2,7 @@
 layout: post_body
 date: 2020-10-20
 sticky: true
+pinned: 3
 ---
 
 In this post are available a list of links where my work has been republished or acknowledged in different areas (e.g. different languages, publications, companies and universities).
