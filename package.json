@@ -1,0 +1,17 @@
+{
+  "name": "ppiconsulting-dev",
+  "private": true,
+  "description": "Helper scripts for the ppiconsulting.dev Jekyll site (the site itself needs only Ruby).",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "images": "node script/image-dims.mjs",
+    "cards": "node script/og-cards.mjs",
+    "favicons": "node script/favicons.mjs",
+    "github-stats": "node script/github-stats.mjs",
+    "postinstall": "playwright install chromium"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.1"
+  }
+}

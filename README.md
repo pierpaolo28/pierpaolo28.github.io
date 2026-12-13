@@ -1,217 +1,232 @@
-# pierpaolo28.github.io
+<h1 align="center">ppiconsulting.dev</h1>
 
-Source for **[ppiconsulting.dev](https://ppiconsulting.dev)**: Pier Paolo Ippolito's
-personal site, blog and project archive.
+<p align="center">
+  The personal website, blog and project archive of <strong>Pier Paolo Ippolito</strong>.<br>
+  <a href="https://ppiconsulting.dev">Visit the site</a> ·
+  <a href="https://ppiconsulting.dev/blog/">Writing</a> ·
+  <a href="https://ppiconsulting.dev/work.html">Projects</a> ·
+  <a href="https://ppiconsulting.dev/about/">About</a>
+</p>
 
-Built with **Jekyll 4** and deployed to **GitHub Pages** by GitHub Actions (needed
-because the site uses a custom plugin).
+<p align="center">
+  <a href="https://github.com/pierpaolo28/pierpaolo28.github.io/actions/workflows/jekyll.yml"><img alt="Build and deploy" src="https://github.com/pierpaolo28/pierpaolo28.github.io/actions/workflows/jekyll.yml/badge.svg"></a>
+</p>
 
-## Stack
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/home-dark.jpg">
+  <img alt="The ppiconsulting.dev home page: name, short bio, key figures and the archive chart." src=".github/readme/home-light.jpg">
+</picture>
 
-| Layer        | Choice |
-| ------------ | ------ |
-| Generator    | Jekyll 4.3, kramdown (GFM), rouge |
-| Plugins      | `jekyll-seo-tag`, `jekyll-sitemap`, `jekyll-feed`, `jekyll-redirect-from`, `jemoji`, plus `_plugins/editorial.rb` (Nokogiri) |
-| Styles       | Dart Sass partials in `_sass/`, CSS custom-property tokens, light/dark themes |
-| Scripts      | Vanilla ES modules: `assets/js/main.js`, `assets/js/chart.js` (home-page story chart, loaded on demand) |
-| Fonts        | Self-hosted Newsreader (variable, roman + italic) and IBM Plex Mono in `assets/fonts/` |
-| Deploy       | `.github/workflows/jekyll.yml` → GitHub Pages |
+## What's here
 
-## Project layout
+More than a hundred essays and tips on data science, machine learning and generative AI,
+along with projects, publications, talks and book notes. The home page tells the story of
+the archive as you scroll: one dot per essay, regrouped by year and by topic, then the
+GitHub contributions behind it.
 
-```
-_config.yml            site settings, navigation, collections, defaults
-_plugins/editorial.rb  build-time editorial pass (see below)
-_layouts/              default · home · page · post · post_body · post_book
-_includes/             head · header · footer · subscribe · share · comments · toc · …
-_sass/                 fonts · tokens · base · layout · components · prose · code ·
-                       article · story · pages · print
-assets/css/main.scss   stylesheet entry
-assets/js/             main.js (site behaviour), chart.js (home scrollytelling chart)
-_posts/ _tips/         essays and short tips  → /blog/blogN/, /blog/tips/<slug>/
-_work/                 projects               → /Projects/<name>.html
-_publications/ _books/ publications & talks, book notes
-blog/                  listing pages (writing, tips, publications, books, categories, tags)
-about.md services.md products.md contact.md certifications.md
-sw.js                  kill switch that unregisters the old site's service worker
-```
+<img alt="The home page chart, with essays grouped by year and coloured by topic." src=".github/readme/home-story.jpg">
 
-### What `_plugins/editorial.rb` does
+The site is built with [Jekyll](https://jekyllrb.com) and published to GitHub Pages
+automatically whenever `master` changes.
 
-- **Generator:** computes each post's cover, dek, description and reading time,
-  and builds `site.data.archive` (per-year/topic counts) for the home-page chart.
-- **Post clean-up** (posts and tips): pulls the leading image out as the cover (with
-  its caption), removes the title duplicated in the body, promotes a subtitle heading
-  to the dek, and shifts headings so the body starts at `h2`.
-- **Every page:** lazy-loads images and iframes, caps Medium CDN images at 1400px,
-  wraps tables so they scroll, makes code blocks keyboard-focusable, adds
-  `rel="noopener"` to links that open a new tab, and turns legacy "📝 Please Note"
-  tables into `<aside class="note">`.
-- **`isolate: true | slides`** (front matter): for raw Jupyter/reveal.js exports that
-  carry global CSS. The export is written to `<page>-notebook.html` and embedded in a
-  same-origin iframe that `main.js` resizes to fit its content (`slides` uses a fixed
-  16:10 frame instead).
+---
 
-## Local development
+## Run it locally
 
-### Docker (recommended, any CPU architecture)
+You need either **Docker**, or **Ruby 3.1+** with Bundler.
 
 ```bash
-docker compose up        # http://localhost:4000 with livereload
+docker compose up                    # with Docker
+bundle install && bundle exec jekyll serve --livereload   # without Docker
 ```
 
-### Native
+Then open <http://localhost:4000>. Pages reload as you edit.
 
-```bash
-bundle install
-bundle exec jekyll serve --livereload
-```
+Analytics only load in production builds, so local visits are never counted.
 
-Needs Ruby 3.1+ and Bundler. Run `JEKYLL_ENV=production bundle exec jekyll build`
-to get a production build (analytics are only emitted in production).
+## Publishing something new
 
-## Writing
+Every kind of content is a Markdown file in its own folder. Copy a recent file from the
+same folder, change the text, and push.
 
-### Essay (`_posts/YYYY-MM-DD-slug.md`)
+| To add a…           | Create a file in   | Example name                         | Appears at                    |
+| ------------------- | ------------------ | ------------------------------------ | ----------------------------- |
+| Essay               | `_posts/`          | `2026-12-20-My-New-Essay.md`         | `/blog/blog103/` (set below)  |
+| Tip                 | `_tips/`           | `My-Tip.md`                          | `/blog/tips/My-Tip/`          |
+| Project             | `_work/`           | `my-project.md`                      | `/Projects/my-project.html`   |
+| Publication or talk | `_publications/`   | `My-Talk.md`                         | `/blog/publications/My-Talk/` |
+| Book notes          | `_books/`          | `My-Book.md`                         | `/blog/books/My-Book/`        |
+
+### An essay, start to finish
 
 ```yaml
 ---
-title: "Article title"
-date: 2026-12-01
-categories: [Generative AI]   # first category picks the topic colour and related essays
-permalink: blog/blog103/
-math: true                    # optional: loads KaTeX
+title: "My new essay"
+date: 2026-12-20
+categories: [Generative AI]    # the first one sets the topic colour on the home chart
+permalink: blog/blog103/       # next number in the series
 ---
+
+![A short description of the image](/assets/img/posts/my-cover.jpg)
+
+*An optional one-line subtitle in italics.*
+
+The essay starts here…
 ```
 
-The cover, dek and description come from the body automatically: start the post
-with an image (caption optional) and, if you want one, an italic subtitle line.
-You can also set `dek:` and `description:` explicitly, or override the cover with
-`cover: { src: /assets/img/posts/x.jpg, alt: "…", caption: "…" }`.
+That's all the front matter you need. The first image becomes the cover and the italic
+line becomes the subtitle. The share preview text is taken from the opening paragraph.
+Add `math: true` if the essay uses LaTeX.
 
-### Images in posts
+### Then, before you push
 
-Image-only paragraphs become figures. Large landscape images (≥ 1200px wide and
-at least 1.2:1) automatically break out of the text column to a **wide** 72rem
-frame; smaller ones stay at text width. Override per image with a kramdown class:
+If the new content has images, or you added or renamed a page, refresh the generated
+assets once:
+
+```bash
+npm install            # first time only: installs Playwright for the scripts below
+npm run images         # records image sizes (wide images and no layout jumps)
+bundle exec jekyll build
+npm run cards          # renders share previews for LinkedIn, X, WhatsApp, Slack…
+```
+
+Commit the files these update (`_data/` and `assets/img/og/`) along with your content.
+Skipping them is not fatal: the page still works, it just uses a plainer share image
+and a standard image width until you run them.
+
+### Handy front-matter options
+
+| Option                                     | What it does                                                          |
+| ------------------------------------------ | --------------------------------------------------------------------- |
+| `pinned: 1`                                | Keeps a publication at the top of Publications & Talks (1, 2, 3…)     |
+| `description: "…"`                         | Sets the search and share text yourself instead of the first paragraph |
+| `cover: { src: …, alt: "…", caption: "…" }` | Uses a different cover than the first image                           |
+| `images: text`                             | Keeps every image at text width on that page                          |
+| `redirect_from: [/old-url/]`               | Keeps an old address working after you move a page                    |
+| `comments: false`                          | Hides the comments section                                            |
+
+In the body, add `{: .wide}`, `{: .full}` or `{: .narrow}` after an image to choose its
+width yourself:
 
 ```markdown
-![Alt text](/assets/img/posts/chart.png){: .wide}    <!-- or .full (edge to edge) / .narrow -->
+![Sales by region](/assets/img/posts/chart.png){: .wide}
 ```
 
-Set `images: text` in front matter to switch the automatic rule off for a page.
+**Never delete a published page.** Move it and add `redirect_from` with the old address,
+so links and search results keep working.
 
-The build reads true image sizes from `_data/image_dims.json` (also used for
-`width`/`height` attributes, which prevents layout shift). **After adding a post
-with new images, run:**
-
-```bash
-node script/image-dims.mjs          # measures only images not yet recorded
-```
-
-Legacy `cdn-images-1.medium.com` images are served from Medium's current CDN
-(`miro.medium.com`) with a responsive `srcset`.
-
-### Share previews (LinkedIn, X, Slack, WhatsApp…)
-
-Every page has a 1200×630 share card in `assets/img/og/` showing its section,
-title and cover (photos fill the panel; diagrams and slides are shown whole).
-**After adding or retitling content, build once and render the new cards:**
-
-```bash
-bundle exec jekyll build && node script/og-cards.mjs   # needs Playwright
-```
-
-Only new or changed cards are rendered. Pages without a card fall back to their
-cover, then to `assets/img/og-default.png`. Opt a page out with `og_card: false`.
-The preview text comes from `description:`, else the dek or summary, else the
-post's first paragraph.
-
-### Pinned publications
-
-Add `pinned: 1`, `pinned: 2`, … to a publication's front matter to keep it at the
-top of Publications & Talks (and the home section) in that order.
-
-### GitHub figures on the home page
-
-The home story's last step and the "GitHub stars" fact read `_data/github.json`.
-CI refreshes it before every build (and on a weekly schedule) using the workflow's
-`GITHUB_TOKEN`; to refresh locally:
-
-```bash
-node script/github-stats.mjs   # uses $GITHUB_TOKEN if set, else public data
-```
-
-If the fetch fails, the committed file is kept; without it, the GitHub step is hidden.
-
-### Search engines and AI agents
-
-- **Metadata:** jekyll-seo-tag plus `_plugins/editorial.rb`, which caps descriptions at
-  160 characters, drops the " | Pier Paolo Ippolito" title suffix when a title would be
-  truncated, and disambiguates titles shared by two pages. Pages without `description:`
-  use their `dek:`. `_includes/schema.html` adds Person (home, about) and breadcrumb
-  structured data.
-- **Moved pages:** keep old URLs alive with `redirect_from:` on the new page (or
-  `redirect_to:` for entries that only point elsewhere). Never delete a published URL.
-- **AI agents:** `/robots.txt` allows all crawlers; `/llms.txt` lists every article with a
-  link to its Markdown copy (`/blog/x/index.md`, `/Projects/p.md`), generated at build
-  time and linked from each page with `<link rel="alternate" type="text/markdown">`.
-
-### Cookie consent
-
-Nothing optional loads before the visitor chooses (EU ePrivacy/GDPR). Categories:
-`analytics` (Google Analytics 4, consent mode with ads signals always denied) and
-`embeds` (Disqus, Crisp, Buy Me a Coffee, YouTube/Spotify/X/LinkedIn). State lives in
-`window.ppiConsent` (`_includes/consent-head.html`); the banner and settings dialog are
-`_includes/consent.html` + `assets/js/consent.js`; the policy is `cookies.md`.
-
-- To gate a new third-party script: `<script type="text/plain" data-consent="embeds" data-src="…">`.
-- Spotify and LinkedIn iframes in posts are gated and YouTube iframes become click-to-play
-  facades automatically.
-- **Adding a service?** List it in `cookies.md` and the dialog, and bump `V` in
-  `consent-head.html` so everyone is asked again.
-
-### Favicons
-
-The icon set in `assets/img/icons/` is generated by `script/favicons.mjs` from the
-hand-drawn "P.P.I." logo in `assets/img/logo.svg` (paper on ink, strokes slightly
-thickened; the 16px tab icon uses the logo's first "P." because the full mark is too
-wide to read at that size). See the script header for rebuilding `favicon.ico` and
-cache-busting.
-
-### Tip (`_tips/Topic-Slug.md`)
-
-Same front matter as an essay. Listed at `/blog/tips.html`, with its own feed at
-`/feed/tips.xml`.
-
-### Project (`_work/name.md`)
-
-```yaml
 ---
-title: "Project name"
-date: 2024-01-01
-tags: [AI, Streamlit]
-featured-img: project-cover   # uses the _xs/_sm/_md/_lg variants in assets/img/posts/
-img-type: png
-summary: Short blurb shown under the title and on the Projects index.
-github: https://github.com/pierpaolo28/repo   # optional
----
+
+## How the site works
+
+<details>
+<summary><strong>Writing pages look after themselves</strong></summary>
+
+A small build plugin (`_plugins/editorial.rb`) tidies every article when the site builds,
+so posts imported from Medium years ago look as good as new ones:
+
+- picks out the cover image, subtitle, description and reading time;
+- lets large landscape images break out wider than the text, using their real sizes
+  (`_data/image_dims.json`), and serves old Medium images from Medium's current CDN;
+- makes tables scroll on phones, code blocks keyboard-friendly, and external links safe;
+- turns YouTube embeds into click-to-play previews and holds back other third-party
+  embeds until the visitor allows them (see *Privacy* below);
+- embeds old Jupyter or slide exports (`isolate: true` or `isolate: slides` in front
+  matter) in a frame so their styles can't leak into the site.
+
+</details>
+
+<details>
+<summary><strong>Privacy and cookies</strong></summary>
+
+Visitors in the EU (and everyone else) choose what loads. Until they do, nothing optional
+runs: no Google Analytics, no Disqus, no Crisp chat, no Buy Me a Coffee widget, no
+Spotify, X or LinkedIn embeds. Their choice is remembered for 12 months and can be changed
+from **Cookie settings** in the footer. The policy lives in `cookies.md`.
+
+To add a new third-party service:
+
+1. Load it only after consent:
+   `<script type="text/plain" data-consent="embeds" data-src="https://…"></script>`
+2. List it on the cookie policy page (`cookies.md`) and in the settings dialog
+   (`_includes/consent.html`).
+3. Increase `V` in `_includes/consent-head.html` so returning visitors are asked again.
+
+</details>
+
+<details>
+<summary><strong>Search engines and AI assistants</strong></summary>
+
+- Every page has a title, description, canonical address, share image and structured data;
+  the sitemap is at `/sitemap.xml`.
+- AI assistants are welcome: `/llms.txt` lists every article, and each article is also
+  published as plain Markdown next to the page (for example `/blog/blog1/index.md`).
+- Old addresses from earlier versions of the site redirect to their new pages.
+
+</details>
+
+<details>
+<summary><strong>Home page figures and GitHub stats</strong></summary>
+
+The essay and tip counts update by themselves. The GitHub figures come from
+`_data/github.json`, which the deploy workflow refreshes before every build and once a
+week. To refresh it by hand: `npm run github-stats`.
+
+</details>
+
+<details>
+<summary><strong>Favicon and logo</strong></summary>
+
+The browser icons are generated from the hand-drawn P.P.I. logo (`assets/img/logo.svg`)
+with `npm run favicons`. The script's header explains the two follow-up steps
+(building `favicon.ico` and bumping the `?v=` cache number).
+
+</details>
+
+<details>
+<summary><strong>Settings</strong></summary>
+
+Everything site-wide is in `_config.yml`:
+
+| Setting                   | Used for                                                            |
+| ------------------------- | ------------------------------------------------------------------- |
+| `title`, `description`    | Site name and the home page's search description                    |
+| `navigation`              | The links in the top menu                                           |
+| `analytics.ga4`           | Google Analytics 4 measurement ID (only loaded after consent)       |
+| `disqus`                  | Comments. Keep `identifier_base` as it is or existing threads will detach |
+| `newsletter`              | The Mailchimp sign-up form in the footer                            |
+| `image`                   | The fallback share image                                            |
+
+</details>
+
+<details>
+<summary><strong>Where things live</strong></summary>
+
+```
+_posts/  _tips/  _work/  _publications/  _books/    the content
+about.md  services.md  products.md  contact.md      standalone pages
+blog/                     listing pages (writing, tips, publications, books…)
+_layouts/  _includes/     page templates and shared pieces
+_sass/                    styles (design tokens, layout, article, home story…)
+assets/js/                site behaviour, home chart, cookie consent
+assets/img/               images, share cards (og/), icons, badges
+_plugins/editorial.rb     the build plugin described above
+script/                   helper scripts behind the npm commands
+_data/                    generated data: image sizes, share cards, GitHub stats
+.github/workflows/        build and deploy to GitHub Pages
 ```
 
-## Configuration
+</details>
 
-- **Analytics:** set `analytics.ga4` in `_config.yml` to a GA4 measurement ID
-  (`G-XXXXXXX`). The old Universal Analytics property no longer collects data.
-- **Newsletter:** `newsletter.action` and `newsletter.honeypot` (Mailchimp).
-- **Comments:** Disqus (`disqus.shortname`). Loads only when a reader clicks.
-- **Share image:** `assets/img/og-default.png` (1200×630) is the fallback;
-  posts use their cover.
+---
 
-## Deploy
+## Deploying
 
-Push to `master`. In **Settings → Pages**, set *Build and deployment* source to
-**GitHub Actions** (one-time setup).
+Push to `master` (or merge a pull request) and GitHub Actions builds and publishes the
+site, usually within two minutes. Pull requests get a build check without being published.
+Pages is set to deploy from **GitHub Actions** in the repository settings, and the
+`ppiconsulting.dev` domain is verified for this account.
 
 ## License
 
-MIT. See [`LICENSE.md`](LICENSE.md).
+The code is released under the MIT License (see [`LICENSE.md`](LICENSE.md)).
