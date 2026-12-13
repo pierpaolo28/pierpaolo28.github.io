@@ -47,10 +47,38 @@ jobs:
         id: pages
         uses: actions/configure-pages@v5
 
+      - name: Measure new images
+        # Records sizes of images added since the last commit of _data/image_dims.json.
+        # Never blocks a deploy: an unmeasured image simply renders without a size hint.
+        continue-on-error: true
+        run: node script/image-dims.mjs
+
       - name: Build site
         env:
           JEKYLL_ENV: production
         run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
+
+      - name: Render missing share cards
+        # Only installs a browser when a page has no up-to-date card.
+        id: cards
+        run: |
+          needed=$(node script/og-cards.mjs --needed)
+          echo "needed=$needed" >> "$GITHUB_OUTPUT"
+          echo "Share cards to render: $needed"
+          if [ "$needed" -gt 0 ]; then
+            npm install --ignore-scripts --no-audit --no-fund
+            npx playwright install --with-deps chromium
+            node script/og-cards.mjs
+          fi
+
+      - name: Rebuild with new share cards
+        if: steps.cards.outputs.needed != '0'
+        env:
+          JEKYLL_ENV: production
+        run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
+
+      - name: Check internal links
+        run: node script/check-links.mjs
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

@@ -1,0 +1,24 @@
+# Opens a pull request when a dependency has an update. The build runs on each
+# pull request (without deploying); merge it when the check is green.
+version: 2
+updates:
+  - package-ecosystem: bundler     # Jekyll and its plugins (Gemfile.lock)
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      jekyll:
+        patterns: ["*"]
+
+  - package-ecosystem: github-actions   # actions used by the build workflow
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: npm         # Playwright for the share-card script
+    directory: /
+    schedule:
+      interval: monthly

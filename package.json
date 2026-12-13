@@ -9,6 +9,7 @@
     "cards": "node script/og-cards.mjs",
     "favicons": "node script/favicons.mjs",
     "github-stats": "node script/github-stats.mjs",
+    "links": "node script/check-links.mjs",
     "postinstall": "playwright install chromium"
   },
   "devDependencies": {

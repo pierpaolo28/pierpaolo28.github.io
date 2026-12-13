@@ -5,12 +5,12 @@
 //
 //   bundle exec jekyll build && node script/og-cards.mjs   # render new/changed cards
 //   node script/og-cards.mjs --refresh                      # re-render all
+//   node script/og-cards.mjs --needed                       # print how many need rendering (CI)
 //
 // Needs Playwright (`npx playwright install chromium`, or run inside the
 // mcr.microsoft.com/playwright image). A card is re-rendered when its title,
 // label, cover or the template version changes (tracked in _data/og_cards.json).
 
-import { chromium } from 'playwright';
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
@@ -68,7 +68,10 @@ ${cover ? `<div class="c${/\.(png|gif|webp|svg)(\?|$)/i.test(cover) ? ' g' : ''}
 
 const hash = (it) => createHash('sha1').update(JSON.stringify([TEMPLATE_VERSION, it.title, it.kicker, it.cover, it.date])).digest('hex').slice(0, 12);
 const todo = items.filter((it) => refresh || state[it.slug] !== hash(it) || !existsSync(join(OUT, `${it.slug}.jpg`)));
+if (process.argv.includes('--needed')) { console.log(todo.length); process.exit(0); }
 console.log(`cards: ${items.length}; to render: ${todo.length}`);
+if (!todo.length) process.exit(0);
+const { chromium } = await import('playwright');
 
 // Serve _site over HTTP so fonts and local covers load exactly as on the site.
 const TYPES = { '.woff2': 'font/woff2', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.gif': 'image/gif', '.webp': 'image/webp', '.svg': 'image/svg+xml' };
