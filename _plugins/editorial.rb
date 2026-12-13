@@ -341,9 +341,17 @@ module Editorial
   # facade (privacy-enhanced youtube-nocookie.com, loaded only on click); the
   # rest wait for consent behind a placeholder with a direct link.
   YOUTUBE_EMBED = %r{\Ahttps?://(?:www\.)?youtube(?:-nocookie)?\.com/embed/([\w-]{6,})}.freeze
+  plotly = ["Plotly", ->(u) { u.sub(/\.embed\z/, "") }]
   GATED_EMBEDS = {
     "open.spotify.com" => ["Spotify", ->(u) { u.sub(%r{/embed(?:-podcast)?/}, "/").sub(/\?.*\z/, "") }],
     "www.linkedin.com" => ["LinkedIn", ->(u) { u.sub("/embed/feed/", "/feed/") }],
+    "prezi.com" => ["Prezi", ->(u) { u.sub(%r{/embed/?\z}, "/") }],
+    "plot.ly" => plotly,
+    "plotly.com" => plotly,
+    "chart-studio.plotly.com" => plotly,
+    "datawrapper.dwcdn.net" => ["Datawrapper", ->(u) { u }],
+    "datapane.com" => ["Datapane", ->(u) { u.sub(%r{/embed/?\z}, "/") }],
+    "public.tableau.com" => ["Tableau", ->(u) { u.sub(/\?.*\z/, "") }],
   }.freeze
 
   def gate_embed(f)
@@ -358,6 +366,7 @@ module Editorial
       ))
       return
     end
+    src = "https:#{src}" if src.start_with?("//")
     host = src[%r{\Ahttps?://([^/]+)}, 1]
     provider, page_for = GATED_EMBEDS[host]
     return unless provider
@@ -366,7 +375,7 @@ module Editorial
     link = page_for.call(src)
     gate = Nokogiri::HTML4::DocumentFragment.parse(
       %(<div class="embed-gate" data-provider="#{provider}"><div class="embed-gate__ph">) +
-      %(<p>This #{provider} embed sets third-party cookies.</p>) +
+      %(<p>This content is loaded from #{provider}, which may set its own cookies.</p>) +
       %(<p class="btn-row"><button type="button" class="btn" data-consent-once>Load #{provider}</button> ) +
       %(<button type="button" class="btn" data-consent-allow>Always allow</button></p>) +
       %(<p class="consent-note">“Always allow” loads embeds, comments and chat on every page. Change it any time in <button type="button" class="link-button" data-consent-open>Cookie settings</button>.</p>) +

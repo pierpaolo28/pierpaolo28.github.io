@@ -201,13 +201,15 @@ so posts imported from Medium years ago look as good as new ones:
 
 Visitors in the EU (and everyone else) choose what loads. Until they do, nothing optional
 runs: no Google Analytics, no Disqus, no Crisp chat, no Buy Me a Coffee widget, no
-Spotify, X or LinkedIn embeds. Their choice is remembered for 12 months and can be changed
+Spotify, X or LinkedIn embeds, and no Plotly, Datawrapper, Tableau or Prezi charts. Their choice is remembered for 12 months and can be changed
 from **Cookie settings** in the footer. The policy lives in `_pages/cookies.md`.
 
-To add a new third-party service:
+Embedded iframes from the providers listed in `GATED_EMBEDS` (in `_plugins/editorial.rb`)
+are held back automatically behind a "Load…" placeholder; YouTube becomes a click-to-play
+preview. To add a new third-party service:
 
-1. Load it only after consent:
-   `<script type="text/plain" data-consent="embeds" data-src="https://…"></script>`
+1. Load it only after consent: for an iframe, add its host to `GATED_EMBEDS`; for a
+   script, use `<script type="text/plain" data-consent="embeds" data-src="https://…"></script>`
 2. List it on the cookie policy page (`_pages/cookies.md`) and in the settings dialog
    (`_includes/consent.html`).
 3. Increase `V` in `_includes/consent-head.html` so returning visitors are asked again.

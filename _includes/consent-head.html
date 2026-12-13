@@ -7,7 +7,7 @@
 {%- endcomment -%}
 <script>
   window.ppiConsent = (function () {
-    var KEY = "ppi-consent", V = 1, MAX_AGE = 365 * 864e5, subs = [], state = null;
+    var KEY = "ppi-consent", V = 2, MAX_AGE = 365 * 864e5, subs = [], state = null;
     try {
       var c = JSON.parse(localStorage.getItem(KEY));
       if (c && c.v === V && Date.now() - c.ts < MAX_AGE) state = c;
