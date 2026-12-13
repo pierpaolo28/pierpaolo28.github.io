@@ -126,7 +126,7 @@ def main():
 """
 
     # Insert into file
-    file_path = "_publications/Thoughts.md"
+    file_path = "content/_publications/Thoughts.md"
     if not os.path.exists(file_path):
         print(f"Error: {file_path} not found.")
         return

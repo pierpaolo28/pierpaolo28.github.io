@@ -16,7 +16,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const OUT = join(ROOT, '_data/image_dims.json');
-const DIRS = ['_posts', '_tips', '_work', '_publications', '_books'];
+const DIRS = ['_posts', '_tips', '_work', '_publications', '_books'].map((d) => `content/${d}`);
 const refresh = process.argv.includes('--refresh');
 
 const walk = (d) => readdirSync(d).flatMap((f) => {

@@ -1,6 +1,7 @@
 ---
 layout: null
 sitemap: false
+permalink: /llms.txt
 ---
 {%- assign about = site.pages | where: "url", "/about/" | first -%}
 # {{ site.title }}

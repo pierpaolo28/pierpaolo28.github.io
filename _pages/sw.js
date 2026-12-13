@@ -1,3 +1,8 @@
+---
+permalink: /sw.js
+layout: null
+sitemap: false
+---
 // The previous site registered a cache-first service worker at this URL.
 // This replacement unregisters itself and clears its caches so returning
 // visitors get the current site instead of a stale cached copy.

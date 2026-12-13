@@ -1,3 +1,8 @@
+---
+permalink: /manifest.json
+layout: null
+sitemap: false
+---
 {
   "name": "Pier Paolo Ippolito",
   "short_name": "Pier Paolo Ippolito",
