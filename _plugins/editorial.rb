@@ -15,6 +15,7 @@ require "nokogiri"
 require "cgi"
 require "fileutils"
 require "json"
+require "uri"
 
 module Editorial
   STORY_COLLECTIONS = %w(posts tips).freeze
@@ -122,10 +123,13 @@ module Editorial
       level = head.name[1].to_i
       head.remove
       sub = first_element(frag)
-      # A Medium subtitle is the only heading at its level (sections sit one
-      # level deeper). If siblings share its level it is a section heading
-      # ("Introduction", "Set-Up", …) and must stay in the body.
-      if sub&.element? && sub.name == "h#{level + 1}" && !out[:dek] && frag.css(sub.name).size == 1
+      # A Medium subtitle is either the only heading at its level (sections
+      # sit one level deeper) or is followed straight away by a section at
+      # the title's level. If the next heading shares its level it is a
+      # section heading ("Introduction", "Set-Up", …) and must stay.
+      next_head = sub&.element? ? sub.xpath("following-sibling::*[self::h1 or self::h2 or self::h3 or self::h4 or self::h5 or self::h6]").first : nil
+      subtitle = frag.css("h#{level + 1}").size == 1 || (next_head && next_head.name[1].to_i <= level)
+      if sub&.element? && sub.name == "h#{level + 1}" && !out[:dek] && subtitle
         out[:dek] = sub.inner_html.strip
         sub.remove
       end
@@ -347,6 +351,55 @@ module Editorial
   def html_doc?(doc)
     doc.output_ext == ".html"
   end
+
+  # Large animated GIFs are served as video: a GIF with a sibling .mp4 (made
+  # from it, see the README) is replaced by a muted, looping <video> that
+  # main.js plays only while on screen. The GIF itself stays published, so
+  # any outside page embedding its URL keeps working.
+  GIF_LOCAL = %r{\A(?:https?://(?:www\.)?ppiconsulting\.dev)?(/[^?#"]+)\.gif\z}i.freeze
+
+  def gif_videos(frag, source, page_url = "/")
+    frag.css("img").each do |img|
+      src_attr = img["src"].to_s
+      next unless src_attr.match?(/\.gif\z/i)
+      # Relative paths ("../../assets/x.gif") resolve against the page URL.
+      unless src_attr.start_with?("/") || src_attr.match?(%r{\Ahttps?://}i)
+        src_attr = (URI.join("https://ppiconsulting.dev#{page_url}", src_attr).path rescue next)
+      end
+      m = src_attr.match(GIF_LOCAL) or next
+      base = m[1]
+      next unless File.file?(File.join(source, "#{base}.mp4"))
+      doc = img.document
+      video = Nokogiri::XML::Node.new("video", doc)
+      video["class"] = img["class"] if img["class"]
+      %w(width height).each { |a| video[a] = img[a] if img[a] }
+      unless video["width"]
+        # GIF logical screen size: little-endian width/height at bytes 6-9.
+        head = File.binread(File.join(source, "#{base}.gif"), 10) rescue nil
+        if head && head.bytesize == 10 && head.start_with?("GIF")
+          w, h = head.byteslice(6, 4).unpack("v2")
+          video["width"], video["height"] = w.to_s, h.to_s
+        end
+      end
+      %w(muted loop playsinline controls).each { |a| video[a] = "" }
+      video["preload"] = "none"
+      poster = "#{base}.poster.jpg"
+      video["poster"] = poster if File.file?(File.join(source, poster))
+      alt = img["alt"].to_s.strip
+      video["aria-label"] = alt.empty? ? "Animation" : alt
+      video["data-gif"] = ""
+      src = Nokogiri::XML::Node.new("source", doc)
+      src["src"] = "#{base}.mp4"
+      src["type"] = "video/mp4"
+      video.add_child(src)
+      # Shown only by browsers that cannot play video.
+      fallback = Nokogiri::XML::Node.new("a", doc)
+      fallback["href"] = "#{base}.gif"
+      fallback.content = "View the animation"
+      video.add_child(fallback)
+      img.replace(video)
+    end
+  end
 end
 
 Jekyll::Hooks.register :documents, :post_convert do |doc|
@@ -358,6 +411,7 @@ Jekyll::Hooks.register :documents, :post_convert do |doc|
   end
   Editorial.size_figures(frag, doc.site.data["image_dims"], auto: doc.data["images"] != "text")
   Editorial.enhance(frag)
+  Editorial.gif_videos(frag, doc.site.source, doc.url)
   doc.content = frag.to_html
 end
 
@@ -366,6 +420,7 @@ Jekyll::Hooks.register :pages, :post_convert do |page|
   next unless page.respond_to?(:path) && page.path.end_with?(".md")
   frag = Editorial.parse(page.content)
   Editorial.enhance(frag)
+  Editorial.gif_videos(frag, page.site.source, page.url)
   page.content = frag.to_html
 end
 

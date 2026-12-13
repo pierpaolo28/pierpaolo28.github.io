@@ -172,7 +172,8 @@
 .post { --content: 43rem; --fig-wide: 72rem; }
 .post-body { container-type: inline-size; }
 .prose .fig { margin-block: 2.5em; }
-.prose .fig img { width: auto; max-width: 100%; }
+.prose .fig img,
+.prose .fig video[data-gif] { width: auto; max-width: 100%; }
 .prose .fig--wide,
 .prose .fig--full { --fig-w: min(var(--fig-wide), 100cqi - 2 * var(--gutter)); position: relative; z-index: 1; }
 .prose .fig--wide {
@@ -186,7 +187,9 @@
   margin-block: 3.5em;
 }
 .prose .fig--wide img,
-.prose .fig--full img { width: 100%; max-height: 88svh; object-fit: contain; }
+.prose .fig--full img,
+.prose .fig--wide video[data-gif],
+.prose .fig--full video[data-gif] { width: 100%; max-height: 88svh; object-fit: contain; }
 .prose .fig--full img { max-height: none; background: none; }
 .prose .fig--wide + p > em:only-child,
 .prose .fig--full + p > em:only-child { display: block; }

@@ -68,16 +68,20 @@
 }
 
 // Images ----------------------------------------------------------------
-.prose img {
+.prose img,
+.prose video[data-gif] {
   margin-inline: auto;
   background: #fff;
 }
 .prose p:has(> img:only-child),
+.prose p:has(> video:only-child),
 .prose p:has(> a:only-child > img:only-child) {
   margin-top: 2em;
 }
 .prose figure { margin-block: 2em; }
-.prose figure img { width: 100%; }
+.prose figure img,
+.prose figure video[data-gif] { width: 100%; }
+.prose video[data-gif]:not([controls]) { cursor: pointer; }
 .prose figcaption,
 .prose .figcaption_hack {
   display: block;

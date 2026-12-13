@@ -1,6 +1,7 @@
 ---
 layout: post_body
 date: 2019-05-30
+description: "Children can develop disabilities at birth. Identifying their problems at an early stage can lead to more consistent improvements later in life."
 github: https://github.com/pierpaolo28/Alleviate-Children-s-Health-Issues-through-Games-and-Machine-Learning
 ---
 
