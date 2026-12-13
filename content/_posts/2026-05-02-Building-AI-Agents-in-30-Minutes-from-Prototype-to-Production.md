@@ -5,7 +5,7 @@ permalink: blog/blog99/
 categories: [Generative AI]
 ---
 
-![Agents CLI in Agent Platform (Image by Author).](https://miro.medium.com/v2/resize:fit:4800/format:webp/1*_fXKb5a6w-1Kl3yK5-egFg.png)<br>Agents CLI in Agent Platform (Image by Author).
+![Agents CLI in Agent Platform (Image by Author).](/assets/img/medium/1-_fXKb5a6w-1Kl3yK5-egFg.png)<br>Agents CLI in Agent Platform (Image by Author).
 
 <!--end_excerpt-->
 
@@ -665,7 +665,7 @@ Techniques Summary
 
 Throughout this article, we explored several key techniques for building production agents:
 
-![Figure 1: Techniques Summary Table (Image by Author).](https://miro.medium.com/v2/resize:fit:1376/format:webp/1*PSNsb3FRGl89yvl7WBcLkA.png)<br>Figure 1: Techniques Summary Table (Image by Author).
+![Figure 1: Techniques Summary Table (Image by Author).](/assets/img/medium/1-PSNsb3FRGl89yvl7WBcLkA.png)<br>Figure 1: Techniques Summary Table (Image by Author).
 
 Each technique solves a specific problem in the agent development lifecycle. Combined, they create a complete path from prototype to production.
 

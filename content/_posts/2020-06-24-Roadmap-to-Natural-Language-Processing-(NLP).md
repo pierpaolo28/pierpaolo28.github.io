@@ -4,7 +4,7 @@ permalink: blog/blog43/
 categories: [Data Science]
 ---
 
-![Photo by [Kelly Sikkema](https://unsplash.com/@kellysikkema?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)](https://cdn-images-1.medium.com/max/11136/0*x2fhqjKco9CZsfeK)Photo by [Kelly Sikkema](https://unsplash.com/@kellysikkema?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)
+![Photo by [Kelly Sikkema](https://unsplash.com/@kellysikkema?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)](/assets/img/medium/0-x2fhqjKco9CZsfeK.jpeg)Photo by [Kelly Sikkema](https://unsplash.com/@kellysikkema?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)
 
 <!--end_excerpt-->
 
@@ -40,7 +40,7 @@ All of these preprocessing techniques can be easily applied to different types o
 
 Additionally, in order to extrapolate the language syntax and structure of our text, we can make use of techniques such as Parts of Speech (POS) Tagging and Shallow Parsing (Figure 1). Using these techniques, in fact, we explicitly tag each word with its lexical category (which is based on the phrase syntactic context).
 
-![Figure 1: Parts of Speech Tagging Example [1].](https://cdn-images-1.medium.com/max/2000/1*fRsFnY3Nk7y0hWcBbnzy6A.png)<br> Figure 1: Parts of Speech Tagging Example [1].
+![Figure 1: Parts of Speech Tagging Example [1].](/assets/img/medium/1-fRsFnY3Nk7y0hWcBbnzy6A.png)<br> Figure 1: Parts of Speech Tagging Example [1].
 
 ## Modelling Techniques
 
@@ -48,7 +48,7 @@ Additionally, in order to extrapolate the language syntax and structure of our t
 
 Bag of Words is a technique used in Natural Language Processing and [Computer Vision](https://towardsdatascience.com/roadmap-to-computer-vision-79106beb8be4) in order to create new features for training classifiers (Figure 2). This technique is implemented by constructing a histogram counting all the words in our document (not taking into account the word order and syntax rules).
 
-![Figure 2: Bag of Words [2]](https://cdn-images-1.medium.com/max/2000/1*ZBBlFr8_uj5owi4Z_YhzOw.jpeg)<br> Figure 2: Bag of Words [2]
+![Figure 2: Bag of Words [2]](/assets/img/medium/1-ZBBlFr8_uj5owi4Z_YhzOw.jpeg)<br> Figure 2: Bag of Words [2]
 
 One of the main problems which can limit the efficacy of this technique is the presence of prepositions, pronouns, articles, etc… in our text. In fact, these can all be considered as words which are likely to appear frequently in our text even without necessarily being really informative in finding out what are the main characteristics and topics in our document.
 
@@ -58,7 +58,7 @@ In order to solve this type of problem, a technique called “Term Frequency-Inv
 
 Latent Dirichlet Allocation (LDA) is a type of Topic Modelling technique. Topic Modelling is a field of research focused on finding out ways to cluster documents in order to discover latent distinguishing markers which can characterize them based on their content (Figure 3). Therefore, Topic Modelling can also be considered in this ambit as a [dimensionality reduction technique](https://towardsdatascience.com/feature-extraction-techniques-d619b56e31be) since it allows us to reduce our initial data to a limited set of clusters.
 
-![Figure 3: Topic Modelling [3]](https://cdn-images-1.medium.com/max/2000/1*Gct6iypi9qL8ZJ-kIWAswA.png)<br> Figure 3: Topic Modelling [3]
+![Figure 3: Topic Modelling [3]](/assets/img/medium/1-Gct6iypi9qL8ZJ-kIWAswA.png)<br> Figure 3: Topic Modelling [3]
 
 Latent Dirichlet Allocation (LDA) is an unsupervised learning technique used to find out latent topics which can characterize different documents and cluster together similar ones. This algorithm takes as input the number ***N*** of topics which are believed exists and then groups the different documents into ***N*** clusters of documents which are closely related to each other.
 
@@ -68,7 +68,7 @@ What characterises LDA from other clustering techniques such as K-Means Clusteri
 
 Word Embeddings are one of the most common ways to encode words as vectors of numbers which can then fed in into our Machine Learning models for inference. Word Embeddings aim to reliably transform our words into a vector space so that similar words are represented by similar vectors.
 
-![Figure 4: Word Embedding [4]](https://cdn-images-1.medium.com/max/2000/1*gTia0WpgIGM8nAfJQndMhw.png)<br> Figure 4: Word Embedding [4]
+![Figure 4: Word Embedding [4]](/assets/img/medium/1-gTia0WpgIGM8nAfJQndMhw.png)<br> Figure 4: Word Embedding [4]
 
 Nowadays, there are three main techniques used in order to create Word Embeddings: [Word2Vec](https://en.wikipedia.org/wiki/Word2vec), [GloVe](https://en.wikipedia.org/wiki/GloVe_(machine_learning)) and [fastText](https://en.wikipedia.org/wiki/FastText). All these three techniques, use a shallow neural network in order to create the desired word embedding.
 

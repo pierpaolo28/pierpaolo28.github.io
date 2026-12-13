@@ -4,7 +4,7 @@ permalink: blog/blog85/
 categories: [Data Engineering]
 ---
 
-![Photo by [Joao Branco](https://unsplash.com/@jfobranco?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)](https://cdn-images-1.medium.com/max/9792/0*lJX5ec98FLZdRel4)Photo by [Joao Branco](https://unsplash.com/@jfobranco?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)
+![Photo by [Joao Branco](https://unsplash.com/@jfobranco?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)](/assets/img/medium/0-lJX5ec98FLZdRel4.jpeg)Photo by [Joao Branco](https://unsplash.com/@jfobranco?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)
 
 <!--end_excerpt-->
 
@@ -18,7 +18,7 @@ As data architectures are becoming more and more mature, streaming is no longer 
 
 Some example applications for using streaming systems, can be processing: transaction data to spot anomalies, weather data, IoT data from remote locations, geo-location tracking, etc.
 
-![Figure 1: Batch vs Streaming (Image by Author).](https://cdn-images-1.medium.com/max/2168/1*54c2dKV4awb1W5w6B1kATA.png)<br>Figure 1: Batch vs Streaming (Image by Author).
+![Figure 1: Batch vs Streaming (Image by Author).](/assets/img/medium/1-54c2dKV4awb1W5w6B1kATA.png)<br>Figure 1: Batch vs Streaming (Image by Author).
 
 ## Real-Time vs Micro-Batch Processing
 
@@ -28,7 +28,7 @@ There are two key types of streaming processing systems: micro-batch and real-ti
 
 * In micro-batch processing systems, data points are instead not processed one by one but in small blocks and then returned after specific time intervals or once reached a maximum storage size. This type of approach favors therefore high throughput over low latency. Finally, micro-batch systems can be particularly useful if interested in performing complex operations such as aggregates (e.g. min, max, mean), joins, etc… on the fly before outputting the results in a storage system. Micro batch processing can therefore be considered a very good compromise between pure streaming and batch when performing for example hourly reporting tasks (e.g. mean weather temperature, etc.).
 
-![Figure 2: Real Time vs Micro Batch processing (Image by Author).](https://cdn-images-1.medium.com/max/3984/1*UIKU3Fm42fRZArfhekBEFg.png)<br>Figure 2: Real Time vs Micro Batch processing (Image by Author).
+![Figure 2: Real Time vs Micro Batch processing (Image by Author).](/assets/img/medium/1-UIKU3Fm42fRZArfhekBEFg.png)<br>Figure 2: Real Time vs Micro Batch processing (Image by Author).
 
 ## Choosing a Streaming Framework
 

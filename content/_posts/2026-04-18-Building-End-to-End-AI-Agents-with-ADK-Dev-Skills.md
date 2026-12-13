@@ -5,7 +5,7 @@ permalink: blog/blog98/
 categories: [Generative AI]
 ---
 
-![Building End to End AI Agents with ADK Dev Skills (Image by Author).](https://miro.medium.com/v2/resize:fit:2000/format:webp/1*kzcIyquyBiN1w5b1pytvaQ.png)<br>Building End to End AI Agents with ADK Dev Skills (Image by Author).
+![Building End to End AI Agents with ADK Dev Skills (Image by Author).](/assets/img/medium/1-kzcIyquyBiN1w5b1pytvaQ.png)<br>Building End to End AI Agents with ADK Dev Skills (Image by Author).
 
 <!--end_excerpt-->
 
@@ -71,7 +71,7 @@ This solves some real problems:
 Available Skills
 ----------------
 
-![Figure 1: Available ADK Dev Skills (Image by Author).](https://miro.medium.com/v2/resize:fit:2000/format:webp/1*LHkVuJOSdwYptLbJKl3Tsg.png)<br>Figure 1: Available ADK Dev Skills (Image by Author).
+![Figure 1: Available ADK Dev Skills (Image by Author).](/assets/img/medium/1-LHkVuJOSdwYptLbJKl3Tsg.png)<br>Figure 1: Available ADK Dev Skills (Image by Author).
 
 Compatibility
 -------------
@@ -547,7 +547,7 @@ Vague prompts like “Build an agent” don’t give the AI enough to work with.
 
 ### 3. Leverage the Right Skill for Each Phase
 
-![Figure 2: Mapping Skills to Example Prompts (Image by Author).](https://miro.medium.com/v2/resize:fit:2000/format:webp/1*v1w2yV172duhuQvucF5fyg.png)
+![Figure 2: Mapping Skills to Example Prompts (Image by Author).](/assets/img/medium/1-v1w2yV172duhuQvucF5fyg.png)
 
 4. Iterate with Evaluations
 ----------------------------

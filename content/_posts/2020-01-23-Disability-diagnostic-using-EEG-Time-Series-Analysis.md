@@ -4,7 +4,7 @@ permalink: blog/blog36/
 categories: [Medicine]
 ---
 
-![](https://cdn-images-1.medium.com/max/2000/1*pqHh8rgc98nA76zOao60jA.jpeg)
+![](/assets/img/medium/1-pqHh8rgc98nA76zOao60jA.jpeg)
 <span class="figcaption_hack">  <br> (Source:
 [http://epscicon.vidyaacademy.ac.in/wp-content/uploads/2017/12/eeg.jpg](http://epscicon.vidyaacademy.ac.in/wp-content/uploads/2017/12/eeg.jpg))</span>
 
@@ -61,7 +61,7 @@ repetition.
 
 The results obtained are summarised in Table 1.
 
-![](https://cdn-images-1.medium.com/max/2000/1*pArOi6Objcfayn66DjaQ4g.png) <br>
+![](/assets/img/medium/1-pArOi6Objcfayn66DjaQ4g.png) <br>
 <span class="figcaption_hack">Table 1: ML Classification Accuracy.</span>
 
 The Decision Tree achieved the most accurate result. Decision Tree is a type of
@@ -81,7 +81,7 @@ typically used for image recognition/classification but can be also used for
 time series analysis. This can be done by converting the time series in a
 grayscale image like format.
 
-![](https://cdn-images-1.medium.com/max/2000/1*baZYrb8G09j6VaEnn0LPAw.jpeg)
+![](/assets/img/medium/1-baZYrb8G09j6VaEnn0LPAw.jpeg)
 <span class="figcaption_hack">Figure 1: CNN's in EEG analysis [2]</span>
 
 The model architecture consisted of:
@@ -103,10 +103,10 @@ in this case the two inputs from the neurons and convert them in two
 probabilities that sum up to one. The greater probability was rounded up/down to
 either one or zero to represent the CNN output choice.
 
-![](https://cdn-images-1.medium.com/max/2000/1*k6FNgrMDDX4lfrOwgvZOjw.png)  <br>
+![](/assets/img/medium/1-k6FNgrMDDX4lfrOwgvZOjw.png)  <br>
 <span class="figcaption_hack">Equation 1: ReLU Activation Function</span>
 
-![](https://cdn-images-1.medium.com/max/2000/1*eGEjmzUs6YyO9PUlqMWHJw.png) <br>
+![](/assets/img/medium/1-eGEjmzUs6YyO9PUlqMWHJw.png) <br>
 <span class="figcaption_hack">Equation 2: Softmax Function</span>
 
 In order to optimize the training, the Adam (Adaptive Moment Estimation)
@@ -114,13 +114,13 @@ gradient descent algorithm was used, and the cross-entropy function was used to
 compute the model loss. The cross-entropy function, in a binary classification
 case, can be calculated by using Equation 3.
 
-![](https://cdn-images-1.medium.com/max/2000/1*cUXhykN3PsLn_1xo6zApeg.png) <br>
+![](/assets/img/medium/1-cUXhykN3PsLn_1xo6zApeg.png) <br>
 <span class="figcaption_hack">Equation 3: Cross-Entropy Function</span>
 
 This model achieved an overall validation accuracy of 94.58% in just thirty
 epochs of training.
 
-![](https://cdn-images-1.medium.com/max/2600/1*sObGuWIOPkRA4pzGuPdRQQ.png) <br>
+![](/assets/img/medium/1-sObGuWIOPkRA4pzGuPdRQQ.png) <br>
 <span class="figcaption_hack">Figure 2: CNN accuracy and loss</span>
 
 ### Conclusion

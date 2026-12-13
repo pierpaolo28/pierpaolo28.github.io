@@ -4,7 +4,7 @@ permalink: blog/blog56/
 categories: [Reinforcement Learning]
 ---
 
-![](https://miro.medium.com/max/608/1*3yyhR7SJHREHqZdRM4DzKA.gif)<br>
+![](/assets/img/medium/1-3yyhR7SJHREHqZdRM4DzKA.gif)<br>
 (Image Reproduced from [https://imgur.com/gallery/OVvOuYZ](https://imgur.com/gallery/OVvOuYZ))
 
 <!--end_excerpt-->
@@ -19,7 +19,7 @@ categories: [Reinforcement Learning]
 
 Some examples of the different environments and agents provided in Open AI Gym are: Atari Games, Robotic Tasks, Control Systems, etc…
 
-![](https://miro.medium.com/max/800/1*RQvnmGUUdMjUkouu5DiM7g.gif) <br>
+![](/assets/img/medium/1-RQvnmGUUdMjUkouu5DiM7g.gif) <br>
 Figure 1: Atari Game Example \[1\]
 
 If you are interested in finding out more about the theory behind the main concepts of Reinforcement Learning, additional information is available in [my previous article](https://towardsdatascience.com/getting-started-with-reinforcement-learning-cf2f2655854).
@@ -41,7 +41,7 @@ In order to quickly visualise this scenario, let’s instantiate the environment
         env.step(env.action\_space.sample()) # Sample random action
     env.close()
 
-![](https://miro.medium.com/max/1200/1*4KdnZZslkw9wTD9MbRncqQ.gif) <br>
+![](/assets/img/medium/1-4KdnZZslkw9wTD9MbRncqQ.gif) <br>
 Figure 2: Agent Performing Random Actions
 
 In order to improve our agent performances, we can then make use of the information's returned by the **_step_** function:
@@ -98,12 +98,12 @@ In the run function, we can then set the maximum number of timesteps allowed and
 
 Once trained our agent, a data frame will be returned containing all the main training metrics (Figure 3) which we can then use in order to identify which combination of hyperparameters can lead to a greater reward for our agent.
 
-![](https://miro.medium.com/max/1842/1*9FAvXQbFxY9SjQVme4lyUg.png) <br>
+![](/assets/img/medium/1-9FAvXQbFxY9SjQVme4lyUg.png) <br>
 Figure 3: Summary of the training metrics
 
 Making use of the returned data frame and the logged information, we can then easily visualise some key training metrics such us how using different parameters (eg. gamma and rate of learning values) can lead to different rewards over time (Figure 4).
 
-![](https://miro.medium.com/max/19200/1*ZaqZZLU1M7jvG93TgPdvKg.png) <br>
+![](/assets/img/medium/1-ZaqZZLU1M7jvG93TgPdvKg.png) <br>
 Figure 4: Hyperparameters Optimization Report
 
 Finally, using our identified best hyperparameters we can instantiate a new DQN model and log as a video the performance of our agent using **_‘monitor’: True_** in our model configuration settings.
@@ -118,7 +118,7 @@ Finally, using our identified best hyperparameters we can instantiate a new DQN 
 
 As we can see in Figure 5, our agent successfully learnt how to complete our task!
 
-![](https://miro.medium.com/max/1280/1*24Jac4juG1HfasqYX-j1rw.gif) <br>
+![](/assets/img/medium/1-24Jac4juG1HfasqYX-j1rw.gif) <br>
 Figure 5: Trained Agent
 
 *I hope you enjoyed this article, thank you for reading!*

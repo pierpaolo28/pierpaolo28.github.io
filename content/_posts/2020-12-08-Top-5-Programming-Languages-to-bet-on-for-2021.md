@@ -4,7 +4,7 @@ permalink: blog/blog52/
 categories: [Data Science, Machine Learning]
 ---
 
-![](https://cdn-images-1.medium.com/max/1200/0*ap0SnyHuzfYebYQO)Photo by [Salvatore Ventura](https://medium.com/r/?url=https%3A%2F%2Funsplash.com%2F%40salvoventura%3Futm_source%3Dmedium%26utm_medium%3Dreferral) on [Unsplash](https://medium.com/r/?url=https%3A%2F%2Funsplash.com%3Futm_source%3Dmedium%26utm_medium%3Dreferral)
+![](/assets/img/medium/0-ap0SnyHuzfYebYQO.jpeg)Photo by [Salvatore Ventura](https://medium.com/r/?url=https%3A%2F%2Funsplash.com%2F%40salvoventura%3Futm_source%3Dmedium%26utm_medium%3Dreferral) on [Unsplash](https://medium.com/r/?url=https%3A%2F%2Funsplash.com%3Futm_source%3Dmedium%26utm_medium%3Dreferral)
 
 <!--end_excerpt-->
 
@@ -26,13 +26,13 @@ Deciding to learn a relatively new programming language in our spare time can at
 
 According to the 2020 Stackoverflow Developer Survey \[2\], the following programming languages were the ones most loved by developers in 2020 (Figure 1). As part of this article, we are going to consider 5 of them.
 
-![](https://cdn-images-1.medium.com/max/800/1*TwL0AYJon5akhkujjl7l4A.png)
+![](/assets/img/medium/1-TwL0AYJon5akhkujjl7l4A.png)
 
 Figure 1: Most loved programming languages
 
 Additionally, according to the Stackoverflow Developer Survey, these were the top 10 paying programming languages in 2020 (Figure 2).
 
-![](https://cdn-images-1.medium.com/max/800/1*RQYJtEW0CFVSJ73X0s7yKA.png)
+![](/assets/img/medium/1-RQYJtEW0CFVSJ73X0s7yKA.png)
 
 Figure 2: Languages associated with the highest salaries worldwide
 
@@ -51,7 +51,7 @@ In order to facilitate adoption, many Data Science and Machine Learning librarie
 
 As can be seen from Figure 3, Julia had so far an overall increasing number of Google searches throughout the past few years.
 
-![](https://cdn-images-1.medium.com/max/800/1*5GpYewmBqra7cr8gNBlGZw.png)
+![](/assets/img/medium/1-5GpYewmBqra7cr8gNBlGZw.png)
 
 Figure 3: Julia Google Trends \[3\]
 
@@ -65,7 +65,7 @@ Figure 3: Julia Google Trends \[3\]
 
 After reaching a peak around 2014, Go had a quite consistent amount of Google searches throughout the years. Go is currently one of the most popular programming languages on Cloud platforms such as [Google Cloud Platform](https://medium.com/r/?url=https%3A%2F%2Fcloud.google.com%2Fgo%2Fhome) and [Microsoft Azure](https://medium.com/r/?url=https%3A%2F%2Fazure.microsoft.com%2Fen-gb%2Fdevelop%2Fgo%2F).
 
-![](https://cdn-images-1.medium.com/max/800/1*iCiuucWAZW839I1NWVaXuA.png)
+![](/assets/img/medium/1-iCiuucWAZW839I1NWVaXuA.png)
 
 Figure 4: Go Google Trends \[3\]
 
@@ -75,7 +75,7 @@ In case you are interested in coding Machine Learning algorithms in Go, [GoLearn
 
 [Python](https://medium.com/r/?url=https%3A%2F%2Fwww.python.org%2F) is in these days the most popular programming language for Data Science and Machine Learning tasks. It was first developed in 1991 by Guido van Rossum and since then it has just been increasing in its popularity (Figure 5).
 
-![](https://cdn-images-1.medium.com/max/800/1*qLbNw3ddL8KiVGnEwDhg_w.png)
+![](/assets/img/medium/1-qLbNw3ddL8KiVGnEwDhg_w.png)
 
 Figure 5: Python Google Trends \[3\]
 
@@ -87,7 +87,7 @@ As mentioned before, one of the key issues associated with Python is it’s poor
 
 [Scala](https://medium.com/r/?url=https%3A%2F%2Fwww.scala-lang.org%2F) is currently considered to be one of the best programming languages for functional programming (it does although still provide support for object-oriented programming approaches). In terms of search popularity, Scala seems to have peaked around 2018–2019 on Google Searches (Figure 6).
 
-![](https://cdn-images-1.medium.com/max/800/1*QlU7sBWYXMY-IWabE1WpKg.png)
+![](/assets/img/medium/1-QlU7sBWYXMY-IWabE1WpKg.png)
 
 Figure 6: Scala Google Trends \[3\]
 
@@ -106,7 +106,7 @@ Lastly, [Javascript](https://medium.com/r/?url=https%3A%2F%2Fwww.javascript.com%
 
 Javascript reached it’s a peak in popularity during the early days of web-development and since then has had a quite steady trend during the last decade (Figure 7).
 
-![](https://cdn-images-1.medium.com/max/800/1*O_LxITv7jXnguYyvUmTJuA.png)
+![](/assets/img/medium/1-O_LxITv7jXnguYyvUmTJuA.png)
 
 Figure 7: Javascript Google Trends \[3\]
 

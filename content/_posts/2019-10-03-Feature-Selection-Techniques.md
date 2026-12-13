@@ -4,7 +4,7 @@ permalink: blog/blog27/
 categories: [Data Science]
 ---
 
-![](https://cdn-images-1.medium.com/max/2560/0*alMGYyObUbFidOWf)
+![](/assets/img/medium/0-alMGYyObUbFidOWf.jpeg)
 <span class="figcaption_hack">Photo by [Clem
 Onojeghuo](https://unsplash.com/@clemono2?utm_source=medium&utm_medium=referral)
 on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)</span>
@@ -58,7 +58,7 @@ of features to use (this is, in fact, dependent on the amount of data we have
 available and by the complexity of the task we are trying to achieve). That’s
 where Feature Selections techniques come to our rescue!
 
-![](https://cdn-images-1.medium.com/max/800/1*ZuFOzQawXnw_CUnVpRDLgA.png) <br>
+![](/assets/img/medium/1-ZuFOzQawXnw_CUnVpRDLgA.png) <br>
 <span class="figcaption_hack">Figure 1: Relationship between Classifier Performance and Dimensionality [2]</span>
 
 ### Feature Selection
@@ -82,7 +82,7 @@ Embedded Method examines the different training iterations of our ML model and
 then ranks the importance of each feature based on how much each of the features
 contributed to the ML model training (eg. LASSO Regularization).
 
-![](https://cdn-images-1.medium.com/max/800/1*162Bxs869dfDVuNjaXym8A.png) <br>
+![](/assets/img/medium/1-162Bxs869dfDVuNjaXym8A.png) <br>
 <span class="figcaption_hack">Figure 2: Filter, Wrapper and Embedded Methods Representation [3]</span>
 
 ### Practical Implementation
@@ -98,7 +98,7 @@ First of all, we need to import all the necessary libraries.
 
 The dataset we will be using in this example is shown in the figure below.
 
-![](https://cdn-images-1.medium.com/max/2560/1*SsQFksHU9I-eRdxFVrdD6w.png) <br>
+![](/assets/img/medium/1-SsQFksHU9I-eRdxFVrdD6w.png) <br>
 <span class="figcaption_hack">Figure 3: Mushroom Classification dataset</span>
 
 Before feeding this data into our Machine Learning models I decided to One Hot
@@ -140,7 +140,7 @@ features are shown below.
 
 <script src="https://gist.github.com/pierpaolo28/9e3276b352d92ccc816c62603a4cc3cc.js"></script>
 
-![](https://cdn-images-1.medium.com/max/800/1*pqMgwSGRKBhIEkb0Rm4iFg.png) <br>
+![](/assets/img/medium/1-pqMgwSGRKBhIEkb0Rm4iFg.png) <br>
 <span class="figcaption_hack">Figure 4: Feature Importance Plot</span>
 
 Now that we know which features are considered to be most important by our
@@ -183,7 +183,7 @@ could possibly lead to creating a model which an appreciable accuracy score.
 
 <script src="https://gist.github.com/pierpaolo28/e41bfb4c6e427470146e199753779f48.js"></script>
 
-![](https://cdn-images-1.medium.com/max/800/1*Fz4eRCa0F1fOrtKydUdwIQ.png) <br>
+![](/assets/img/medium/1-Fz4eRCa0F1fOrtKydUdwIQ.png) <br>
 <span class="figcaption_hack">Figure 5: Decision Tree Visualization</span>
 
 #### Recursive Feature Elimination (RFE)
@@ -279,7 +279,7 @@ correlated features by creating a Correlation Matrix.
 
 <script src="https://gist.github.com/pierpaolo28/0f9c649145b513d2f3ce6c778a38d275.js"></script>
 
-![](https://cdn-images-1.medium.com/max/800/1*rMfngUsPHsE716_U71FYCg.png) <br>
+![](/assets/img/medium/1-rMfngUsPHsE716_U71FYCg.png) <br>
 <span class="figcaption_hack">Figure 6: Correlation Matrix of highest correlated features</span>
 
 Another possible aspect to control in this analysis would be to check if the
@@ -314,7 +314,7 @@ scoring functions are available depending on our needs:
 
 In this example, we will be using chi2 (Figure 7).
 
-![](https://cdn-images-1.medium.com/max/800/1*eev8eXjRYUO2XkSKBFVgZA.gif) <br>
+![](/assets/img/medium/1-eev8eXjRYUO2XkSKBFVgZA.gif) <br>
 <span class="figcaption_hack">Figure 7: Chi-squared Formula [4]</span>
 
 [Chi-squared (Chi2)](https://en.wikipedia.org/wiki/Chi-squared_test) can take as
@@ -362,7 +362,7 @@ explainable.
 
 <script src="https://gist.github.com/pierpaolo28/a3f7552241976102bd06d487183745ce.js"></script>
 
-![](https://cdn-images-1.medium.com/max/800/1*Sg2wRr2Hy0vM2UnQbue9_g.png) <br>
+![](/assets/img/medium/1-Sg2wRr2Hy0vM2UnQbue9_g.png) <br>
 <span class="figcaption_hack">Figure 8: Lasso Feature Importance</span>
 
 **Thanks for reading!**

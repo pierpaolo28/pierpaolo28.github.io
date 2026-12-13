@@ -4,7 +4,7 @@ permalink: blog/blog9/
 categories: [Artificial Intelligence]
 ---
 
-![](https://cdn-images-1.medium.com/max/2000/1*HWc5NuExyEaj5mRVKOj8sQ.png)
+![](/assets/img/medium/1-HWc5NuExyEaj5mRVKOj8sQ.png)
 <span class="figcaption_hack">(Source:
 [https://ai.googleblog.com/2017/04/federated-learning-collaborative.html](https://ai.googleblog.com/2017/04/federated-learning-collaborative.html))</span>
 
@@ -78,12 +78,12 @@ preserve their privacy.
 
 Typically two types of noise can be used when implementing differential privacy: Gaussian and Laplacian (Figure 1).
 
-![Figure 1: Gaussian and Laplacian distributions [2]](https://cdn-images-1.medium.com/max/5204/1*B7XeRS6I7-wQIHfobzVDxQ.png)<br>
+![Figure 1: Gaussian and Laplacian distributions [2]](/assets/img/medium/1-B7XeRS6I7-wQIHfobzVDxQ.png)<br>
 Figure 1: Gaussian and Laplacian distributions [2]
 
 In order to decide the amount of noise necessary to add on a dataset to make it privacy secure, the formal definition of Differential Privacy (Figure 2) is used.
 
-![Figure 2: Differential Privacy Definition [3]](https://cdn-images-1.medium.com/max/2000/1*R8bT-N53FibRsa3GSL3C3Q.png)<br>
+![Figure 2: Differential Privacy Definition [3]](/assets/img/medium/1-R8bT-N53FibRsa3GSL3C3Q.png)<br>
 Figure 2: Differential Privacy Definition [3]
 
 In Figure 2, **A** represents a randomized algorithm that takes a dataset as an input, the datasets **D1** and **D2** differ by just one element and **epsilon** (ɛ) is a positive real number. Epsilon is used as a parameter to determine the amount of noise necessary.
@@ -100,7 +100,7 @@ A definition of Federated Learning can be:
 
 * **Federated Learning** = a technique for training Machine Learning models on data to which we don’t have access. The dataset we use to train a model is distributed among a large number of resources.
 
-![Figure 3: Federated Learning in action [4]](https://cdn-images-1.medium.com/max/2954/1*qO-0KDini9MuEKuic3iO-A.png)<br>
+![Figure 3: Federated Learning in action [4]](/assets/img/medium/1-qO-0KDini9MuEKuic3iO-A.png)<br>
 Figure 3: Federated Learning in action [4]
 
 Companies like Google specified that these types of local Machine Learning training are designed to just take place when the end device is: not used by the user, charging and has a wifi connection. In this way, the overall performance of the device is not affected.

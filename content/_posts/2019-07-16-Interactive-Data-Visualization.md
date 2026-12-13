@@ -4,7 +4,7 @@ permalink: blog/blog11/
 categories: [Data Science]
 ---
 
-![](https://cdn-images-1.medium.com/max/800/1*i_Q34RRfcGUsniN6RIxnuQ.gif)
+![](/assets/img/medium/1-i_Q34RRfcGUsniN6RIxnuQ.mp4)
 
 <!--end_excerpt-->
 
@@ -52,7 +52,7 @@ mechanism can be applied in many other applications such as: animated
 distributions, contours, and [classification machine learning
 models](https://ppiconsulting.dev/Projects/project9.html).
 
-![](https://cdn-images-1.medium.com/max/800/1*CQql1Trl3_PO8YS198lRgQ.gif) <br>
+![](/assets/img/medium/1-CQql1Trl3_PO8YS198lRgQ.mp4) <br>
 <span class="figcaption_hack">Figure 1: PCA variance plot</span>
 
 Another way to make animated graphs in Matplotlib can be to use the Matplotlib
@@ -76,7 +76,7 @@ and the animation will be created using the *animate()* function.
 It is then also possible to store the generated animation as a GIF using
 *ImageMagick*. The resulting animation is shown in Figure 2.
 
-![](https://cdn-images-1.medium.com/max/800/1*50NZ4IGTE_13GMM0Tfc3Ww.gif) <br>
+![](/assets/img/medium/1-50NZ4IGTE_13GMM0Tfc3Ww.gif) <br>
 <span class="figcaption_hack">Figure 2: Celluloid Example</span>
 
 ### Plotly
@@ -104,7 +104,7 @@ Date column from a DD/MM/YYYY format to YYYY/MM/DD and finally to YYYY-MM-DD.
 
 <script src="https://gist.github.com/pierpaolo28/c794239b62b1d2bfc73785fc510a72bb.js"></script>
 
-![](https://cdn-images-1.medium.com/max/800/1*d4qKDbH2CkuVxUK93LhK2g.png) <br>
+![](/assets/img/medium/1-d4qKDbH2CkuVxUK93LhK2g.png) <br>
 <span class="figcaption_hack">Figure 3: Tesla Dataset</span>
 
 Ultimately, I used the Plotly library to produce a Time Series chart of Tesla’s
@@ -119,7 +119,7 @@ In Figure 4 is shown the final result. Plotly documentation offers a wide range
 of examples on how to make the best out of this library, some of these can be
 found [here](https://plot.ly/python/).
 
-![](https://cdn-images-1.medium.com/max/1200/1*tuxsRDgRqi3egugsgjF_qQ.gif) <br>
+![](/assets/img/medium/1-tuxsRDgRqi3egugsgjF_qQ.mp4) <br>
 <span class="figcaption_hack">Figure 4: Plotly Example</span>
 
 ### Bokeh
@@ -152,7 +152,7 @@ Javascript was used instead of Python.
 
 The resulting plot is shown in Figure 5.
 
-![](https://cdn-images-1.medium.com/max/1200/1*CUHPeX-cwscLGdxaa2xiuA.gif) <br>
+![](/assets/img/medium/1-CUHPeX-cwscLGdxaa2xiuA.mp4) <br>
 <span class="figcaption_hack">Figure 5: Bokeh Demonstration</span>
 
 As shown in the code above, the plot has additionally been saved as an HTML
@@ -187,7 +187,7 @@ pairs in a dataset. This is done by using scatterplots and a univariate
 distribution representation of the matrix diagonal. In Figure 6 are shown the
 results of this analysis.
 
-![](https://cdn-images-1.medium.com/max/800/1*VWb19W_F8lbMd2iKIMsZaQ.png) <br>
+![](/assets/img/medium/1-VWb19W_F8lbMd2iKIMsZaQ.png) <br>
 <span class="figcaption_hack">Figure 6: Seaborn Pair-plot</span>
 
 ### nbinteract
@@ -203,7 +203,7 @@ real-time the string (Figure 7).
 
 <script src="https://gist.github.com/pierpaolo28/45b66b7110ae9c238d5a6fef3682d15e.js"></script>
 
-![](https://cdn-images-1.medium.com/max/800/1*O66eeY3PjAEqnIrkTyYhdA.gif) <br>
+![](/assets/img/medium/1-O66eeY3PjAEqnIrkTyYhdA.mp4) <br>
 <span class="figcaption_hack">Figure 7: NBInteract Example</span>
 
 Moving from Python 3.9 onwards, [Jupyter Widgets](https://ipywidgets.readthedocs.io/en/stable/index.html) might provide better support for out of the box widget consumption in Notebook based environments.

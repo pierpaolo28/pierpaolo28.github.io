@@ -3,7 +3,7 @@ layout: post
 permalink: blog//blog2/
 categories: [Robotics]
 ---
-![](https://cdn-images-1.medium.com/max/2600/1*NaS35BzTK0aHM4c7WpXIDA.png)
+![](/assets/img/medium/1-NaS35BzTK0aHM4c7WpXIDA.png)
 <span class="figcaption_hack">(Source
 =[https://www.laserfiche.com/wp-content/uploads/2018/01/RPA_Graphics_Infographic_F.png](https://www.laserfiche.com/wp-content/uploads/2018/01/RPA_Graphics_Infographic_F.png))</span>
 
@@ -54,7 +54,7 @@ done by using control flow commands such as:
 * Adding delays.
 * Breaking down workflow execution using the debug mode.
 
-![](https://cdn-images-1.medium.com/max/2600/1*uj78kbtp3vV-95gbylptxg.png)
+![](/assets/img/medium/1-uj78kbtp3vV-95gbylptxg.png)
 <span class="figcaption_hack">Figure 1 : UIPath Interface</span>
 
 Another particular utility of UIPath is its ability to work with structured

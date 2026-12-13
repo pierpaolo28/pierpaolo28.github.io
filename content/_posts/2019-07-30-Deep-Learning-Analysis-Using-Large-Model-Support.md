@@ -4,8 +4,8 @@ permalink: blog/blog13/
 categories: [Deep Learning]
 ---
 
-![](https://cdn-images-1.medium.com/max/2600/1*Uh1cFT3sfz3PJe8Mj4qhAw.jpeg)
-<span class="figcaption_hack">(Source: https://miro.medium.com/max/3512/1*d-ZbdImPx4zRW0zK4QL49w.jpeg)</span>
+![](/assets/img/medium/1-Uh1cFT3sfz3PJe8Mj4qhAw.jpeg)
+<span class="figcaption_hack">(Source: /assets/img/medium/1-d-ZbdImPx4zRW0zK4QL49w.jpeg)</span>
 
 <!--end_excerpt-->
 
@@ -76,7 +76,7 @@ tensors (multi-dimensional arrays).
 In Figure 1 is represented a simple example of how a mathematical operation can
 be represented using a computational graph ( z = (x + y) ∗ (x − 5) ):
 
-![](https://cdn-images-1.medium.com/max/2000/1*7-gDjZP8484QP52vvKxtPA.png) <br>
+![](/assets/img/medium/1-7-gDjZP8484QP52vvKxtPA.png) <br>
 <span class="figcaption_hack">Figure 1: Computational Graph [2]</span>
 
 LMS is able to levitate GPUs memory problems by redesigning Neural Networks
@@ -161,7 +161,7 @@ separable data).
 
 <script src="https://gist.github.com/pierpaolo28/37b635f4d37b056a8c173773d09b0ceb.js"></script>
 
-![](https://cdn-images-1.medium.com/max/2000/1*5haLttFvQz5AcKu8Jxxcqg.png) <br>
+![](/assets/img/medium/1-5haLttFvQz5AcKu8Jxxcqg.png) <br>
 <span class="figcaption_hack">Figure 2: Dataset Head</span>
 
 Once created the dataset, I divided it into features and labels and then defined

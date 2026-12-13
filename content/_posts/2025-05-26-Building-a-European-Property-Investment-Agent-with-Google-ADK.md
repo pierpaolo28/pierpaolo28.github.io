@@ -5,7 +5,7 @@ permalink: blog/blog91/
 categories: [Generative AI]
 ---
 
-![Agent Development Kit Frontend (Image by Author).](https://cdn-images-1.medium.com/max/4436/1*3dS_wVpwQBM5HTs3lJaMfQ.png)<br>Agent Development Kit Frontend (Image by Author).
+![Agent Development Kit Frontend (Image by Author).](/assets/img/medium/1-3dS_wVpwQBM5HTs3lJaMfQ.png)<br>Agent Development Kit Frontend (Image by Author).
 
 <!--end_excerpt-->
 
@@ -412,7 +412,7 @@ This command does several things: it finds the root_agent defined in your packag
 
 Once the server is running (usually accessible at [http://localhost:8000](http://localhost:8000)), open your web browser and navigate to the provided address. You'll see a chat window where you can type your queries related to European property investment (Figure 1).
 
-![Figure 1: Live Demonstration of Agent Frontend (Video by Author).](https://cdn-images-1.medium.com/max/3840/1*3hqyXS7WD__KoVla-OkpFA.gif)<br>Figure 1: Live Demonstration of Agent Frontend (Video by Author).
+![Figure 1: Live Demonstration of Agent Frontend (Video by Author).](/assets/img/medium/1-3hqyXS7WD__KoVla-OkpFA.mp4)<br>Figure 1: Live Demonstration of Agent Frontend (Video by Author).
 
 Try typing queries such as:
 

@@ -25,7 +25,12 @@ body_class: page-post
 
   {%- if page.cover %}
   <figure class="post-cover">
-    <img src="{{ page.cover.src }}" alt="{{ page.cover.alt | strip_html | escape }}" fetchpriority="high" decoding="async">
+    {%- assign cover_alt = page.cover.alt | strip_html | escape %}
+    {%- if page.cover.video %}
+    <video{% if page.cover.width %} width="{{ page.cover.width }}" height="{{ page.cover.height }}"{% endif %} muted loop playsinline controls preload="none" poster="{{ page.cover.src }}" aria-label="{% if cover_alt != '' %}{{ cover_alt }}{% else %}Animation{% endif %}" data-gif><source src="{{ page.cover.video }}" type="video/mp4"><a href="{{ page.cover.video }}">View the animation</a></video>
+    {%- else %}
+    <img src="{{ page.cover.src }}"{% if page.cover.srcset %} srcset="{{ page.cover.srcset }}" sizes="{{ page.cover.sizes }}"{% endif %}{% if page.cover.width %} width="{{ page.cover.width }}" height="{{ page.cover.height }}"{% endif %} alt="{{ cover_alt }}" fetchpriority="high" decoding="async">
+    {%- endif %}
     {%- if page.cover.caption %}<figcaption>{{ page.cover.caption }}</figcaption>{% endif %}
   </figure>
   {%- endif %}

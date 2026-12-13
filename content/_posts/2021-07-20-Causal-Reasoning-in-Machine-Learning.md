@@ -4,7 +4,7 @@ permalink: blog/blog61/
 categories: [Machine Learning]
 ---
 
-![](https://miro.medium.com/max/12000/0*h35-TIdajmujrlsY)
+![](/assets/img/medium/0-h35-TIdajmujrlsY.jpeg)
 Photo by [Dan Meyers](https://unsplash.com/@dmey503?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)
 
 <!--end_excerpt-->
@@ -32,7 +32,7 @@ Causality arises naturally in our daily life every-time we ask ourselves any typ
 
 As shown in Figure 1, Causal Reasoning can be divided into three different hierarchical levels (Association, Intervention, Counterfactuals). At each level, different types of questions can be answered and in order to answer questions at the top levels (eg. Counterfactuals) are necessary as basic knowledge from the lower levels \[4\]. In fact, in order to be able to able to answer retrospective questions, we would expect to first be able to respond to intervention and association type of questions.
 
-![](https://miro.medium.com/max/1400/1*BTBExrtaTvtDJXZPEkTS4A.png)
+![](/assets/img/medium/1-BTBExrtaTvtDJXZPEkTS4A.png)
 <br>
 Figure 1: Causality Hierarchy (Image by Author)
 
@@ -49,7 +49,7 @@ Causality can be divided into two main types: linear and non-linear (Figure 2) \
 
 Linear causation systems are characterised by proportional relationships between cause and effects variables (eg. Deterministic Systems). Instead, in non-linear causation systems, disproportionate effects can take place (eg. Non-deterministic Systems). For example, small changes in input conditions would then result in different consequences (eg. “Butterfly Effect”).
 
-![](https://miro.medium.com/max/1400/1*ZpWzEmyFANNuzVp3y8QzFg.png)
+![](/assets/img/medium/1-ZpWzEmyFANNuzVp3y8QzFg.png)
 <br>
 Figure 2: Linear vs Non-Linear Causality (Image by Author)
 

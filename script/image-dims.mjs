@@ -61,10 +61,17 @@ function size(buf) {
       i += 2 + len;
     }
   }
+  if (b.length >= 12 && b.toString('ascii', 4, 8) === 'ftyp') { // MP4 (GIFs served as video): the first track
+    const at = b.indexOf('tkhd') - 4;                             // header ends with width/height in 16.16 fixed point
+    const len = at >= 0 ? b.readUInt32BE(at) : 0;
+    if (len >= 84 && at + len <= b.length) return [b.readUInt32BE(at + len - 8) >>> 16, b.readUInt32BE(at + len - 4) >>> 16];
+  }
   if (b.toString('utf8', 0, Math.min(b.length, 2048)).includes('<svg')) {
     const s = b.toString('utf8');
     const vb = s.match(/viewBox=["'][\d.\s-]*?([\d.]+)[\s,]+([\d.]+)["']/);
     if (vb) return [Math.round(+vb[1]), Math.round(+vb[2])];
+    const w = s.match(/<svg[^>]*?\swidth=["']([\d.]+)(?:px)?["']/), h = s.match(/<svg[^>]*?\sheight=["']([\d.]+)(?:px)?["']/);
+    if (w && h) return [Math.round(+w[1]), Math.round(+h[1])];
   }
   return null;
 }

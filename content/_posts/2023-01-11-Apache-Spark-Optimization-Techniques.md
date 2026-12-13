@@ -4,7 +4,7 @@ permalink: blog/blog74/
 categories: [Data Engineering]
 ---
 
-![](https://miro.medium.com/max/720/0*zFx4dU6ptqKTBd4D)<br>Photo by [Manuel Nägeli](https://unsplash.com/@gwundrig?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)
+![](/assets/img/medium/0-zFx4dU6ptqKTBd4D.jpeg)<br>Photo by [Manuel Nägeli](https://unsplash.com/@gwundrig?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)
 
 <!--end_excerpt-->
 
@@ -23,7 +23,7 @@ Apache Spark is currently one of the most popular big data technologies used in 
 
 One of the key responsibilities of Data Engineers when using Spark, is to write highly optimized code in order to fully take advantage of Spark's distributed computation capabilities (Figure 1).
 
-![](https://miro.medium.com/max/720/0*H39IJedtWKQ53XEC.webp) <br>
+![](/assets/img/medium/0-H39IJedtWKQ53XEC.png) <br>
 Figure 1: Apache Spark Architecture (Image by Author).
 
 As part of this article, you are going to be introduced some of the most common performance problems when using Spark (e.g. the 5 Ss) and how to address them. If you are completely new to Apache Spark, you can find additional information about it in [my previous article](https://ppiconsulting.dev/blog/blog73/).
@@ -62,7 +62,7 @@ Two possible approaches to reduce Skew are (Figure 2):
 * Salting the skewed column with random numbers to redistribute partition sizes.
 * Using Adaptive Query Execution (Spark 3).
 
-![](https://miro.medium.com/max/720/1*3yVf70g0PgAMhGx-MSfGOQ.webp) <br>
+![](/assets/img/medium/1-3yVf70g0PgAMhGx-MSfGOQ.png) <br>
 Figure 2: Partition Size Distribution Before and After Skew (Image by Author).
 
 Shuffle
@@ -70,7 +70,7 @@ Shuffle
 
 Shuffle results from moving data between executors when performing wide transformations (e.g. joins, groupBy, etc…) or some actions such as count (Figure 3). Mishandling of shuffle problems can result in Skew.
 
-![](https://miro.medium.com/max/720/1*xCBv2UCCRTZWb1IOqfyUcQ.webp) <br>
+![](/assets/img/medium/1-xCBv2UCCRTZWb1IOqfyUcQ.png) <br>
 Figure 3: Shuffling Process (Image by Author).
 
 Some approaches which can be used in order to reduce the amount of shuffling are:

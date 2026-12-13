@@ -4,7 +4,7 @@ permalink: blog/blog63/
 categories: [Data Science]
 ---
 
-![](https://miro.medium.com/max/2000/0*8ftepxd56vCox2Ms)Photo by [Shadan Arab](https://unsplash.com/@_sshadann_?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)
+![](/assets/img/medium/0-8ftepxd56vCox2Ms.jpeg)Photo by [Shadan Arab](https://unsplash.com/@_sshadann_?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)
 
 <!--end_excerpt-->
 
@@ -33,14 +33,14 @@ As an example, let us consider a thought experiment: we carried out a research s
 
 At this point, reassured by our derived results, we can then try to repeat this same analysis taking into consideration this time the whole population sample (rightmost plot in Figure 1). In this case, we are faced with a completely contradictory scenario and a positive correlation implying that more exercise can lead to increased cholesterol levels.
 
-![](https://miro.medium.com/max/2000/1*rfNk_CW0-nc8B1kCIunTkw.png) <br>
+![](/assets/img/medium/1-rfNk_CW0-nc8B1kCIunTkw.png) <br>
 Figure 1: Cholesterol vs Daily Hours of Exercise (Image by Author).
 
 This type of scenario is commonly known as Simpson’s Paradox and takes place every time we have some form of correlation which points in a direction when considered in a sub-group and points instead in the opposite direction if considered as part of the whole group. In order to unveil the reasons behind this type of mechanism, we need to try to go beyond the provided data and think about how our data was generated in the first place to cause this outcome (e.g. what unknown missing variable might be preventing us to see the full picture?).
 
 In this simple scenario, our missing component could be any potentially influential variable such as: individual’s comorbidities, diet and age. We decide then to take a closer look at how cholesterol levels vary with greater age (Figure 2). Repeating the same analysis done in Figure 1, we can then clearly see how cholesterol levels are strongly positively correlated to the individual’s age.
 
-![](https://miro.medium.com/max/2000/1*ethYJqc6wRuCuq1-eh9kyQ.png) <br>
+![](/assets/img/medium/1-ethYJqc6wRuCuq1-eh9kyQ.png) <br>
 Figure 2: Cholesterol vs Age (Image by Author).
 
 From these results, we can then deduce that cholesterol levels are more likely to increase with ageing and lack of exercise (there is a cause-effect relationship between the three variables). Therefore, in order to try to quantify the benefits of exercising in reducing cholesterol levels and overcome the Simpson Paradox, we should then make sure to run our experiment while having a fixed value for the age of the subjects (controlling the variable).
@@ -57,7 +57,7 @@ This same pattern can happen when creating Machine Learning models that are more
 
 This problem can be summarised in Figure 3. In the figure below, is taken into consideration an example regression problem (how house prices vary with the increase of the number of rooms in a property in Italy).
 
-![](https://miro.medium.com/max/1302/1*yulykp3hDOX3INhpSuizKg.png) <br>
+![](/assets/img/medium/1-yulykp3hDOX3INhpSuizKg.png) <br>
 Figure 3: Underfitting vs Overfitting (Image by Author).
 
 Creating a complex model (overfitting) we would be able in this case to get a good estimate of house prices in Italy. Although, our complex model will most likely perform worse than the linear model (underfitting) when trying, for instance, to predict house prices in another country for which it hasn’t been trained on (e.g. Spain).

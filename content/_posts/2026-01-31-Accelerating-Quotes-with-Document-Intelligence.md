@@ -5,7 +5,7 @@ permalink: blog/blog96/
 categories: [Finance]
 ---
 
-![Accelerating Quotes with Document Intelligence (Image by Author).](https://miro.medium.com/v2/resize:fit:2752/format:webp/1*oeyQpCwJyGrdVSeTcFsV8g.jpeg)<br>Accelerating Quotes with Document Intelligence (Image by Author).
+![Accelerating Quotes with Document Intelligence (Image by Author).](/assets/img/medium/1-oeyQpCwJyGrdVSeTcFsV8g.jpeg)<br>Accelerating Quotes with Document Intelligence (Image by Author).
 
 <!--end_excerpt-->
 
@@ -60,7 +60,7 @@ Our goal is to automate the cognitive sequence a human underwriter follows. For 
 3.  **The Premium Calculation Agent:** Uses a calculate_premium_tool to determine the policy price based on the extracted data.
 4.  **The Quote Formatting Agent:** Assembles the final quote from all the data gathered in the previous steps.
 
-![Figure 1: System Architecture (Image by Author).](https://miro.medium.com/v2/resize:fit:2000/format:webp/1*ZI_jCfHooeC04wC-bhpzsA.png)<br>Figure 1: System Architecture (Image by Author).
+![Figure 1: System Architecture (Image by Author).](/assets/img/medium/1-ZI_jCfHooeC04wC-bhpzsA.png)<br>Figure 1: System Architecture (Image by Author).
 
 Step 1: The Ingestion Agent
 ---------------------------

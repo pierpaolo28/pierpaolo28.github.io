@@ -4,7 +4,7 @@ permalink: blog/blog44/
 categories: [Deep Learning]
 ---
 
-![Photo by [Ihor Malytskyi](https://unsplash.com/@ihor_malytskyi?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)](https://cdn-images-1.medium.com/max/9386/0*Nm9G7o_5_46OYF0O)Photo by [Ihor Malytskyi](https://unsplash.com/@ihor_malytskyi?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)
+![Photo by [Ihor Malytskyi](https://unsplash.com/@ihor_malytskyi?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)](/assets/img/medium/0-Nm9G7o_5_46OYF0O.jpeg)Photo by [Ihor Malytskyi](https://unsplash.com/@ihor_malytskyi?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)
 
 <!--end_excerpt-->
 
@@ -46,7 +46,7 @@ For this example, we will focus to just use the ***RISK_MM*** and ***Location***
 
 <script src="https://gist.github.com/pierpaolo28/64a61012b6d40541fc323c351f985960.js"></script>
 
-![Figure 1: Reduced Dataframe](https://cdn-images-1.medium.com/max/2000/1*psRLPKcWnE8A_auP96cCpw.png)<br>
+![Figure 1: Reduced Dataframe](/assets/img/medium/1-psRLPKcWnE8A_auP96cCpw.png)<br>
 Figure 1: Reduced Dataframe
 
 ### Modelling
@@ -86,7 +86,7 @@ We are now finally ready to train our model. In the following code snippet, we f
 
 As can be summarised in Figure 2, our model successfully managed to achieve a good accuracy without risking to overfit the original data (both the training loss and accuracy are just about to reach a plateau). This can be furthermore validated by implementing also a train/validation split to train our model and tune its parameters (as demonstrated in this [GitHub](https://github.com/pierpaolo28/Kaggle-Challenges/blob/master/rain-prediction.ipynb) notebook).
 
-![Figure 2: Training Report](https://cdn-images-1.medium.com/max/28800/1*xRv2fq_2q9jRWm_-r4ktbg.png)<br>
+![Figure 2: Training Report](/assets/img/medium/1-xRv2fq_2q9jRWm_-r4ktbg.png)<br>
 Figure 2: Training Report
 
 ### Evaluation

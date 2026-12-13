@@ -5,7 +5,7 @@ permalink: blog/blog89/
 categories: [Generative AI]
 ---
 
-![Langgraph chatbot with Human in the Loop capability (Image by Author).](https://cdn-images-1.medium.com/max/2972/1*96jC_l5j4N0zhlY0sAyPcQ.png)<br>Langgraph chatbot with Human in the Loop capability (Image by Author).
+![Langgraph chatbot with Human in the Loop capability (Image by Author).](/assets/img/medium/1-96jC_l5j4N0zhlY0sAyPcQ.png)<br>Langgraph chatbot with Human in the Loop capability (Image by Author).
 
 <!--end_excerpt-->
 
@@ -84,7 +84,7 @@ To get the variables values, make sure to activate ***“Custom Search API”***
 
 To get ***GOOGLE_CSE_ID***, go to the [Custom Search Engine control panel](https://programmablesearchengine.google.com/controlpanel/create). Create a Search Engine, then click customize and the Search engine ID will be your GOOGLE_CSE_ID (Figure 1).
 
-![Figure 1: Search Engine Creation (Image by Author).](https://cdn-images-1.medium.com/max/4360/1*8HZfYSWIIIzrwCmo7OhHvQ.png)<br>Figure 1: Search Engine Creation (Image by Author).
+![Figure 1: Search Engine Creation (Image by Author).](/assets/img/medium/1-8HZfYSWIIIzrwCmo7OhHvQ.png)<br>Figure 1: Search Engine Creation (Image by Author).
 
 ## Demonstration
 
@@ -526,7 +526,7 @@ Asking questions on how to replace SIMs for specific models, should successfully
 
  3. Finally, the polished response of the Chatbot using the tool context is shown as a final response to the end user.
 
-![Figure 2: Chatbot in action! (Image by Author).](https://cdn-images-1.medium.com/max/3228/1*T_w3AVYx9V2w6s8F4BSWnQ.gif)<br>Figure 2: Chatbot in action! (Image by Author).
+![Figure 2: Chatbot in action! (Image by Author).](/assets/img/medium/1-T_w3AVYx9V2w6s8F4BSWnQ.mp4)<br>Figure 2: Chatbot in action! (Image by Author).
 
 ## Conclusion
 

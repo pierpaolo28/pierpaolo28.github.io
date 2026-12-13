@@ -4,7 +4,7 @@ permalink: blog/blog26/
 categories: [Data Science]
 ---
 
-![](https://cdn-images-1.medium.com/max/800/0*7W6fZL2dZFfvPuw9)
+![](/assets/img/medium/0-7W6fZL2dZFfvPuw9.jpeg)
 <span class="figcaption_hack">Photo by [Daniel
 Jerez](https://unsplash.com/@danieljerez?utm_source=medium&utm_medium=referral)
 on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)</span>
@@ -37,7 +37,7 @@ will contain some drift and will therefore not be totally accurate as our
 measurement errors will propagate through time (Figure 1). In order to solve
 this problem, we can use either a Kalman Filter or a Particle Filter.
 
-![](https://cdn-images-1.medium.com/max/800/1*uTeHCbco8kmmcWyrTCf2nw.png) <br>
+![](/assets/img/medium/1-uTeHCbco8kmmcWyrTCf2nw.png) <br>
 <span class="figcaption_hack">Figure 1: Autonomous car position estimation against time</span>
 
 #### Kalman Filter
@@ -68,7 +68,7 @@ and our Current Estimate.
 
 This process is briefly summarised in Figure 2.
 
-![](https://cdn-images-1.medium.com/max/1200/1*wStGzNxXM4Zae3HaYHG0XQ.png) <br>
+![](/assets/img/medium/1-wStGzNxXM4Zae3HaYHG0XQ.png) <br>
 <span class="figcaption_hack">Figure 2: Kalman Filter WorkFlow (Adapted from [1])</span>
 
 There exist different varieties of Kalman Filters, some examples are: linear
@@ -121,7 +121,7 @@ in which range is more likely to be our object. Repeating iteratively this
 process, our filter would then be able to restrict even more its dispersion
 range.
 
-![](https://cdn-images-1.medium.com/max/800/1*k_xV46MBF-ixl9UwIcUujQ.png) <br>
+![](/assets/img/medium/1-k_xV46MBF-ixl9UwIcUujQ.png) <br>
 <span class="figcaption_hack">Figure 3: Single Particle Filter Iteration </span>
 
 If you are interested in implementing optimal estimation algorithms in Python,

@@ -4,7 +4,7 @@ permalink: blog/blog76/
 categories: [Machine Learning, Data Science]
 ---
 
-![Photo by [Denisse Leon](https://unsplash.com/@denisseleon?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) on [Unsplash](https://unsplash.com/s/photos/tune?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)](https://cdn-images-1.medium.com/max/10368/1*swAEakUcYMxj-EiJFtj8_Q.jpeg)<br>Photo by [Denisse Leon](https://unsplash.com/@denisseleon?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) on [Unsplash](https://unsplash.com/s/photos/tune?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)
+![Photo by [Denisse Leon](https://unsplash.com/@denisseleon?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) on [Unsplash](https://unsplash.com/s/photos/tune?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)](/assets/img/medium/1-swAEakUcYMxj-EiJFtj8_Q.jpeg)<br>Photo by [Denisse Leon](https://unsplash.com/@denisseleon?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) on [Unsplash](https://unsplash.com/s/photos/tune?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)
 
 <!--end_excerpt-->
 
@@ -67,7 +67,7 @@ To fine-tune a model, you’ll need a set of training examples that each consist
 
 * It is important to provide negative examples so the model knows where there are no entities to extract and doesn’t “hallucinate” or fabricate an answer.
 
-![Training example with no entities](https://cdn-images-1.medium.com/max/2000/1*JxcKXOXMMVbz3vHdDbgIzQ.png)<br>Figure 1: Training example with no entities
+![Training example with no entities](/assets/img/medium/1-JxcKXOXMMVbz3vHdDbgIzQ.png)<br>Figure 1: Training example with no entities
 
 * For inference, it’s important to format your prompts in the same way as you did when creating the training dataset, including the same separator and stop sequence. This will allow the model to properly truncate the completion.
 
@@ -94,21 +94,21 @@ To fine-tune our model, we must first build a training dataset that meets the sp
 
 The next step is to setup the OpenAI API. To start, we must install the Python SDK and set our API key using the following commands:
 
-![Install OpenAI SDK](https://cdn-images-1.medium.com/max/2000/1*QKh2CFS_lvdyjbob4mFNIA.png)<br>Figure 2: Install OpenAI SDK
+![Install OpenAI SDK](/assets/img/medium/1-QKh2CFS_lvdyjbob4mFNIA.png)<br>Figure 2: Install OpenAI SDK
 
 We can then use the installed command-line tool to verify our data file with the following command:
 
-![](https://cdn-images-1.medium.com/max/2000/1*koN2WU4LuACs6tJB_QcPtg.png)<br>Figure 3: Verify data file
+![](/assets/img/medium/1-koN2WU4LuACs6tJB_QcPtg.png)<br>Figure 3: Verify data file
 
 This tool provides recommendations for formatting the data for optimal finetuning if necessary:
 
-![Data Formatting Check](https://cdn-images-1.medium.com/max/2788/1*NbToMorZ9LBRqPN26dN9qA.png)<br>Figure 4: Data Formatting Check
+![Data Formatting Check](/assets/img/medium/1-NbToMorZ9LBRqPN26dN9qA.png)<br>Figure 4: Data Formatting Check
 
 We are finally ready to perform the actual finetuning with the following command:
 
     !openai api fine_tunes.create -t data_final_prepared.jsonl -m davinci
 
-![Fine-tuning in Progress](https://cdn-images-1.medium.com/max/2000/1*jFWTtAn9MrHZ4ixkm9zSCA.png)<br>Figure 5: Fine-tuning in Progress
+![Fine-tuning in Progress](/assets/img/medium/1-jFWTtAn9MrHZ4ixkm9zSCA.png)<br>Figure 5: Fine-tuning in Progress
 
 The OpenAI API provides a range of base GPT-3 models, among which the Davinci series stands out as the most powerful and advanced, albeit with the highest usage cost. In contrast, the Ada series is the smallest and lightest base model. Although the model sizes are not officially disclosed by OpenAI, it is believed that the Ada, Babbage, Curie, and Davinci models align roughly with 350 million, 1.3 billion, 6.7 billion, and 175 billion parameters, respectively, based on information from their research paper.
 
@@ -124,7 +124,7 @@ prompt="""A BS/MS in Computer Science or related field Preferred : 2+ years of p
 
 Let’s check the results:
 
-![NER using fine-tuned GPT-3 Model](https://cdn-images-1.medium.com/max/2000/1*GD7JqHw0iU7N8XFrmL1Pyw.png)<br>Figure 6: NER using fine-tuned GPT-3 Model
+![NER using fine-tuned GPT-3 Model](/assets/img/medium/1-GD7JqHw0iU7N8XFrmL1Pyw.png)<br>Figure 6: NER using fine-tuned GPT-3 Model
 
 Overall, this model demonstrates effective entity recognition capabilities despite its training on a relatively limited dataset of 75 examples.
 

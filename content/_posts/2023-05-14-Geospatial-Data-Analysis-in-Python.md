@@ -4,7 +4,7 @@ permalink: blog/blog77/
 categories: [Data Science]
 ---
 
-![Photo by [Aaron Burden](https://unsplash.com/@aaronburden?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)](https://cdn-images-1.medium.com/max/9184/0*3Xrrr-KXRlZX1BGr)<br>Photo by [Aaron Burden](https://unsplash.com/@aaronburden?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)
+![Photo by [Aaron Burden](https://unsplash.com/@aaronburden?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)](/assets/img/medium/0-3Xrrr-KXRlZX1BGr.jpeg)<br>Photo by [Aaron Burden](https://unsplash.com/@aaronburden?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)
 
 <!--end_excerpt-->
 
@@ -61,7 +61,7 @@ graph = ox.graph_from_place(place_name)
 ox.plot_graph_folium(graph)
 ```
 
-![Figure 1: Graph of the area under examination (Image by Author).](https://cdn-images-1.medium.com/max/4172/1*Cf_V2TaI4Bx8TSlpn_Gwfg.png)<br>Figure 1: Graph of the area under examination (Image by Author).
+![Figure 1: Graph of the area under examination (Image by Author).](/assets/img/medium/1-Cf_V2TaI4Bx8TSlpn_Gwfg.png)<br>Figure 1: Graph of the area under examination (Image by Author).
 
 We are now ready to dig into the different ways we can retrieve our data. First of all, we can get the polygon of the area we are representing as a base for our exploration. Once retrieved the data, it is then represented in a [***Geo Pandas***](https://geopandas.org/en/stable/) data frame containing all the information of interest about the area (Figure 2). Geo Pandas is an open-source library specifically designed to extend Pandas capabilities to handle geospatial data.
 
@@ -72,7 +72,7 @@ area = ox.geocode_to_gdf(place_name)
 area.head()
 ```
 
-![Figure 2: GeoPandas dataset example (Image by Author).](https://cdn-images-1.medium.com/max/4044/1*hMUWifXmzWEDZJ7MG5ve7w.png)<br>Figure 2: GeoPandas dataset example (Image by Author).
+![Figure 2: GeoPandas dataset example (Image by Author).](/assets/img/medium/1-hMUWifXmzWEDZJ7MG5ve7w.png)<br>Figure 2: GeoPandas dataset example (Image by Author).
 
 At this point, we can just repeat the same procedure to retrieve different points of interest we want to plot on our map. In this case, let’s imagine we are in Altstadt, Zurich for a holiday and we want to examine all the options we have to go to a restaurant. In order to make our research easier we can then get all the nodes and edges that represent the streets in the districts and all the buildings and restaurants available so that we can orient ourselves on the map.
 
@@ -85,7 +85,7 @@ nodes, edges = ox.graph_to_gdfs(graph)
 
 Once we’ve loaded all the data, we can then plot each of the characteristics independently (Figure 3).
 
-![Figure 3: Area, Buildings, Restaurants, Nodes, and Edges representation (Image by Author).](https://cdn-images-1.medium.com/max/2992/1*geOejOvG9EsUoBjHjpQnIA.png)<br>Figure 3: Area, Buildings, Restaurants, Nodes, and Edges representation (Image by Author).
+![Figure 3: Area, Buildings, Restaurants, Nodes, and Edges representation (Image by Author).](/assets/img/medium/1-geOejOvG9EsUoBjHjpQnIA.png)<br>Figure 3: Area, Buildings, Restaurants, Nodes, and Edges representation (Image by Author).
 
 Using the code below, this can finally be nicely summarized in the single graph shown below (Figure 4).
 
@@ -98,7 +98,7 @@ restaurants.plot(ax=ax, color='red', alpha=0.9, markersize=12)
 plt.tight_layout()
 ```
 
-![Figure 4: Analysis Summary (Image by Author).](https://cdn-images-1.medium.com/max/2120/1*rYeaqmLucPdshEXkuDsqpw.png)<br>Figure 4: Analysis Summary (Image by Author).
+![Figure 4: Analysis Summary (Image by Author).](/assets/img/medium/1-rYeaqmLucPdshEXkuDsqpw.png)<br>Figure 4: Analysis Summary (Image by Author).
 
 In order to make our analysis more interactive, we could then also make use of additional libraries such as ***KeplerGL***. [KeplerGL](https://kepler.gl/) is an open-source Geospatial toolbox developed by Uber to create high-performance web-based geo applications.
 
@@ -113,7 +113,7 @@ K_map.add_data(data=area, name='Area')
 K_map.save_to_html()
 ```
 
-![Figure 5: Interactive Analysis Summary with KaplerGL (Image by Author).](https://cdn-images-1.medium.com/max/2836/1*s0eRe7lUnV_Q5omzP8ZoJw.gif)<br>Figure 5: Interactive Analysis Summary with KaplerGL (Image by Author).
+![Figure 5: Interactive Analysis Summary with KaplerGL (Image by Author).](/assets/img/medium/1-s0eRe7lUnV_Q5omzP8ZoJw.mp4)<br>Figure 5: Interactive Analysis Summary with KaplerGL (Image by Author).
 
 Now that we have constructed our map and we have an interactive tool to examine that data we can finally try to narrow down our research to a single restaurant. In this case, we first restrict our focus to just Italian restaurants and then select Antica Roma as our place of choice.
 
@@ -130,7 +130,7 @@ dest = ox.nearest_nodes(graph,
 nodes[nodes.index == orig]
 ```
 
-![Figure 6: Starting Position representation (Image by Author).](https://cdn-images-1.medium.com/max/2296/1*GiQJvOaRJSbo4JrBhDp6aQ.png)<br>Figure 6: Starting Position representation (Image by Author).
+![Figure 6: Starting Position representation (Image by Author).](/assets/img/medium/1-GiQJvOaRJSbo4JrBhDp6aQ.png)<br>Figure 6: Starting Position representation (Image by Author).
 
 In order to perform this task, we can make use of [***Networkx***](https://networkx.org/) ***shortest_path function*** to automatically run the [***Dijkstra algorithm***](https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm) and try to optimize our path to minimize its overall length (Figure 7).
 
@@ -139,11 +139,11 @@ route = nx.shortest_path(graph, orig, dest, weight='length')
 ox.plot_route_folium(graph, route, route_linewidth=6, node_size=0)
 ```
 
-![Figure 7: Shortest Path to destination (Image by Author).](https://cdn-images-1.medium.com/max/4140/1*pWO9CjN1PA4EzmDsbMj6zA.png)<br>Figure 7: Shortest Path to destination (Image by Author).
+![Figure 7: Shortest Path to destination (Image by Author).](/assets/img/medium/1-pWO9CjN1PA4EzmDsbMj6zA.png)<br>Figure 7: Shortest Path to destination (Image by Author).
 
 Finally, to validate our research we can try to perform the same query on Google Maps and as shown below the results are pretty close to each other! (Figure 8).
 
-![Figure 8: Google Maps Shortest Path to destination (Image by Author).](https://cdn-images-1.medium.com/max/2776/1*ER8mA6yE0Db42MP_p1DmaQ.png)<br>Figure 8: Google Maps Shortest Path to destination (Image by Author).
+![Figure 8: Google Maps Shortest Path to destination (Image by Author).](/assets/img/medium/1-ER8mA6yE0Db42MP_p1DmaQ.png)<br>Figure 8: Google Maps Shortest Path to destination (Image by Author).
 
 ## Conclusion
 

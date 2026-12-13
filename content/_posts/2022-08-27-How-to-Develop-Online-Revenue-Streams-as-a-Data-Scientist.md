@@ -5,7 +5,7 @@ permalink: blog/blog72/
 categories: [Data Science]
 ---
 
-![](https://miro.medium.com/max/1400/0*qDFvXMc7iwOyqDnM)Photo by [Chiara Daneluzzi](https://unsplash.com/@danez1?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)
+![](/assets/img/medium/0-qDFvXMc7iwOyqDnM.jpeg)Photo by [Chiara Daneluzzi](https://unsplash.com/@danez1?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)
 
 <!--end_excerpt-->
 
@@ -24,7 +24,7 @@ Working as a Data Scientist for a company can be a really rewarding opportunity,
 
 As part of this article, we are going to explore some of the most common techniques which you could use in order to start using your skills online to generate some form of income (Figure 1).
 
-![](https://miro.medium.com/max/1400/1*Hs1CQiODBHVNE9jdD8q_Ww.png) <br>
+![](/assets/img/medium/1-Hs1CQiODBHVNE9jdD8q_Ww.png) <br>
 Figure 1: Side Income Techniques (Image by Author).
 
 Freelancing

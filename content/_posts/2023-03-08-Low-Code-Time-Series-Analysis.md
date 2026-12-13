@@ -4,7 +4,7 @@ permalink: blog/blog75/
 categories: [Artificial Intelligence, Machine Learning, Data Science]
 ---
 
-![Photo by [Afif Ramdhasuma](https://unsplash.com/@javaistan?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)](https://cdn-images-1.medium.com/max/12000/0*Nne0HWWFW4E2zEwa)<br>Photo by [Afif Ramdhasuma](https://unsplash.com/@javaistan?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)
+![Photo by [Afif Ramdhasuma](https://unsplash.com/@javaistan?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)](/assets/img/medium/0-Nne0HWWFW4E2zEwa.jpeg)<br>Photo by [Afif Ramdhasuma](https://unsplash.com/@javaistan?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)
 
 <!--end_excerpt-->
 
@@ -43,7 +43,7 @@ df = df.set_index('date')
 df.head(5)
 ```
 
-![Figure 1: [Delhi Daily Climate time series dataset](https://www.kaggle.com/datasets/sumanthvrao/daily-climate-time-series-data?select=DailyDelhiClimateTrain.csv) (Image by Author).](https://cdn-images-1.medium.com/max/2000/1*cHtrp2axBWjrtMhoMjvgqQ.png) <br>
+![Figure 1: [Delhi Daily Climate time series dataset](https://www.kaggle.com/datasets/sumanthvrao/daily-climate-time-series-data?select=DailyDelhiClimateTrain.csv) (Image by Author).](/assets/img/medium/1-cHtrp2axBWjrtMhoMjvgqQ.png) <br>
 Figure 1: [Delhi Daily Climate time series dataset](https://www.kaggle.com/datasets/sumanthvrao/daily-climate-time-series-data?select=DailyDelhiClimateTrain.csv) (Image by Author).
 
 Once cleaned the dataset, we can now divide it into training and test subsets and visualize the time series (Figure 2). For our analysis, we are just going to focus on the mean temperature for the moment.
@@ -55,7 +55,7 @@ train.plot(label="Training Data")
 val.plot(label="Validation Data")
 ```
 
-![Figure 2: Daily Temperature in Delhi Time Series (Image by Author).](https://cdn-images-1.medium.com/max/4188/1*97c_iGMMgs4TfentYQ8sTA.png) <br>Figure 2: Daily Temperature in Delhi Time Series (Image by Author).
+![Figure 2: Daily Temperature in Delhi Time Series (Image by Author).](/assets/img/medium/1-97c_iGMMgs4TfentYQ8sTA.png) <br>Figure 2: Daily Temperature in Delhi Time Series (Image by Author).
 
 ### Anomaly Detection
 
@@ -81,7 +81,7 @@ normal.plot(color="black", label="Normal")
 anomalies.plot(color="red", label="Anomalies")
 ```
 
-![Figure 3: Quantile Anomaly Detection (Image by Author).](https://cdn-images-1.medium.com/max/4224/1*OT-bOnMYv5fMPtKFFMKbLQ.png)<br>Figure 3: Quantile Anomaly Detection (Image by Author).
+![Figure 3: Quantile Anomaly Detection (Image by Author).](/assets/img/medium/1-OT-bOnMYv5fMPtKFFMKbLQ.png)<br>Figure 3: Quantile Anomaly Detection (Image by Author).
 
 ### Baseline Model
 
@@ -116,7 +116,7 @@ ts.plot(label="Actual")
 naive_forecast.plot(label="Naive Forecast (K=" + str(k) + ")")
 ```
 
-![Figure 4: Baseline Model Forecasting (Image by Author).](https://cdn-images-1.medium.com/max/4216/1*txJdMTx0cMtnWsT3k3j-yw.png)<br>Figure 4: Baseline Model Forecasting (Image by Author).
+![Figure 4: Baseline Model Forecasting (Image by Author).](/assets/img/medium/1-txJdMTx0cMtnWsT3k3j-yw.png)<br>Figure 4: Baseline Model Forecasting (Image by Author).
 
 ### Statistical Models selection
 
@@ -155,7 +155,7 @@ ts.plot(label="Actual")
 historical_fcast.plot(label="Backtest 30 days ahead forecast")
 ```
 
-![Figure 5: Prophet Backtesting (Image by Author).](https://cdn-images-1.medium.com/max/4200/1*caR7vilytTpIFvvUJlgQRg.png)<br>Figure 5: Prophet Backtesting (Image by Author).
+![Figure 5: Prophet Backtesting (Image by Author).](/assets/img/medium/1-caR7vilytTpIFvvUJlgQRg.png)<br>Figure 5: Prophet Backtesting (Image by Author).
 
 ### Covariates Analysis
 
@@ -178,7 +178,7 @@ ts.plot(label="Actual")
 cov_forecast.plot(label="Covariate Forecast")
 ```
 
-![Figure 6: Covariates Analysis Forecasting (Image by Author).](https://cdn-images-1.medium.com/max/4176/1*7lmS_i60uQX5IEjcC0rfkA.png)<br>Figure 6: Covariates Analysis Forecasting (Image by Author).
+![Figure 6: Covariates Analysis Forecasting (Image by Author).](/assets/img/medium/1-7lmS_i60uQX5IEjcC0rfkA.png)<br>Figure 6: Covariates Analysis Forecasting (Image by Author).
 
 As a result of the training process, a MAPE score of 10.9% is registered, therefore underperforming our original Prophet model in this occasion.
 

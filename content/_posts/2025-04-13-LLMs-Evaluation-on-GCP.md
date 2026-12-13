@@ -5,7 +5,7 @@ permalink: blog/blog90/
 categories: [Generative AI]
 ---
 
-![AI Generated (Image by Author).](https://cdn-images-1.medium.com/max/2048/1*Y4lleX5fvkEjk0eVzqXTIw.jpeg)<br>AI Generated (Image by Author).
+![AI Generated (Image by Author).](/assets/img/medium/1-Y4lleX5fvkEjk0eVzqXTIw.jpeg)<br>AI Generated (Image by Author).
 
 <!--end_excerpt-->
 
@@ -39,7 +39,7 @@ Widespread availability and fast-tracked progresses in LLM performance have made
 
 The foundational model of choice is merely the source of an LLM’s backed application potential (Figure 1). True evaluation is charting the full course of the river: the data that forms its currents, the infrastructure that shapes its banks, and the applications that are its ultimate destination. Only by understanding this entire flow can we predict whether the LLM will reach its potential or run dry before it meets the sea.
 
-![Figure 1: LLM Evaluation Overview (Image by Author).](https://cdn-images-1.medium.com/max/2000/0*OD5fGaXoj76cC_XY)<br>Figure 1: LLM Evaluation Overview (Image by Author).
+![Figure 1: LLM Evaluation Overview (Image by Author).](/assets/img/medium/0-OD5fGaXoj76cC_XY.png)<br>Figure 1: LLM Evaluation Overview (Image by Author).
 
 Defining a standardized way to evaluate an LLM can not only make it possible to quantify the model accuracy but also:
 
@@ -65,7 +65,7 @@ Quantitative metrics can be easily calculated using numeric formulas, some examp
 
 * [**Accuracy**](https://en.wikipedia.org/wiki/Accuracy_and_precision): for traditional classification tasks (e.g. spam/not spam).
 
-![Figure 2: LLMs Tasks vs Metrics (Image by Author).](https://cdn-images-1.medium.com/max/2000/0*3y6aBH3Pcn-5E-iF)<br>Figure 2: LLMs Tasks vs Metrics (Image by Author).
+![Figure 2: LLMs Tasks vs Metrics (Image by Author).](/assets/img/medium/0-3y6aBH3Pcn-5E-iF.png)<br>Figure 2: LLMs Tasks vs Metrics (Image by Author).
 
 Qualitative metrics focus more on capturing overall language/content quality and usually involve humans or [LLMs as a Judge](https://hamel.dev/blog/posts/llm-judge/) in order to be estimated, some examples include:
 
@@ -77,7 +77,7 @@ Qualitative metrics focus more on capturing overall language/content quality and
 
 * **Coherence**: are the different phrases/sentences logically consistent?
 
-![Figure 3: Metrics Choice Decision Tree (Image by Author).](https://cdn-images-1.medium.com/max/3200/0*Bp03SN3CxtUsyzkf)<br>Figure 3: Metrics Choice Decision Tree (Image by Author).
+![Figure 3: Metrics Choice Decision Tree (Image by Author).](/assets/img/medium/0-Bp03SN3CxtUsyzkf.png)<br>Figure 3: Metrics Choice Decision Tree (Image by Author).
 
 Similar approaches can then be applied when evaluating not only LLM text outputs but also other forms of content such as images. Particularly, for Image synthesis metrics such as [**Inception score**](https://en.wikipedia.org/wiki/Inception_score) and [**Frechet inception distance**](https://en.wikipedia.org/wiki/Fr%C3%A9chet_inception_distance) can be used, and to assess image quality **Structural similarity index** and **peak signal-to-noise ratio**.
 
@@ -105,7 +105,7 @@ There are currently 4 key LLM Evaluation Approaches/Steps:
 
 These evaluation approaches can then come to action at different stages in the pre/post deployment process (Figure 4).
 
-![Figure 4: LLM Evaluation Stages (Image by Author).](https://cdn-images-1.medium.com/max/4076/1*AfwxY9arDr5Hzdf4yzu2iQ.png)<br>Figure 4: LLM Evaluation Stages (Image by Author).
+![Figure 4: LLM Evaluation Stages (Image by Author).](/assets/img/medium/1-AfwxY9arDr5Hzdf4yzu2iQ.png)<br>Figure 4: LLM Evaluation Stages (Image by Author).
 
 ## Benchmark/Golden Dataset
 
@@ -201,6 +201,6 @@ To summarize, some common best practices to follow in an evaluation system inclu
 
 * Ensure LLMs predictions are as repeatable as possible (e.g. use low temperature and fixed seeds).
 
-![Figure 5: Evaluation Pipeline Example (Image by Author).](https://cdn-images-1.medium.com/max/3200/0*Y0thojPSAvJf8HK7)<br>Figure 5: Evaluation Pipeline Example (Image by Author).
+![Figure 5: Evaluation Pipeline Example (Image by Author).](/assets/img/medium/0-Y0thojPSAvJf8HK7.png)<br>Figure 5: Evaluation Pipeline Example (Image by Author).
 
 For an in-depth guide on evaluation, feel free to refer to the [Hugging Face Evaluation Handbook](https://github.com/huggingface/evaluation-guidebook/tree/main).

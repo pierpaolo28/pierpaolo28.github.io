@@ -4,7 +4,7 @@ permalink: blog/blog55/
 categories: [Reinforcement Learning]
 ---
 
-![Reinforcement Learning Application Example](https://miro.medium.com/max/10000/0*mMvNA16CjRWvKT8E)
+![Reinforcement Learning Application Example](/assets/img/medium/0-mMvNA16CjRWvKT8E.jpeg)
 Photo by [Lenin Estrada](https://unsplash.com/@lenin33?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)
 
 <!--end_excerpt-->
@@ -29,7 +29,7 @@ Right now, thanks to Machine Learning, we have been able to achieve good compete
 
 Reinforcement Learning, is now considered to be the most promising technique in order to move to the next level in the AI paradigm (Figure 1).
 
-![Reinforcement Learning GIF](https://miro.medium.com/max/924/1*-yhJ9Ma_fhxIBlacV1dP6A.gif)
+![Reinforcement Learning GIF](/assets/img/medium/1--yhJ9Ma_fhxIBlacV1dP6A.mp4)
 
 Figure 1: Reinforcement Learning Agent Plays Super Mario \[1\]
 
@@ -45,7 +45,7 @@ On a daily basis, we try to accomplish new tasks and depending on the results of
 
 > An agent (eg. software bot, robot) is placed in an environment and by interacting with it can learn, receive new stimulus and create new states (eg. unlock a new scenarios or modify the structure of the exstisting ones). Every action of our agent is then associated with a reward value assessing its efficacy towards achieving a predefined goal.
 
-![Reinforcement Learning Workflow](https://miro.medium.com/max/1816/1*2rmKGjZOv5pGkLLVt-EuMA.png)
+![Reinforcement Learning Workflow](/assets/img/medium/1-2rmKGjZOv5pGkLLVt-EuMA.png)
 
 Figure 2: Reinforcement Learning workflow \[2\]
 

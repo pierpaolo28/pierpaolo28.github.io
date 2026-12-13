@@ -5,7 +5,7 @@ permalink: blog/blog100/
 categories: [Generative AI]
 ---
 
-![Dynamic Tool Orchestration & Writing (Image by Author).](https://miro.medium.com/v2/resize:fit:2000/format:webp/1*Pz1V5om8akw7-o1DgJObUg.jpeg)<br>Dynamic Tool Orchestration & Writing (Image by Author).
+![Dynamic Tool Orchestration & Writing (Image by Author).](/assets/img/medium/1-Pz1V5om8akw7-o1DgJObUg.jpeg)<br>Dynamic Tool Orchestration & Writing (Image by Author).
 
 <!--end_excerpt-->
 
@@ -47,13 +47,13 @@ Agents Writing Their Own Tools
 
 We see three approaches to tool systems (Figure 1):
 
-![Figure 1: Evolution of Agent Tool Systems (Image by Author).](https://miro.medium.com/v2/resize:fit:2000/format:webp/1*OKYaoqiy7L-UMIBWWGgz0A.png)<br>Figure 1: Evolution of Agent Tool Systems (Image by Author).
+![Figure 1: Evolution of Agent Tool Systems (Image by Author).](/assets/img/medium/1-OKYaoqiy7L-UMIBWWGgz0A.png)<br>Figure 1: Evolution of Agent Tool Systems (Image by Author).
 
 The three generations are **(1) Pre-defined toolsets** — every tool hand-curated by a developer, so missing capabilities are dead-ends; **(2) Dynamic loading** (e.g. via MCP) — tools fetched from a registry at runtime, broader coverage but still bounded by what someone has packaged; and **(3) Agent-written tools** — the agent generates code to fill the gap on the spot.
 
 Using the third approach, when an agent encounters a capability gap, vibe coding can fill it (Figure 2):
 
-![Figure 2: Six Steps Approach (Image by Author).](https://miro.medium.com/v2/resize:fit:1400/format:webp/1*C6hys-xNaJgrSn59tvSpnQ.png)<br>Figure 2: Six Steps Approach (Image by Author).
+![Figure 2: Six Steps Approach (Image by Author).](/assets/img/medium/1-C6hys-xNaJgrSn59tvSpnQ.png)<br>Figure 2: Six Steps Approach (Image by Author).
 
 The six steps are: **(1) Recognize gap** — the agent realizes it lacks a tool it needs (e.g. read_parquet); **(2) Generate code** — an LLM writes a Python function for the missing capability; **(3) Safety-check** — scan for dangerous primitives (eval, exec, subprocess, …); **(4) Sandbox-test** — run on a sample input in an isolated environment; **(5) Register** — add the validated function to the agent’s tool set; **(6) Use** — the agent calls the new tool to complete the original user request.
 
@@ -121,7 +121,7 @@ Agent-in-the-Loop Orchestration
 
 Agents shouldn’t be fully autonomous or fully manual. The right balance depends on risk (Figure 3):
 
-![Figure 3: Risk Based Automation (Image by Author).](https://miro.medium.com/v2/resize:fit:2000/format:webp/1*Aszzbxr8uu7Nbud3Fy8aMA.png)<br>Figure 3: Risk Based Automation (Image by Author).
+![Figure 3: Risk Based Automation (Image by Author).](/assets/img/medium/1-Aszzbxr8uu7Nbud3Fy8aMA.png)<br>Figure 3: Risk Based Automation (Image by Author).
 
 A key example is User Confirmation. Small purchases proceed automatically. Large purchases require approval.
 
@@ -164,7 +164,7 @@ Graceful Degradation
 
 When something fails, instead of halting, vibe coding cascades through a chain of fallback strategies: each subsequent strategy is cheaper or staler than the previous, but still useful (Figure 4):
 
-![Figure 4: Graceful Degradation Workflow (Image by Author).](https://miro.medium.com/v2/resize:fit:2000/format:webp/1*RaMZlS5PBmhzR0hMYKrv9w.png)<br>Figure 4: Graceful Degradation Workflow (Image by Author).
+![Figure 4: Graceful Degradation Workflow (Image by Author).](/assets/img/medium/1-RaMZlS5PBmhzR0hMYKrv9w.png)<br>Figure 4: Graceful Degradation Workflow (Image by Author).
 
 In the example below, if an API fetch fails the agent tries the cache, then a backup endpoint, then a baked-in sample: returning the first successful result. Only when every strategy fails the wrapper does return a structured {confidence: “none”, reason, errors} payload, so the caller can distinguish a real answer from total failure (production strategies should self-annotate their results with a confidence field too: see the Three Laws below).
 

@@ -4,7 +4,7 @@ permalink: blog/blog31/
 categories: [Extra]
 ---
 
-![](https://cdn-images-1.medium.com/max/2600/1*E3QpF5fT_W-F1xu-xM6Sdw.jpeg)
+![](/assets/img/medium/1-E3QpF5fT_W-F1xu-xM6Sdw.jpeg)
 <span class="figcaption_hack">(Source:
 [https://www.iwsinc.com/events/2019/mobile-world-congress-americas-in-los-angeles-october-22-29-2019/](https://www.iwsinc.com/events/2019/mobile-world-congress-americas-in-los-angeles-october-22-29-2019/))</span>
 
@@ -69,7 +69,7 @@ was Smart Retail (Figure 1). In this example, a network of cameras is used to
 keep track in real-time of which items a customer picks to buy while shopping,
 consistently speeding up customer retail experience.
 
-![](https://cdn-images-1.medium.com/max/2000/1*-ZqgPImuQ8qvkchXUs7mcg.jpeg) <br>
+![](/assets/img/medium/1--ZqgPImuQ8qvkchXUs7mcg.jpeg) <br>
 <span class="figcaption_hack">Figure 1: NVIDIA Smart Retail [1]</span>
 
 Additionally, NVIDIA also announced a new collaboration with Microsoft for
@@ -84,7 +84,7 @@ EGX (Figure 2).
 If you are interested in finding out more about Microsoft AI-powered tools, more
 information are available [here](https://www.freecodecamp.org/news/ai/).
 
-![](https://cdn-images-1.medium.com/max/2600/1*WKO5-MwVi3B-js4pTsF00Q.jpeg) <br>
+![](/assets/img/medium/1-WKO5-MwVi3B-js4pTsF00Q.jpeg) <br>
 <span class="figcaption_hack">Figure 2: NVIDIA CEO Jensen Huang 2019 Keynote</span>
 
 #### Virtual Reality Data Visualization

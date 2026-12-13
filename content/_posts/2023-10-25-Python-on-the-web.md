@@ -4,7 +4,7 @@ permalink: blog/blog84/
 categories: [Data Science]
 ---
 
-![Photo by [Ales Nesetril](https://unsplash.com/@alesnesetril?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)](https://cdn-images-1.medium.com/max/9692/0*XZEB5gkAssN-0RoD)Photo by [Ales Nesetril](https://unsplash.com/@alesnesetril?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)
+![Photo by [Ales Nesetril](https://unsplash.com/@alesnesetril?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)](/assets/img/medium/0-XZEB5gkAssN-0RoD.jpeg)Photo by [Ales Nesetril](https://unsplash.com/@alesnesetril?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)
 
 
 <!--end_excerpt-->
@@ -48,7 +48,7 @@ energy_df = import_data("ecpi_a")
 
 Each dataset will then have a date index with a row for each year and a column for each of the different countries with their respective inflation percentage values (Figure 1).
 
-![Figure 1: Overall Inflation Dataset (Image by Author).](https://cdn-images-1.medium.com/max/2000/1*lIZXo1RhNxHce7XmmCDRPA.png)<br>Figure 1: Overall Inflation Dataset (Image by Author).
+![Figure 1: Overall Inflation Dataset (Image by Author).](/assets/img/medium/1-lIZXo1RhNxHce7XmmCDRPA.png)<br>Figure 1: Overall Inflation Dataset (Image by Author).
 
 All the code used as part of this project can be freely accessed on my [GitHub profile](https://github.com/pierpaolo28/Data-Visualization/tree/master) and the resulting online dashboards from this project can be accessed at [this link](https://ppiconsulting.dev/Projects/project23.html).
 
@@ -106,7 +106,7 @@ panel_app.servable()
 
 As a result, we should then get the following output (Figure 2):
 
-![Figure 2: Displaying Tabular data (Image by Author).](https://cdn-images-1.medium.com/max/2000/1*QrWLlryvgEFJhSK__Pi6NA.png)<br>Figure 2: Displaying Tabular data (Image by Author).
+![Figure 2: Displaying Tabular data (Image by Author).](/assets/img/medium/1-QrWLlryvgEFJhSK__Pi6NA.png)<br>Figure 2: Displaying Tabular data (Image by Author).
 
 Following a similar structure, we can then proceed to make a slider where the user can pick the range of years to examine and create a plot to visualize the country historical trend (Figure 3).
 
@@ -123,7 +123,7 @@ panel_app = pn.Column(years_widget, bound_plot)
 panel_app.servable()
 ```
 
-![Figure 3: Overall Inflation Trend (Image by Author).](https://cdn-images-1.medium.com/max/2000/1*upqXmYhjfM0Z-1OeKN567w.png)<br>Figure 3: Overall Inflation Trend (Image by Author).
+![Figure 3: Overall Inflation Trend (Image by Author).](/assets/img/medium/1-upqXmYhjfM0Z-1OeKN567w.png)<br>Figure 3: Overall Inflation Trend (Image by Author).
 
 Now that we have been able to visualize the overall inflation data, we can then add a second plot where the user can choose if inspect the food or energy prices inflation trend (Figure 4).
 
@@ -143,7 +143,7 @@ panel_app = pn.Column(type_plot_widget, bound_plot)
 panel_app.servable()
 ```
 
-![Figure 4: Food/Energy Inflation Trend (Image by Author).](https://cdn-images-1.medium.com/max/2000/1*Q-OOwOTF_afT7LUYXSNR5g.png)<br>Figure 4: Food/Energy Inflation Trend (Image by Author).
+![Figure 4: Food/Energy Inflation Trend (Image by Author).](/assets/img/medium/1-Q-OOwOTF_afT7LUYXSNR5g.png)<br>Figure 4: Food/Energy Inflation Trend (Image by Author).
 
 Finally, we can also add an explorer widget on the dashboard in order to make it possible for the user to create its own charts (Figure 5).
 
@@ -154,7 +154,7 @@ pn.Column(
 ).servable()
 ```
 
-![Figure 5: Explorer Widget (Image by Author).](https://cdn-images-1.medium.com/max/2896/1*dXRorOX85PMF_DAmwenU_Q.gif)<br>Figure 5: Explorer Widget (Image by Author).
+![Figure 5: Explorer Widget (Image by Author).](/assets/img/medium/1-dXRorOX85PMF_DAmwenU_Q.mp4)<br>Figure 5: Explorer Widget (Image by Author).
 
 Once created the full application and stored it in a ***pane_example.py*** file, we can then run the command below in order to visualize the results.
 
@@ -257,7 +257,7 @@ The application can then be launched locally using the following command (Figure
 shiny run --reload app.py
 ```
 
-![Figure 6: Shiny Application Example (Image by Author).](https://cdn-images-1.medium.com/max/2972/1*ZEuuOw0jyoUJ6QvTFVCt3g.gif)<br>Figure 6: Shiny Application Example (Image by Author).
+![Figure 6: Shiny Application Example (Image by Author).](/assets/img/medium/1-ZEuuOw0jyoUJ6QvTFVCt3g.mp4)<br>Figure 6: Shiny Application Example (Image by Author).
 
 If interested in converting the code into HTML so that to share it on a webpage, we then need to first install [shinylive](https://shiny.posit.co/py/docs/shinylive.html) and then use the following command (make sure to name your application ***app.py***!).
 
@@ -359,7 +359,7 @@ for ele in params:
 
 Once finished developing the application and storing it in a ***.html*** file, we can then immediately launch it by opening the file using a web browser (Figure 7).
 
-![Figure 7: PyScript Example Application (Image by Author).](https://cdn-images-1.medium.com/max/2000/1*HeVegMQFiFABgGAbzXH9CQ.gif)<br>Figure 7: PyScript Example Application (Image by Author).
+![Figure 7: PyScript Example Application (Image by Author).](/assets/img/medium/1-HeVegMQFiFABgGAbzXH9CQ.gif)<br>Figure 7: PyScript Example Application (Image by Author).
 
 ## Deployment
 
