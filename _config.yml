@@ -61,11 +61,10 @@ disqus:
   # every post's comment history will appear empty.
   identifier_base: "https://ppiconsulting.dev/"
 
-# Google Analytics 4 measurement ID (G-XXXXXXX). The old Universal Analytics
-# property (UA-138942304-1) stopped collecting data in 2024, so analytics is
-# off until a GA4 ID is set here.
+# Google Analytics 4 measurement ID (property 315032381, web data stream).
+# Only loaded in production builds (JEKYLL_ENV=production).
 analytics:
-  ga4: ""
+  ga4: "G-DY9EDFVT3V"
 
 excerpt_separator: <!--end_excerpt-->
 

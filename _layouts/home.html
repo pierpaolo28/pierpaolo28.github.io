@@ -17,7 +17,7 @@ body_class: page-home
         <div><dt>Tips</dt><dd>{{ a.tips_total }}</dd></div>
         <div><dt>Views</dt><dd>1.5M+</dd></div>
         {%- if g %}
-        <div><dt>GitHub stars</dt><dd>{{ g.stars | thousands }}</dd></div>
+        <div><dt>GitHub stars</dt><dd>{{ g.stars | compact }}</dd></div>
         {%- endif %}
       </dl>
       <a class="story__cue js-only" href="#story-1"><span>Scroll through the archive</span></a>
@@ -28,6 +28,18 @@ body_class: page-home
       <div class="chart__plot" data-chart-plot>
         <svg class="chart__svg" data-chart-svg aria-hidden="true" focusable="false"></svg>
         <div class="chart__tip" data-chart-tip hidden></div>
+        {%- if g %}
+        <div class="chart__stat" aria-hidden="true">
+          {%- assign g_total = g.total | approx %}
+          <p class="chart__stat-num" data-count-to="{{ g_total | remove: ',' | remove: '+' }}" data-count-suffix="{% if g_total contains '+' %}+{% endif %}">{{ g_total }}</p>
+          <p class="chart__stat-cap">GitHub contributions since {{ g.first_year }}</p>
+          <dl class="chart__stat-row">
+            <div><dt>Busiest year</dt><dd>{{ g.peak_year }} · {{ g.peak_count | approx }}</dd></div>
+            <div><dt>Stars</dt><dd>{{ g.stars | compact }}</dd></div>
+            <div><dt>Public repos</dt><dd>{{ g.public_repos }}</dd></div>
+          </dl>
+        </div>
+        {%- endif %}
       </div>
       <figcaption class="chart__legend" data-chart-legend>
         <span class="chart__key" data-key="ds"><i></i>Data science</span>
@@ -85,8 +97,7 @@ body_class: page-home
     <section class="story__step" data-step="code" aria-label="Code on GitHub">
       <div class="story__card">
         <p class="label">The code</p>
-        <p class="story__text">Alongside the writing: {{ g.total | thousands }} <span class="hl hl--code">contributions on GitHub</span> since {{ g.first_year }}. {{ g.peak_year }} is the busiest year so far, with {{ g.peak_count | thousands }}.</p>
-        <p class="story__hint js-only" data-chart-unit-hint hidden></p>
+        <p class="story__text">Alongside the writing, <span class="hl hl--code">the code</span>: {{ g.total | approx }} contributions on GitHub.</p>
         <p class="story__links"><a class="arrow-link" href="{{ g.url }}" rel="me noopener" target="_blank">GitHub profile</a> <a class="arrow-link" href="{{ '/work.html' | relative_url }}">Selected projects</a></p>
       </div>
     </section>

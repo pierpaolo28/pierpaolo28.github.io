@@ -539,5 +539,25 @@ module EditorialFilters
   def thousands(input)
     input.to_i.to_s.reverse.scan(/\d{1,3}/).join(",").reverse
   end
+
+  # Rounded down to two significant figures, never overstating:
+  # {{ 2928 | approx }} -> "2,900+", {{ 1031 | approx }} -> "1,000+", {{ 3000 | approx }} -> "3,000"
+  def approx(input)
+    n = input.to_i
+    return n.to_s if n < 100
+    step = 10**(n.to_s.length - 2)
+    floor = (n / step) * step
+    thousands(floor) + (floor < n ? "+" : "")
+  end
+
+  # Compact form for the facts row, matching "1.5M+": {{ 2578 | compact }} -> "2.5K+"
+  def compact(input)
+    n = input.to_i
+    return approx(n) if n < 1000
+    unit, div = n >= 1_000_000 ? ["M", 1_000_000] : ["K", 1000]
+    tenths = (n * 10) / div
+    value = tenths % 10 == 0 ? (tenths / 10).to_s : format("%.1f", tenths / 10.0)
+    value + unit + (tenths * div / 10 < n ? "+" : "")
+  end
 end
 Liquid::Template.register_filter(EditorialFilters)

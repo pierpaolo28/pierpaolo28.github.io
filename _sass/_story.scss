@@ -139,6 +139,56 @@
 }
 .chart__tip b { display: block; color: inherit; font-family: var(--serif); font-size: 0.95rem; font-weight: 400; letter-spacing: 0; margin-bottom: 2px; }
 
+// Code step headline: sits in the empty top-right of the plot (recent years
+// have few essays), visible only while the GitHub layer is shown.
+.chart__stat {
+  position: absolute;
+  top: 0;
+  right: 0;
+  max-width: min(22rem, 62%);
+  @media (min-width: 64rem) { top: clamp(var(--sp-6), 9%, 6rem); }
+  text-align: right;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity var(--t-med) var(--ease), transform var(--t-slow) var(--ease-in-out);
+}
+[data-state="code"] .chart__stat { opacity: 1; transform: none; transition-delay: 200ms; }
+.chart__stat p { margin: 0; }
+.chart__stat-num {
+  font-family: var(--serif);
+  font-size: clamp(2.6rem, 2rem + 2.6vw, 4.25rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--c-code);
+}
+.chart__stat-cap {
+  margin-top: var(--sp-2) !important;
+  font-family: var(--mono);
+  font-size: var(--step--2);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--fg-2);
+}
+.chart__stat-row {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: var(--sp-1) var(--sp-4);
+  margin: var(--sp-3) 0 0;
+  padding-top: var(--sp-2);
+  border-top: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: var(--step--2);
+  div { display: flex; flex-direction: column; align-items: flex-end; }
+  dt { color: var(--fg-3); letter-spacing: 0.04em; text-transform: uppercase; }
+  dd { margin: 0; color: var(--fg); }
+}
+@media (max-width: 34.99rem) {
+  .chart__stat-row div:last-child { display: none; }
+}
+
 // Steps -------------------------------------------------------------------
 .story__step {
   min-height: 62svh;
