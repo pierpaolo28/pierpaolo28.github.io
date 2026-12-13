@@ -11,6 +11,7 @@
     "github-stats": "node script/github-stats.mjs",
     "links": "node script/check-links.mjs",
     "gif-video": "sh script/gif-video.sh",
+    "project-image": "sh script/project-image.sh",
     "postinstall": "playwright install chromium"
   },
   "devDependencies": {

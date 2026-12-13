@@ -22,7 +22,8 @@
 More than a hundred essays and tips on data science, machine learning and generative AI,
 along with projects, publications, talks and book notes. The home page tells the story of
 the archive as you scroll: one dot per essay, regrouped by year and by topic, then the
-GitHub contributions behind it.
+GitHub contributions behind it, and finally a map of the places lived, studied and worked
+in. Selected products, the latest writing and projects follow.
 
 <img alt="The home page chart, with essays grouped by year and coloured by topic." src=".github/readme/home-story.jpg">
 
@@ -54,7 +55,7 @@ file from the same folder, change the text, and push.
 | Essay               | `content/_posts/`        | `2026-12-20-My-New-Essay.md` | `/blog/blog103/` (set below)  |
 | Tip                 | `content/_tips/`         | `My-Tip.md`                  | `/blog/tips/My-Tip/`          |
 | Project             | `content/_work/`         | `my-project.md`              | `/Projects/my-project.html`   |
-| Publication or talk | `content/_publications/` | `My-Talk.md`                 | `/blog/publications/My-Talk/` |
+| Publication         | `content/_publications/` | `My-Paper.md`                | `/blog/publications/My-Paper/` |
 | Book notes          | `content/_books/`        | `My-Book.md`                 | `/blog/books/My-Book/`        |
 
 ### An essay, start to finish
@@ -77,6 +78,52 @@ The essay starts here…
 That's all the front matter you need. The first image becomes the cover and the italic
 line becomes the subtitle. The share preview text is taken from the opening paragraph.
 Add `math: true` if the essay uses LaTeX.
+
+### A project
+
+```yaml
+---
+layout: post_body
+title: My Project
+date: 2026-12-20
+tags: [Artificial Intelligence]   # reuse existing tags so the filters stay tidy
+summary: One line shown on the project tile and under the title.
+github: https://github.com/pierpaolo28/my-project
+featured-img: my_project
+img-type: jpg
+---
+```
+
+The tile and page image come in four sizes, made from any one picture with
+`npm run project-image -- path/to/picture.png my_project` (needs ffmpeg). Projects are
+listed newest first; add `pinned: true` to keep one at the top (the AR business card is).
+
+### Talks, events and mentions
+
+- **A talk or panel you gave**: add a section at the end of
+  `content/_publications/Speaker-Sessions.md` (they run oldest to newest). Embed YouTube
+  with a normal iframe or the `yt-facade` snippet used there, and show event photos (saved
+  in `assets/testimonials/img/`) in a row:
+
+  ```html
+  <div class="photo-row">
+    <img src="/assets/testimonials/img/my-event-1.jpg" alt="What the photo shows">
+    <img src="/assets/testimonials/img/my-event-2.jpg" alt="What the photo shows">
+  </div>
+  ```
+
+  Link to the official event page where there is one rather than a social post.
+- **Something others published about you** (articles, videos, reels, podcasts): add a
+  line to the list in `content/_publications/Honorable-Mentions.md`.
+- Save images from social posts in the repo rather than linking to them: LinkedIn and
+  X image links expire after a while.
+
+### Home page picks
+
+- **Selected products**: `_data/featured_products.yml` lists the six shown, in order,
+  with a tag and one line each; every entry links to its section on `/products/`.
+- **Selected projects**: the newest six projects with an image (pinned ones first).
+- **Places map**: see *Home page figures* below.
 
 ### Then push
 
@@ -111,7 +158,7 @@ Commit the `.mp4` and `.poster.jpg` it writes next to the GIF, and keep the GIF 
 
 | Option                                     | What it does                                                          |
 | ------------------------------------------ | --------------------------------------------------------------------- |
-| `pinned: 1`                                | Keeps a publication at the top of Publications & Talks (1, 2, 3…)     |
+| `pinned: 1` / `pinned: true`               | Keeps a publication at the top of Publications & Talks (1, 2, 3…) / a project first in every project list |
 | `description: "…"`                         | Sets the search and share text yourself instead of the first paragraph |
 | `cover: { src: …, alt: "…", caption: "…" }` | Uses a different cover than the first image                           |
 | `images: text`                             | Keeps every image at text width on that page                          |
@@ -232,11 +279,12 @@ Projects/                 older standalone project pages and demos, served as-is
 _layouts/  _includes/     page templates and shared pieces
 _sass/                    styles (design tokens, layout, article, home story…)
 assets/js/                site behaviour, home chart, cookie consent
-assets/img/               images, share cards (og/), icons, badges
+assets/img/               images, share cards (og/), icons, badges, thoughts/
+assets/testimonials/img/  event photos and product images
 _plugins/editorial.rb     the build plugin described above
 script/                   helper scripts behind the npm commands
-_data/                    places on the home map, plus generated data: image sizes,
-                          share cards, GitHub stats
+_data/                    home page picks (featured_products.yml, places.yml), plus
+                          generated data: image sizes, share cards, GitHub stats
 assets/data/land.json     the dotted land behind the home map
 docker/                   the image behind `docker compose up`
 .github/workflows/        build and deploy to GitHub Pages
