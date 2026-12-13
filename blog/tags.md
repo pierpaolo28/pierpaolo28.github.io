@@ -4,6 +4,7 @@ title: Projects Categories
 permalink: /tags/
 nav: Projects
 wide: true
+description: Projects by Pier Paolo Ippolito, grouped by tag.
 ---
 {%- assign tags = "" | split: "" -%}
 {%- for p in site.work %}{% for t in p.tags %}{% assign tags = tags | push: t %}{% endfor %}{% endfor -%}

@@ -7,6 +7,7 @@ featured-img: tfjs
 img-type: jpg
 permalink: Projects/tensorflow.js/pretrained.html
 github: https://github.com/pierpaolo28/Artificial-Intelligence-Projects/tree/master/Google%20AI%20tools/tensorflow.js
+description: 'The dataset used for this example is the "Pima Indians Diabetes Database" dataset.'
 ---
 
 <script src="script3.js"></script>

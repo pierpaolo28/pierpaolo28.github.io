@@ -4,6 +4,7 @@ title: Categories
 permalink: /categories/
 nav: Writing
 wide: true
+description: Essays by Pier Paolo Ippolito, grouped by category.
 ---
 {%- assign cats = site.categories | sort -%}
 <div class="container">

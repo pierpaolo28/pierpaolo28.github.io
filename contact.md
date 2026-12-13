@@ -23,6 +23,7 @@ extra_scripts:
     <a href="{{ '/assets/dist/Pier_Paolo_Ippolito_CV.pdf' | relative_url }}" class="btn btn--solid" download>Resumé Download</a>
     <a href="{{ '/assets/dist/pierpaolo.apk' | relative_url }}" class="btn" download>Android Application</a>
   </p>
+  <p class="bmc-fallback" data-consent-fallback="embeds"><a class="arrow-link" href="https://www.buymeacoffee.com/pierpaolo" target="_blank" rel="noopener">Support me on Buy me a coffee!</a></p>
 </section>
 
 <section aria-labelledby="form-h">
@@ -44,4 +45,4 @@ extra_scripts:
 </div>
 </div>
 
-<script data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="pierpaolo" data-description="Support me on Buy me a coffee!" data-message="Thank you for visiting. If you want, you can now buy me a coffee!" data-color="#FFDD00" data-position="Right" data-x_margin="18" data-y_margin="18" defer></script>
+<script type="text/plain" data-consent="embeds" data-consent-dcl data-name="BMC-Widget" data-cfasync="false" data-src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="pierpaolo" data-description="Support me on Buy me a coffee!" data-message="Thank you for visiting. If you want, you can now buy me a coffee!" data-color="#FFDD00" data-position="Right" data-x_margin="18" data-y_margin="18"></script>

@@ -1,0 +1,40 @@
+---
+layout: null
+sitemap: false
+---
+{%- assign about = site.pages | where: "url", "/about/" | first -%}
+# {{ site.title }}
+
+> {{ about.description }}
+
+Personal website of {{ site.author.name }}: {{ site.posts.size }} essays, {{ site.tips.size }} tips, open-source projects, publications and talks on data science, machine learning, generative AI and product development. Every article listed below links to a Markdown copy; the HTML version is at the same address without the `.md` / `index.md` ending.
+
+## About
+{% assign about_urls = "/about/,/services/,/products/,/certifications/,/contact/" | split: "," %}{% for u in about_urls %}{% assign pg = site.pages | where: "url", u | first %}
+- [{{ pg.title | strip_html }}]({{ u | absolute_url }}){% assign d = pg.description | default: pg.dek %}{% if d %}: {{ d | strip_html | strip_newlines | truncate: 160 }}{% endif %}{% endfor %}
+
+## Essays
+{% for d in site.posts %}{% if d.markdown_url %}
+- [{{ d.title | strip_html | strip }}]({{ d.markdown_url | absolute_url }}): {{ d.date | date: '%Y-%m-%d' }}{% if d.description %}. {{ d.description | strip_html | strip_newlines | truncate: 160 }}{% endif %}{% endif %}{% endfor %}
+
+## Tips
+{% assign tips = site.tips | sort: 'date' | reverse %}{% for d in tips %}{% if d.markdown_url %}
+- [{{ d.title | strip_html | strip }}]({{ d.markdown_url | absolute_url }}): {{ d.date | date: '%Y-%m-%d' }}{% if d.description %}. {{ d.description | strip_html | strip_newlines | truncate: 160 }}{% endif %}{% endif %}{% endfor %}
+
+## Projects
+{% assign work = site.work | sort: 'date' | reverse %}{% for d in work %}{% unless d.redirect_to %}
+- [{{ d.title | strip_html | strip }}]({{ d.markdown_url | default: d.url | absolute_url }}){% if d.summary %}: {{ d.summary | strip_html | strip_newlines | truncate: 160 }}{% endif %}{% endunless %}{% endfor %}
+
+## Publications & Talks
+{% for d in site.publications %}{% if d.markdown_url %}
+- [{{ d.title | strip_html | strip }}]({{ d.markdown_url | absolute_url }}){% if d.description %}: {{ d.description | strip_html | strip_newlines | truncate: 160 }}{% endif %}{% endif %}{% endfor %}
+
+## Book notes
+{% for d in site.books %}{% if d.markdown_url %}
+- [{{ d.title | strip_html | strip }}]({{ d.markdown_url | absolute_url }}){% if d.description %}: {{ d.description | strip_html | strip_newlines | truncate: 160 }}{% endif %}{% endif %}{% endfor %}
+
+## Optional
+
+- [Essays feed (Atom)]({{ '/feed.xml' | absolute_url }})
+- [Tips feed (Atom)]({{ '/feed/tips.xml' | absolute_url }})
+- [Sitemap]({{ '/sitemap.xml' | absolute_url }})

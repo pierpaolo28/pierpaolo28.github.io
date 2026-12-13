@@ -261,7 +261,7 @@ body_class: page-home
   </div>
 </section>
 
-{%- comment -%} Crisp live chat (restored from the original home page). Loaded only after the first interaction so it never blocks first paint. {%- endcomment -%}
+{%- comment -%} Crisp live chat (restored from the original home page). Loaded only after the first interaction so it never blocks first paint, and only with consent for third-party content. {%- endcomment -%}
 <script>
 (() => {
   const load = () => {
@@ -271,6 +271,9 @@ body_class: page-home
   };
   const evs = ["pointerdown", "keydown", "scroll", "touchstart"];
   const once = () => { evs.forEach(e => removeEventListener(e, once)); load(); };
-  evs.forEach(e => addEventListener(e, once, { passive: true, once: true }));
+  const arm = () => evs.forEach(e => addEventListener(e, once, { passive: true, once: true }));
+  // Crisp sets cookies: only with consent for third-party content.
+  if (window.ppiConsent && ppiConsent.get("embeds")) arm();
+  else document.addEventListener("ppi:consent", (e) => { if (e.detail.embeds) load(); });
 })();
 </script>

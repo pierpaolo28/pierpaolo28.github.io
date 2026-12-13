@@ -7,6 +7,7 @@ nav: About
 wide: true
 description: Staff Forward Deployed Product Manager at Google, Angel Investor and INSEAD Alumni with an interest in research areas such as Data Science, Machine Learning and Product Development.
 redirect_from:
+  - /sections/aboutme.html
   - /blog/about/
   - /about.html
 ---
