@@ -92,17 +92,21 @@
   };
 
   document.addEventListener('click', (e) => {
-    const t = e.target.closest('[data-consent-accept],[data-consent-reject],[data-consent-save],[data-consent-open],[data-consent-close],[data-consent-once]');
+    const t = e.target.closest('[data-consent-accept],[data-consent-reject],[data-consent-save],[data-consent-open],[data-consent-close],[data-consent-once],[data-consent-allow]');
     if (!t) return;
     if (t.matches('[data-consent-open]')) { e.preventDefault(); openDialog(); }
     else if (t.matches('[data-consent-close]')) dialog?.close();
     else if (t.matches('[data-consent-accept]')) decide(true, true);
     else if (t.matches('[data-consent-reject]')) decide(false, false);
     else if (t.matches('[data-consent-save]')) decide($('#c-analytics', dialog).checked, $('#c-embeds', dialog).checked);
+    else if (t.matches('[data-consent-allow]')) {
+      // Turn on third-party content everywhere; the analytics choice is unchanged.
+      decide(C.get('analytics'), true);
+    }
     else if (t.matches('[data-consent-once]')) {
-      // Load just this embed, without remembering a choice.
-      const gate = t.closest('.embed-gate');
-      gate && $$('iframe[data-consent-src]', gate).forEach(activateFrame);
+      // Load every embed from this provider on the page, without remembering a choice.
+      const provider = t.closest('.embed-gate')?.dataset.provider;
+      $$(`.embed-gate[data-provider="${provider}"] iframe[data-consent-src]`).forEach(activateFrame);
     }
   });
   dialog?.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });

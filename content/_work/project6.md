@@ -23,7 +23,7 @@ content="Zkrpcge71CkhGPEkXP2eq2Bqe4Glh5q_uvpt2Ond624"
 />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Online Jupyter Notebook | Pier Paolo Ippolito</title>
-<script src="http://code.jquery.com/jquery-1.11.0.min.js"></script>
+<script src="https://code.jquery.com/jquery-1.11.0.min.js"></script>
 <div>
 <style type="text/css">
   /*!

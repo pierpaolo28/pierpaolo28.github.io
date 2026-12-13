@@ -33,7 +33,7 @@ dek: Which cookies and third-party services this website uses, why, and how to c
 </table>
 
 <h2>Third-party content (optional)</h2>
-<p>These features are provided by other companies, which set their own cookies under their own policies. They are only loaded if you allow third-party content; until then you can load a single item on its own, or follow a direct link instead.</p>
+<p>These features are provided by other companies, which set their own cookies under their own policies. They are only loaded if you allow third-party content, either in the cookie settings or with the “Always allow” button shown in place of an embed or the comments. Until then you can load the embeds on a single page without remembering a choice, or follow a direct link instead.</p>
 <table>
   <thead><tr><th scope="col">Service</th><th scope="col">Used for</th><th scope="col">Privacy policy</th></tr></thead>
   <tbody>

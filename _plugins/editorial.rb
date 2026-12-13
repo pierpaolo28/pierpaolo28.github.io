@@ -123,13 +123,20 @@ module Editorial
       level = head.name[1].to_i
       head.remove
       sub = first_element(frag)
+      # Guest posts put a "Please Note" box between the title and the subtitle.
+      if sub&.element? && sub.name == "table" && sub.at_css("thead")&.text.to_s.strip.end_with?("Please Note")
+        sub = sub.xpath("following-sibling::*").first
+      end
       # A Medium subtitle is either the only heading at its level (sections
-      # sit one level deeper) or is followed straight away by a section at
-      # the title's level. If the next heading shares its level it is a
-      # section heading ("Introduction", "Set-Up", …) and must stay.
+      # sit deeper) or is followed straight away by a higher-level section
+      # heading. If the next heading shares its level it is itself a section
+      # heading ("Introduction", "Set-Up", …) and must stay.
       next_head = sub&.element? ? sub.xpath("following-sibling::*[self::h1 or self::h2 or self::h3 or self::h4 or self::h5 or self::h6]").first : nil
-      subtitle = frag.css("h#{level + 1}").size == 1 || (next_head && next_head.name[1].to_i <= level)
-      if sub&.element? && sub.name == "h#{level + 1}" && !out[:dek] && subtitle
+      sub_level = sub&.element? && sub.name.match?(/\Ah[1-6]\z/) ? sub.name[1].to_i : 0
+      subtitle = frag.css(sub&.name.to_s).size == 1 ||
+                 (next_head && next_head.name[1].to_i < sub_level && sub.text.split.size >= 4)
+      # Usually one level below the title, sometimes two (# title, ### subtitle).
+      if [level + 1, level + 2].include?(sub_level) && !out[:dek] && subtitle
         out[:dek] = sub.inner_html.strip
         sub.remove
       end
@@ -195,14 +202,21 @@ module Editorial
   #   <p><img><br><span class="figcaption_hack">…</span></p>  or  <p><img><br><em>…</em></p>
   def caption_nodes?(box, holder, others)
     return false unless box.children.index(holder) < box.children.index(others.first)
-    others.all? { |n| n.element? && (n["class"].to_s.include?("figcaption_hack") || n.name == "em") }
+    return true if others.all? { |n| n.element? && (n["class"].to_s.include?("figcaption_hack") || n.name == "em") }
+    # Plain text straight after the image that repeats its alt text is its caption.
+    img = holder.name == "img" ? holder : holder.at_css("img")
+    others.size == 1 && others.first.text? && img && !img["alt"].to_s.strip.empty? &&
+      norm(others.first.text) == norm(img["alt"])
   end
 
   def to_figure(box, holder, others)
     fig = Nokogiri::XML::Node.new("figure", box.document)
     fig["class"] = box["class"] if box["class"]
     cap = Nokogiri::XML::Node.new("figcaption", box.document)
-    cap.inner_html = others.map(&:inner_html).join(" ").strip
+    cap.inner_html = others.map { |n| n.text? ? CGI.escapeHTML(n.text) : n.inner_html }.join(" ").strip
+    # A caption that repeats the alt text would be read twice by screen readers.
+    img = holder.name == "img" ? holder : holder.at_css("img")
+    img["alt"] = "" if img && !img["alt"].to_s.strip.empty? && norm(img["alt"]) == norm(cap.text)
     fig.add_child(holder)
     fig.add_child(cap)
     box.replace(fig)
@@ -241,7 +255,25 @@ module Editorial
     end
   end
 
+  # Headings may only go one level deeper at a time (h2 -> h3, never h2 -> h4),
+  # so the outline stays valid for screen readers and the contents list. A
+  # clamped heading keeps its original look through an `is-hN` class.
+  def fix_heading_jumps(frag)
+    prev = 1 # the page title (h1) is rendered by the layout
+    frag.css("h1, h2, h3, h4, h5, h6").each do |h|
+      next if h.ancestors("pre, table, .nb-embed, blockquote").any?
+      lvl = h.name[1].to_i
+      if lvl > prev + 1
+        h["class"] = (h["class"].to_s.split | ["is-h#{lvl}"]).join(" ")
+        lvl = prev + 1
+        h.name = "h#{lvl}"
+      end
+      prev = lvl
+    end
+  end
+
   def enhance(frag)
+    fix_heading_jumps(frag)
     frag.css("img").each do |img|
       img["loading"] ||= "lazy"
       img["decoding"] ||= "async"
@@ -336,7 +368,8 @@ module Editorial
       %(<div class="embed-gate" data-provider="#{provider}"><div class="embed-gate__ph">) +
       %(<p>This #{provider} embed sets third-party cookies.</p>) +
       %(<p class="btn-row"><button type="button" class="btn" data-consent-once>Load #{provider}</button> ) +
-      %(<button type="button" class="btn" data-consent-open>Cookie settings</button></p>) +
+      %(<button type="button" class="btn" data-consent-allow>Always allow</button></p>) +
+      %(<p class="consent-note">“Always allow” loads embeds, comments and chat on every page. Change it any time in <button type="button" class="link-button" data-consent-open>Cookie settings</button>.</p>) +
       %(<p><a class="arrow-link" href="#{CGI.escapeHTML(link)}" target="_blank" rel="noopener">Open on #{provider}</a></p>) +
       %(</div></div>)
     ).children.first
@@ -436,6 +469,18 @@ module Editorial
         next unless coll
         coll.docs.each do |doc|
           html = md.convert(doc.content.to_s.gsub(/\{%.*?%\}/m, ""))
+          # Without a `title:` in front matter Jekyll titleizes the filename
+          # ("Aws For Machine Learning Engineers"); the article's own heading
+          # ("AWS for Machine Learning Engineers") is the real title.
+          if doc.data["title"].to_s.empty? || doc.data["title"] == Jekyll::Utils.titleize_slug(doc.data["slug"].to_s)
+            probe = Editorial.parse(html)
+            Editorial.extract(probe, nil)
+            head = Editorial.first_element(probe)
+            if head&.element? && %w(h1 h2).include?(head.name)
+              real = head.text.gsub(/\s+/, " ").strip
+              doc.data["title"] = real unless real.empty?
+            end
+          end
           frag = Editorial.parse(html)
           found = Editorial.extract(frag, doc.data["title"])
           if found[:cover]
