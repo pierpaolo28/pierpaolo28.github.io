@@ -1,0 +1,48 @@
+{%- comment -%}
+  Structured data that jekyll-seo-tag doesn't emit: the site owner as a Person
+  (home and about) and breadcrumbs for content pages.
+{%- endcomment -%}
+{%- assign person_id = site.url | append: '/#person' -%}
+{%- if page.url == '/' or page.url == '/about/' %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "{% if page.url == '/about/' %}ProfilePage{% else %}WebPage{% endif %}",
+  "url": {{ page.url | absolute_url | jsonify }},
+  "mainEntity": {
+    "@type": "Person",
+    "@id": {{ person_id | jsonify }},
+    "name": {{ site.author.name | jsonify }},
+    "url": {{ '/about/' | absolute_url | jsonify }},
+    "image": "https://avatars.githubusercontent.com/u/40637715?s=460&v=4",
+    "jobTitle": "Staff Forward Deployed Product Manager",
+    "worksFor": { "@type": "Organization", "name": "Google" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "INSEAD" },
+    "knowsAbout": ["Data Science", "Machine Learning", "Product Development"],
+    "sameAs": {{ site.social.links | jsonify }}
+  }
+}
+</script>
+{%- endif %}
+{%- assign crumb = nil -%}
+{%- case page.collection -%}
+  {%- when 'posts' -%}{%- assign crumb = 'Writing|/blog/' -%}
+  {%- when 'tips' -%}{%- assign crumb = 'Tips|/blog/tips.html' -%}
+  {%- when 'work' -%}{%- assign crumb = 'Projects|/work.html' -%}
+  {%- when 'publications' -%}{%- assign crumb = 'Publications & Talks|/blog/publications.html' -%}
+  {%- when 'books' -%}{%- assign crumb = 'Books|/blog/books.html' -%}
+{%- endcase -%}
+{%- if crumb and page.title %}
+{%- assign c = crumb | split: '|' %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": {{ '/' | absolute_url | jsonify }} },
+    { "@type": "ListItem", "position": 2, "name": {{ c[0] | jsonify }}, "item": {{ c[1] | absolute_url | jsonify }} },
+    { "@type": "ListItem", "position": 3, "name": {{ page.title | strip_html | jsonify }}, "item": {{ page.url | absolute_url | jsonify }} }
+  ]
+}
+</script>
+{%- endif %}

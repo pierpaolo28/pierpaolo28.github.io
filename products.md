@@ -5,6 +5,8 @@ permalink: /products/
 nav: Products
 wide: true
 description: "Catalogue of free/paid products I helped developing."
+redirect_from:
+  - /sections/products_list.html
 ---
 
 <div class="container">

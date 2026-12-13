@@ -37,6 +37,8 @@
         <ul style="margin-top: var(--sp-5)">
           <li><a href="{{ '/about/' | relative_url }}">About</a></li>
           <li><a href="{{ '/contact/' | relative_url }}">Contact</a></li>
+          <li><a href="{{ '/cookies/' | relative_url }}">Cookie policy</a></li>
+          <li class="js-only"><button type="button" class="link-button" data-consent-open>Cookie settings</button></li>
         </ul>
       </div>
     </div>
@@ -46,6 +48,7 @@
     </div>
   </div>
 </footer>
+{% include consent.html %}
 <dialog class="lightbox" data-lightbox aria-label="Image viewer">
   <button class="lightbox__close" type="button" data-lightbox-close>Close</button>
   <img alt="">

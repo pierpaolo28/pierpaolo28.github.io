@@ -284,7 +284,55 @@ module Editorial
     frag.css("iframe").each do |f|
       f["loading"] ||= "lazy"
       f["title"] ||= f["src"].to_s.include?("youtube") ? "YouTube video" : "Embedded content"
+      gate_embed(f)
     end
+    # X/Twitter widgets set cookies; the quoted tweet stays readable without them.
+    frag.css("script[src*='platform.twitter.com']").each do |sc|
+      sc["data-src"] = sc["src"]
+      sc.remove_attribute("src")
+      %w(async defer charset).each { |a| sc.remove_attribute(a) }
+      sc["type"] = "text/plain"
+      sc["data-consent"] = "embeds"
+    end
+  end
+
+  # Third-party players that set cookies. YouTube becomes a click-to-play
+  # facade (privacy-enhanced youtube-nocookie.com, loaded only on click); the
+  # rest wait for consent behind a placeholder with a direct link.
+  YOUTUBE_EMBED = %r{\Ahttps?://(?:www\.)?youtube(?:-nocookie)?\.com/embed/([\w-]{6,})}.freeze
+  GATED_EMBEDS = {
+    "open.spotify.com" => ["Spotify", ->(u) { u.sub(%r{/embed(?:-podcast)?/}, "/").sub(/\?.*\z/, "") }],
+    "www.linkedin.com" => ["LinkedIn", ->(u) { u.sub("/embed/feed/", "/feed/") }],
+  }.freeze
+
+  def gate_embed(f)
+    src = f["src"].to_s
+    if (m = src.match(YOUTUBE_EMBED))
+      id = m[1]
+      title = f["title"] == "YouTube video" ? "YouTube video" : "#{f['title']} — YouTube video"
+      f.replace(Nokogiri::HTML4::DocumentFragment.parse(
+        %(<a class="yt-facade" href="https://www.youtube.com/watch?v=#{id}" data-yt="#{id}" target="_blank" rel="noopener">) +
+        %(<img src="https://i.ytimg.com/vi/#{id}/hqdefault.jpg" alt="#{CGI.escapeHTML(title)}" loading="lazy" decoding="async" width="480" height="360">) +
+        %(<span class="yt-facade__play">Play video</span></a>)
+      ))
+      return
+    end
+    host = src[%r{\Ahttps?://([^/]+)}, 1]
+    provider, page_for = GATED_EMBEDS[host]
+    return unless provider
+    f["data-consent-src"] = src
+    f.remove_attribute("src")
+    link = page_for.call(src)
+    gate = Nokogiri::HTML4::DocumentFragment.parse(
+      %(<div class="embed-gate" data-provider="#{provider}"><div class="embed-gate__ph">) +
+      %(<p>This #{provider} embed sets third-party cookies.</p>) +
+      %(<p class="btn-row"><button type="button" class="btn" data-consent-once>Load #{provider}</button> ) +
+      %(<button type="button" class="btn" data-consent-open>Cookie settings</button></p>) +
+      %(<p><a class="arrow-link" href="#{CGI.escapeHTML(link)}" target="_blank" rel="noopener">Open on #{provider}</a></p>) +
+      %(</div></div>)
+    ).children.first
+    f.replace(gate)
+    gate.add_child(f)
   end
 
   def story?(doc)
@@ -338,7 +386,7 @@ module Editorial
           if doc.data["description"].to_s.empty?
             desc = doc.data["dek"] || doc.data["summary"]
             desc ||= frag.css("p").map(&:text).find { |t| t.strip.length > 60 }
-            doc.data["description"] = desc.to_s.strip.gsub(/\s+/, " ")[0, 240] if desc
+            doc.data["description"] = EditorialSEO.cap(desc, 240) if desc
           end
           words = frag.text.split.size
           doc.data["reading_minutes"] = [(words / 230.0).ceil, 1].max
@@ -561,3 +609,150 @@ module EditorialFilters
   end
 end
 Liquid::Template.register_filter(EditorialFilters)
+
+# ---------------------------------------------------------------------------
+# Search metadata. Runs after jekyll-seo-tag has rendered the <head>:
+#   * <title>: drops the " | Site" suffix when the full title would be truncated
+#     in results (> 65 chars), and disambiguates titles shared by two pages;
+#   * description / og:description / twitter:description capped at 160 chars on
+#     a word boundary (seo-tag otherwise falls back to a whole first paragraph);
+#   * pages without a description use their dek.
+# Visible page copy is never changed.
+module EditorialSEO
+  TITLE_MAX = 65
+  DESC_MAX = 160
+  KIND = EditorialShare::COLLECTIONS
+
+  def self.cap(text, max = DESC_MAX)
+    t = CGI.unescapeHTML(text.to_s).gsub(/\s+/, " ").strip
+    return t if t.length <= max
+    cut = t[0, max - 1]
+    cut = cut.sub(/\s+\S*\z/, "") if cut.include?(" ")
+    cut.sub(/[\s,;:.\-–—]+\z/, "") + "…"
+  end
+
+  def self.html_page?(item)
+    item.output_ext == ".html" && item.output.to_s.include?("</head>")
+  end
+
+  class Generator < Jekyll::Generator
+    priority :lowest
+    safe true
+
+    def generate(site)
+      site.pages.each do |p|
+        next unless p.output_ext == ".html"
+        p.data["description"] = p.data["dek"] if p.data["description"].to_s.empty? && p.data["dek"]
+      end
+      # Titles shared by two indexable pages get their section appended.
+      items = site.pages.select { |p| p.output_ext == ".html" && p.data["title"] && !p.data["redirect_to"] }
+      KIND.each_key { |label| items.concat((site.collections[label]&.docs || []).reject { |d| d.data["redirect_to"] }) }
+      items.group_by { |i| Nokogiri::HTML.fragment(i.data["title"].to_s).text.strip.downcase }.each_value do |group|
+        next if group.size < 2
+        group.each do |i|
+          label = i.respond_to?(:collection) && i.collection ? i.collection.label : nil
+          next if label == "posts" # essays keep the plain title
+          i.data["seo_title_kind"] = KIND[label] || i.data["eyebrow"] || i.data["nav"]
+        end
+      end
+    end
+  end
+
+  def self.rewrite(item)
+    out = item.output
+    head_end = out.index("</head>")
+    return unless head_end
+    head = out[0...head_end]
+    site_title = item.site.config["title"].to_s
+    head = head.sub(%r{<title>(.*?)</title>}m) do
+      full = CGI.unescapeHTML(Regexp.last_match(1).strip)
+      base, sep, suffix = full.rpartition(" | ")
+      base, suffix = full, "" if sep.empty?
+      base = "#{base} · #{item.data['seo_title_kind']}" if item.data["seo_title_kind"] && suffix == site_title
+      title = suffix.empty? ? base : "#{base} | #{suffix}"
+      title = base if title.length > TITLE_MAX && suffix == site_title && base != site_title
+      "<title>#{CGI.escapeHTML(title)}</title>"
+    end
+    head = head.gsub(/(<meta (?:name|property)="(?:description|og:description|twitter:description)" content=")([^"]*)(")/) do
+      "#{Regexp.last_match(1)}#{CGI.escapeHTML(cap(Regexp.last_match(2)))}#{Regexp.last_match(3)}"
+    end
+    item.output = head + out[head_end..]
+  end
+end
+
+Jekyll::Hooks.register [:pages, :documents], :post_render do |item|
+  EditorialSEO.rewrite(item) if EditorialSEO.html_page?(item)
+end
+
+# ---------------------------------------------------------------------------
+# Markdown copies for AI agents and readers-as-tools. Every article in the
+# content collections is also published as clean Markdown next to its page
+# (/blog/x/ -> /blog/x/index.md, /Projects/p.html -> /Projects/p.md), linked
+# from the page with <link rel="alternate" type="text/markdown"> and listed in
+# /llms.txt. Large HTML exports (notebooks, interactive plots) are skipped.
+module EditorialMarkdown
+  COLLECTIONS = EditorialShare::COLLECTIONS.keys
+  MAX_BYTES = 400_000
+  STASH = {}
+
+  def self.url_for(doc)
+    doc.url.end_with?("/") ? "#{doc.url}index.md" : doc.url.sub(/\.html\z/, "") + ".md"
+  end
+
+  def self.eligible?(doc)
+    raw = doc.content.to_s
+    !doc.data["isolate"] && !doc.data["redirect_to"] && doc.data["sitemap"] != false &&
+      raw.bytesize <= MAX_BYTES && !raw.lstrip.start_with?("<")
+  end
+
+  def self.clean(raw, site_url)
+    s = raw.dup
+    s.gsub!(/\{\{\s*["']([^"']+)["']\s*\|\s*(?:relative|absolute)_url\s*\}\}/) { Regexp.last_match(1) }
+    s.gsub!(/\{%-?\s*raw\s*-?%\}|\{%-?\s*endraw\s*-?%\}/, "")
+    s.gsub!(/\{%.*?%\}/m, "")
+    s.gsub!(/\{\{.*?\}\}/m, "")
+    s.gsub!(/<!--end_excerpt-->/, "")
+    s.gsub!(/(\]\(|src="|href=")\/(?!\/)/) { "#{Regexp.last_match(1)}#{site_url}/" }
+    s.gsub!(%r{https?://cdn-images-1\.medium\.com/max/\d+/([^\s)"']+)}) { "https://miro.medium.com/v2/resize:fit:1400/#{Regexp.last_match(1)}" }
+    s.gsub!(/\n{3,}/, "\n\n")
+    s.strip
+  end
+
+  def self.document(doc)
+    site = doc.site
+    url = site.config["url"].to_s
+    title = Nokogiri::HTML.fragment(doc.data["title"].to_s).text.strip
+    meta = ["Source: #{url}#{doc.url}"]
+    meta << "Published: #{doc.date.strftime('%Y-%m-%d')}" if doc.respond_to?(:date) && doc.date
+    meta << "Author: #{site.config.dig('author', 'name')}"
+    desc = [doc.data["description"], doc.data["summary"]].map { |v| v.to_s.strip }.find { |v| !v.empty? }.to_s
+    out = +"# #{title}\n\n"
+    out << "> #{EditorialSEO.cap(desc, 300)}\n\n" unless desc.empty?
+    out << meta.join("  \n") << "\n\n---\n\n"
+    out << clean(doc.content.to_s, url) << "\n"
+  end
+
+  class Generator < Jekyll::Generator
+    priority :lowest
+    safe true
+
+    def generate(site)
+      STASH.clear
+      COLLECTIONS.each do |label|
+        (site.collections[label]&.docs || []).each do |doc|
+          next unless EditorialMarkdown.eligible?(doc)
+          doc.data["markdown_url"] = EditorialMarkdown.url_for(doc)
+          STASH[doc.data["markdown_url"]] = EditorialMarkdown.document(doc)
+        end
+      end
+    end
+  end
+end
+
+Jekyll::Hooks.register :site, :post_write do |site|
+  EditorialMarkdown::STASH.each do |url, body|
+    path = File.join(site.dest, url)
+    FileUtils.mkdir_p(File.dirname(path))
+    File.write(path, body)
+  end
+end

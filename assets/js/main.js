@@ -173,6 +173,8 @@ const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
       img.tabIndex = 0;
       img.setAttribute('role', 'button');
       img.setAttribute('aria-label', `Enlarge image${img.alt ? `: ${img.alt}` : ''}`);
+      // alt="" means "decorative", which contradicts role=button; the label names it.
+      if (!img.alt) img.removeAttribute('alt');
     };
     img.complete ? check() : img.addEventListener('load', check, { once: true });
     img.addEventListener('click', open);
@@ -242,11 +244,23 @@ const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
     s.async = true;
     document.head.append(s);
   };
-  if (location.hash.startsWith('#comment') || !('IntersectionObserver' in window)) { load(); return; }
-  const io = new IntersectionObserver((entries) => {
-    if (entries.some((e) => e.isIntersecting)) { io.disconnect(); load(); }
-  }, { rootMargin: '0px 0px 100% 0px' });
-  io.observe(thread);
+  const start = () => {
+    if (location.hash.startsWith('#comment') || !('IntersectionObserver' in window)) { load(); return; }
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting)) { io.disconnect(); load(); }
+    }, { rootMargin: '0px 0px 100% 0px' });
+    io.observe(thread);
+  };
+  // Disqus sets third-party cookies: it only loads by itself once the reader
+  // has allowed third-party content; otherwise they can load it for this page.
+  if (window.ppiConsent?.get('embeds')) { start(); return; }
+  const gate = thread.querySelector('[data-comments-gate]');
+  if (gate) {
+    gate.hidden = false;
+    thread.querySelector('.comments__loading')?.setAttribute('hidden', '');
+    gate.querySelector('[data-comments-load]')?.addEventListener('click', () => { gate.remove(); load(); });
+  }
+  document.addEventListener('ppi:consent', (e) => { if (e.detail.embeds) { gate?.remove(); start(); } });
 })();
 
 // Home-page chart -------------------------------------------------------------
