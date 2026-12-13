@@ -4,7 +4,7 @@ permalink: blog/blog21/
 categories: [Data Science, Deployment]
 ---
 
-![](https://cdn-images-1.medium.com/max/1200/1*PnO6VgeNnVquirfLfZLdEA.gif)
+![](/assets/img/medium/1-PnO6VgeNnVquirfLfZLdEA.mp4)
 [Facebook Data Analysis Dashboard](https://ppiconsulting.dev/Projects/flask.html)
 
 <!--end_excerpt-->
@@ -32,7 +32,7 @@ Nowadays, there are many different services which can be used to create Dashboar
 
 The first two examples require a good Python programming knowledge in order to create Dashboards, instead, the last two don't necessarily require any programming knowledge (they provide although fewer customisation options).
 
-![](https://cdn-images-1.medium.com/max/1200/1*DcCGgeWS21ASglctx9OfFQ.png)
+![](/assets/img/medium/1-DcCGgeWS21ASglctx9OfFQ.png)
 
 Figure 1: [Titanic Data Set Dashboard made using Tableau.](https://github.com/pierpaolo28/Data-Visualization/tree/master/Tableau%20%26%20Google%20Data%20Studio)
 
@@ -42,7 +42,7 @@ My final version of the Dashboard is available to be tested online at [this link
 
 ### Dash
 
-![](https://cdn-images-1.medium.com/max/800/1*u7HD-JoDZcwKHM5P4dKU2Q.png)
+![](/assets/img/medium/1-u7HD-JoDZcwKHM5P4dKU2Q.png)
 
 Figure 2: Dash [1]
 
@@ -69,7 +69,7 @@ Before loading the first dataset on the dashboard application, I performed some 
 
 In this demonstration, we will create together a Dashboard composed of two tabs. The first tab will show the High, Low and Volume Stock market indicators of companies such as Facebook, Apple, Microsoft and Tesla. The second tab will instead show the distributions of each of the features available in the Facebook Performance Metrics dataset (Figure 3).
 
-![](https://cdn-images-1.medium.com/max/1200/1*Q5SO4evwH8s63cBgC7Pn4g.gif)
+![](/assets/img/medium/1-Q5SO4evwH8s63cBgC7Pn4g.mp4)
 
 Figure 3: Final Dashboard which we will create in this tutorial
 
@@ -83,11 +83,11 @@ First of all, we need to create a Python file called **a*pp.py*** and import all
 
 The datasets we are going to work with will have a structure like shown in Figure 4 and 5.
 
-![](https://cdn-images-1.medium.com/max/800/1*I2MJa0z0YXPehn2w7DC00A.png)
+![](/assets/img/medium/1-I2MJa0z0YXPehn2w7DC00A.png)
 
 Figure 4: Stock Dataset
 
-![](https://cdn-images-1.medium.com/max/2560/1*MgVW5ekvk1ZXAea_V63hug.png)
+![](/assets/img/medium/1-MgVW5ekvk1ZXAea_V63hug.png)
 
 Figure 5: Performance Metrics Dataset
 
@@ -111,19 +111,19 @@ Each of the three functions shown below use [Plotly syntax](https://plot.ly/pyth
 
 The fist function will generate the graph shown below.
 
-![](https://cdn-images-1.medium.com/max/800/1*6vRSM7mg5ZzXrl81WPw8Hw.png)
+![](/assets/img/medium/1-6vRSM7mg5ZzXrl81WPw8Hw.png)
 
 Figure 6: Facebook Stocks, High vs Lows
 
 The second one will instead create the graph shown in Figure 7.
 
-![](https://cdn-images-1.medium.com/max/800/1*bxsBT9l6D_KpxSCKFnL5Ng.png)
+![](/assets/img/medium/1-bxsBT9l6D_KpxSCKFnL5Ng.png)
 
 Figure 7: Facebook Market Volume
 
 Lastly, the third function will generate the feature distribution histogram on the second tab of the Dashboard (Figure 8).
 
-![](https://cdn-images-1.medium.com/max/800/1*Bse1AWFpOSp2dO9mapVzzg.png)
+![](/assets/img/medium/1-Bse1AWFpOSp2dO9mapVzzg.png)
 
 Figure 8: Facebook Metrics Distribution
 

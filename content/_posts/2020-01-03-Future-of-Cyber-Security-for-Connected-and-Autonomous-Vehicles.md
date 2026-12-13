@@ -4,7 +4,7 @@ permalink: blog/blog35/
 categories: [Extra]
 ---
 
-![](https://cdn-images-1.medium.com/max/2600/1*EWmVo5PD97pIp2VcNJBWLA.jpeg)
+![](/assets/img/medium/1-EWmVo5PD97pIp2VcNJBWLA.jpeg)
 <span class="figcaption_hack">(Source:
 [https://cdn.vox-cdn.com/thumbor/7MrpKqpFquP1pqslq3nyZO9ECWs=/0x0:6144x4099/1200x800/
 filters:focal(2581x1559:3563x2541)/cdn.vox-cdn.com/uploads/
@@ -30,7 +30,7 @@ The evolution in automation levels of cars is summarised in Figure 1. Many
 companies such as Waymo and Tesla are now hugely investing in a future lead by
 Autonomous vehicles (self-driving cars).
 
-![](https://cdn-images-1.medium.com/max/2000/1*dGBrOiXsipUOUpvoWgtO5g.png) <br>
+![](/assets/img/medium/1-dGBrOiXsipUOUpvoWgtO5g.png) <br>
 <span class="figcaption_hack">Figure 1: Automation Levels of Autonomous cars [1]</span>
 
 > “DoT researchers estimate that fully autonomous vehicles, also known as
@@ -49,7 +49,7 @@ sensitive to either wired or wireless attacks (eg. Toyota Prius, Ford Escape).
 In these cases Hackers have been able to: activate/disable vehicles brakes,
 steering wheels and increase the vehicle speed.
 
-![](https://cdn-images-1.medium.com/max/2000/1*44LoyXan0-n3f_EI6h57-g.png) <br>
+![](/assets/img/medium/1-44LoyXan0-n3f_EI6h57-g.png) <br>
 <span class="figcaption_hack">Figure 2: Cybersecurity in Autonomous Vehicles [3]</span>
 
 Hackers can try to take advantage of self-driving cars vulnerabilities in many
@@ -103,7 +103,7 @@ be taken into account.
 Additionally, it could be possible to add a feature to make the driver allow for
 “unusual” behaviours if considered as necessary depending on his judgment.
 
-![](https://cdn-images-1.medium.com/max/2000/1*-N1Q137jGK8lKgPaeUgOFg.png) <br>
+![](/assets/img/medium/1--N1Q137jGK8lKgPaeUgOFg.png) <br>
 <span class="figcaption_hack">Figure 3: Machine Learning in self-driving cars [6]</span>
 
 ### Legal Implications

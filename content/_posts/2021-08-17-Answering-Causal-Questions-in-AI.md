@@ -4,7 +4,7 @@ permalink: blog/blog62/
 categories: [Machine Learning]
 ---
 
-![](https://miro.medium.com/max/12000/0*lul13uAnQPPOuiII)
+![](/assets/img/medium/0-lul13uAnQPPOuiII.jpeg)
 Photo by [Riccardo Pelati](https://unsplash.com/@craig000?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)
 
 
@@ -20,7 +20,7 @@ Two of the main techniques used in order to try to discover causal relationships
 
 In case you are interested in finding out more about how Causality is used in Machine Learning, more information is available in my previous article: [Causal Reasoning in Machine Learning](https://towardsdatascience.com/causal-reasoning-in-machine-learning-4f2a6e32fde9).
 
-![](https://miro.medium.com/max/1400/1*BTBExrtaTvtDJXZPEkTS4A.png)<br>
+![](/assets/img/medium/1-BTBExrtaTvtDJXZPEkTS4A.png)<br>
 Figure 1: Causality Hierarchy (Image by Author).
 
 ### Knowledge Graphs
@@ -29,7 +29,7 @@ Knowledge Graphs are a type of Graphical Technique commonly used in order to con
 
 As a simple example, let us consider what happens if we use a search engine in order to find out who Leonard Nimoy is (the actor who played the part of Spock in Star Trek). Once entered our query, the search engine will automatically build a Knowledge Graph similar to the one shown in Figure 2 taking as a starting point our search query and then expanding from it to fetch any related information.
 
-![](https://miro.medium.com/max/1400/1*_TBPhusvzaI6EzTEf0Q3pw.png)<br>
+![](/assets/img/medium/1-_TBPhusvzaI6EzTEf0Q3pw.png)<br>
 Figure 2: Simple Knowledge Graph. Image reproduced from \[2\].
 
 One of the most promising applications of Knowledge Graphs, is to create Machine Learning models able to learn from causality. Knowledge Graph Convolutional Networks (KGCN), represents one of the first successful applications in this ambit \[3\]. Graph Convolutional Networks, are in fact designed to create a vector (embedded) representation of a Knowledge Graph which can then be fed into a Machine Learning model to generate inference paths and provide evidence for the model predictions \[4\]. KGCN can be potentially used for either supervised or unsupervised tasks (eg. multi-class classification and clustering).
@@ -38,12 +38,12 @@ One of the most promising applications of Knowledge Graphs, is to create Machine
 
 Bayesian Belief Networks are a type of probabilistic model which makes use of simplifying assumptions so that to reliably define connections between different elements and calculate their probabilities relationships efficiently. By analysing interactions between the different elements, we can finally make use of these type of models in order to discover causal relationships. In a Bayesian Network, nodes represent variables while edges report the probabilistic connections between the different elements. A simple example of a three variables Bayesian Belief Network is available in Figure 3.
 
-![](https://miro.medium.com/max/1400/1*-pp5solD3k3ayZgvFc_rww.png)<br>
+![](/assets/img/medium/1--pp5solD3k3ayZgvFc_rww.png)<br>
 Figure 3: Bayesian Belief Network (Image by Author).
 
 Bayesian Belief Networks, are able to express both conditional dependent and independent variables connections. These type of networks, follow additionally the Markov condition \[5\] (provided the parents of every node in a network, each node is conditionally independent of their non-descendent nodes). Finally, using Bayes probabilistic approach (Equation 1), we can be able to update the connection probabilities iteratively based on new gathered evidence.
 
-![](https://miro.medium.com/max/1400/1*2gkfqaR2Ipc1IeByiGZhjA.png) <br>
+![](/assets/img/medium/1-2gkfqaR2Ipc1IeByiGZhjA.png) <br>
 Equation 1: Bayes Rule (Image by Author).
 
 Great research focus by companies such as DeepMind is currently put into using Bayesian Belief Networks as a starting point in order to create Causal Bayesian Networks (CBN) \[6\]. Causal Bayesian Networks, are nowadays used in order to visually identify and quantitatively measure unfairness patterns in datasets (elements in the data which can lead to Machine Learning models biased towards specific subcategories). Additionally, researches also demonstrated the possibility to use Causal Bayesian Networks in order to identify if not just the data but also the Machine Learning models itself are biased or not towards specific classes \[7\].
@@ -67,7 +67,7 @@ Surrogate models, are trained using the input features and the original model pr
 
 In Figure 4, is available a simple example showing how a fitted curve might look like, for a regression task, when using either standard black box models or model surrogate techniques.
 
-![](https://miro.medium.com/max/1400/1*1kO81cZLaMBQ4xMPkIlMAQ.png)<br>
+![](/assets/img/medium/1-1kO81cZLaMBQ4xMPkIlMAQ.png)<br>
 Figure 4: Model Surrogates Example (Image by Author).
 
 Some alternative approaches which can be used in order to make models more explainable are: Feature Importance, Shapley additive explanations (SHAP), Partial Dependence Plots (PDP) and Gradient/Attention-based methods.

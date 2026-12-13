@@ -9,7 +9,7 @@
 # 2. post_convert hook: applies the matching DOM changes to the article body —
 #    lifts the cover out (the layout renders it), drops a duplicated title
 #    heading, normalises heading levels, wraps tables, lazy-loads images,
-#    right-sizes Medium CDN images and labels code blocks.
+#    serves smaller copies of large images and labels code blocks.
 
 require "nokogiri"
 require "cgi"
@@ -56,6 +56,65 @@ module Editorial
     src = src.to_s.sub(STORYBLOK_Q100, '\\1quality(80)')
     m = src.match(MEDIUM_LEGACY)
     m ? medium_url(src, [m[1].to_i, MEDIUM_MAX].min) : src
+  end
+
+  # Set from the site once it is read: the source folder (to find local image
+  # copies) and _data/image_dims.json.
+  class << self
+    attr_accessor :source, :dims
+  end
+
+  # A local image may have smaller copies next to it, named by width
+  # (chart.png -> chart-700.png, chart-1400.png), as script/medium-images.mjs
+  # writes them. Returns { 700 => "/…/chart-700.png", … } for those that exist.
+  LOCAL_RESPONSIVE = %r{\A(/[^?#"]+)\.(png|jpe?g|webp)\z}i.freeze
+
+  def local_variants(src)
+    m = src.to_s.match(LOCAL_RESPONSIVE)
+    return {} unless m && Editorial.source
+    SRCSET_WIDTHS.each_with_object({}) do |w, found|
+      path = "#{m[1]}-#{w}.#{m[2]}"
+      found[w] = path if File.file?(File.join(Editorial.source, path))
+    end
+  end
+
+  # srcset for a local image with copies: the copies plus the full image at
+  # its natural width. Default src is the 1400px copy if there is one (enough
+  # for a text column on a 2x screen); returns nil when there's nothing to offer.
+  def local_srcset(src, natural)
+    variants = local_variants(src)
+    return nil if variants.empty?
+    set = variants.map { |w, path| "#{path} #{w}w" }
+    set << "#{src} #{natural}w" if natural.to_i.positive?
+    [variants[1400] || src, set.join(", ")]
+  end
+
+  # The cover a layout renders above the article. An animation with a video
+  # copy (x.mp4, or x.gif next to x.mp4) plays as a video, with its poster
+  # frame as the still image used by listings and social cards.
+  def cover_for(src, alt, caption)
+    cover = { "src" => medium_resize(src), "alt" => alt, "caption" => caption }
+    d = dims_for(Editorial.dims, src)
+    cover["width"], cover["height"] = d.map(&:to_i) if d
+    anim = src.match(%r{\A(/[^?#"]+)\.(mp4|gif)\z}i)
+    if anim && Editorial.source && File.file?(File.join(Editorial.source, "#{anim[1]}.mp4"))
+      cover["video"] = "#{anim[1]}.mp4"
+      poster = "#{anim[1]}.poster.jpg"
+      cover["src"] = poster if File.file?(File.join(Editorial.source, poster))
+    elsif (local = local_srcset(src, d&.first))
+      cover["src"], cover["srcset"] = local
+      cover["sizes"] = SIZES["wide"]
+    end
+    cover
+  end
+
+  # Images still on Medium's CDN work, but readers' browsers then contact
+  # Medium. The build names any page that has some left.
+  MEDIUM_IMG = %r{<img[^>]+src="https?://(?:cdn-images-1|miro)\.medium\.com/}.freeze
+
+  def warn_medium(html, path)
+    n = html.to_s.scan(MEDIUM_IMG).size
+    Jekyll.logger.warn "Medium images:", "#{path} has #{n} on Medium's CDN; run npm run medium-images" if n.positive?
   end
 
   def blank_node?(node)
@@ -112,7 +171,7 @@ module Editorial
           caption_html = nxt.inner_html.strip
           nxt.remove
         end
-        out[:cover] = { "src" => medium_resize(src), "alt" => alt, "caption" => caption_html }
+        out[:cover] = cover_for(src, alt, caption_html)
         out[:dek] = dek if dek
       end
     end
@@ -246,12 +305,16 @@ module Editorial
       box["class"] = (box["class"].to_s.split - %w(wide full narrow) + ["fig", "fig--#{size}"]).uniq.join(" ")
       img["class"] = (img["class"].to_s.split - %w(wide full narrow)).join(" ")
       img.remove_attribute("class") if img["class"].empty?
-      next unless src.match?(MEDIUM_LEGACY)
-      natural = d ? d[0].to_i : src[%r{/max/(\d+)/}, 1].to_i
-      widths = SRCSET_WIDTHS.select { |x| x < natural }
-      widths << [natural, SRCSET_WIDTHS.last].min if widths.empty? || natural.between?(widths.last + 1, SRCSET_WIDTHS.last)
-      img["srcset"] = widths.uniq.map { |x| "#{medium_url(src, x)} #{x}w" }.join(", ")
-      img["sizes"] = SIZES[size]
+      if src.match?(MEDIUM_LEGACY)
+        natural = d ? d[0].to_i : src[%r{/max/(\d+)/}, 1].to_i
+        widths = SRCSET_WIDTHS.select { |x| x < natural }
+        widths << [natural, SRCSET_WIDTHS.last].min if widths.empty? || natural.between?(widths.last + 1, SRCSET_WIDTHS.last)
+        img["srcset"] = widths.uniq.map { |x| "#{medium_url(src, x)} #{x}w" }.join(", ")
+        img["sizes"] = SIZES[size]
+      elsif d && (local = local_srcset(src, d[0]))
+        img["src"], img["srcset"] = local
+        img["sizes"] = SIZES[size]
+      end
     end
   end
 
@@ -278,6 +341,8 @@ module Editorial
       img["loading"] ||= "lazy"
       img["decoding"] ||= "async"
       img["src"] = medium_resize(img["src"]) if img["src"]
+      # Images outside figures (tables, lists) get the 1400px copy, if any.
+      img["src"] = local_variants(img["src"])[1400] || img["src"] if img["src"] && !img["srcset"]
       img["alt"] ||= ""
     end
     # Medium-era "📝 Please Note" boxes were built as one-cell tables; turn
@@ -395,15 +460,17 @@ module Editorial
   end
 
   # Large animated GIFs are served as video: a GIF with a sibling .mp4 (made
-  # from it, see the README) is replaced by a muted, looping <video> that
+  # from it, see CONTRIBUTING.md) is replaced by a muted, looping <video> that
   # main.js plays only while on screen. The GIF itself stays published, so
-  # any outside page embedding its URL keeps working.
-  GIF_LOCAL = %r{\A(?:https?://(?:www\.)?ppiconsulting\.dev)?(/[^?#"]+)\.gif\z}i.freeze
+  # any outside page embedding its URL keeps working. An image pointing
+  # straight at an .mp4 (as script/medium-images.mjs writes them) is treated
+  # the same way.
+  GIF_LOCAL = %r{\A(?:https?://(?:www\.)?ppiconsulting\.dev)?(/[^?#"]+)\.(?:gif|mp4)\z}i.freeze
 
   def gif_videos(frag, source, page_url = "/")
     frag.css("img").each do |img|
       src_attr = img["src"].to_s
-      next unless src_attr.match?(/\.gif\z/i)
+      next unless src_attr.match?(/\.(gif|mp4)\z/i)
       # Relative paths ("../../assets/x.gif") resolve against the page URL.
       unless src_attr.start_with?("/") || src_attr.match?(%r{\Ahttps?://}i)
         src_attr = (URI.join("https://ppiconsulting.dev#{page_url}", src_attr).path rescue next)
@@ -436,7 +503,7 @@ module Editorial
       video.add_child(src)
       # Shown only by browsers that cannot play video.
       fallback = Nokogiri::XML::Node.new("a", doc)
-      fallback["href"] = "#{base}.gif"
+      fallback["href"] = File.file?(File.join(source, "#{base}.gif")) ? "#{base}.gif" : "#{base}.mp4"
       fallback.content = "View the animation"
       video.add_child(fallback)
       img.replace(video)
@@ -444,8 +511,14 @@ module Editorial
   end
 end
 
+Jekyll::Hooks.register :site, :post_read do |site|
+  Editorial.source = site.source
+  Editorial.dims = site.data["image_dims"]
+end
+
 Jekyll::Hooks.register :documents, :post_convert do |doc|
   next unless Editorial.html_doc?(doc)
+  Editorial.warn_medium(doc.content, doc.relative_path)
   frag = Editorial.parse(doc.content)
   if Editorial.story?(doc)
     Editorial.extract(frag, doc.data["title"])
@@ -460,6 +533,7 @@ end
 Jekyll::Hooks.register :pages, :post_convert do |page|
   next unless page.output_ext == ".html" && page.content.include?("<")
   next unless page.respond_to?(:path) && page.path.end_with?(".md")
+  Editorial.warn_medium(page.content, page.path)
   frag = Editorial.parse(page.content)
   Editorial.enhance(frag)
   Editorial.gif_videos(frag, page.site.source, page.url)

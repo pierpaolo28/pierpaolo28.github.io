@@ -4,7 +4,7 @@ permalink: blog/blog6/
 categories: [Machine Learning]
 ---
 
-![](https://cdn-images-1.medium.com/max/2000/1*nUpw5agP-Vefm4Uinteq-A.png)
+![](/assets/img/medium/1-nUpw5agP-Vefm4Uinteq-A.png)
 <span class="figcaption_hack">(Source
 =[https://towardsdatascience.com/support-vector-machine-vs-logistic-regression-94cc2975433f](https://towardsdatascience.com/support-vector-machine-vs-logistic-regression-94cc2975433f))</span>
 
@@ -18,13 +18,13 @@ categories: [Machine Learning]
 
 Support Vector Machines (SVM) is a Machine Learning Algorithm which can be used for many different tasks (Figure 1). In this article, I will explain the mathematical basis to demonstrate how this algorithm works for binary classification purposes.
 
-![](https://cdn-images-1.medium.com/max/2000/1*C1MId293xqoVio8av9Rc2g.jpeg)
+![](/assets/img/medium/1-C1MId293xqoVio8av9Rc2g.jpeg)
 
 Figure 1: SVM Applications [1]
 
 The main objective in SVM is to find the optimal hyperplane to correctly classify between data points of different classes (Figure 2). The hyperplane dimensionality is equal to the number of input features minus one (eg. when working with three feature the hyperplane will be a two-dimensional plane).
 
-![](https://cdn-images-1.medium.com/max/2600/1*FwrX8viaCLljRAAxiSAp8Q.png)
+![](/assets/img/medium/1-FwrX8viaCLljRAAxiSAp8Q.png)
 
 Figure 2: SVM Hyperplane [2]
 
@@ -53,7 +53,7 @@ Soft Margin SVM can be implemented in Scikit-Learn by adding a C penalty term in
 
 If the data we are working with is not linearly separable (therefore leading to poor linear SVM classification results), it is possible to apply a technique known as the Kernel Trick. This method is able to map our non-linear separable data into a higher dimensional space, making our data linearly separable. Using this new dimensional space SVM can then be easily implemented (Figure 3).
 
-![](https://cdn-images-1.medium.com/max/2000/1*zWzeMGyCc7KvGD9X8lwlnQ.png)
+![](/assets/img/medium/1-zWzeMGyCc7KvGD9X8lwlnQ.png)
 
 Figure 3: Kernel Trick [3]
 
@@ -73,7 +73,7 @@ Reducing the number of features in Machine Learning plays a really important rol
 
 In Figure 4 are shown the main features I identified using SVM on the Pima Indians Diabetes Database. In green are shown all the features corresponding to the negative coefficients and in blue the positive ones. If you want to find out more about it, all my code is freely available on my [Kaggle](https://www.kaggle.com/pierpaolo28/pima-indians-diabetes-database) and [GitHub](https://github.com/pierpaolo28/Companies-Data-set-Challenges/blob/master/Microsoft%20Workshop%20-%20Deep%20Learning%20Data%20Analysis%20in%20Azure.ipynb) profiles.
 
-![](https://cdn-images-1.medium.com/max/2600/1*da24RNaZz56cZVcgI2SC5w.png)
+![](/assets/img/medium/1-da24RNaZz56cZVcgI2SC5w.png)
 
 Figure 4: Feature Importance using SVM
 

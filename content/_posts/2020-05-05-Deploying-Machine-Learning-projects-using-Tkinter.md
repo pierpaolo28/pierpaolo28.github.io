@@ -4,7 +4,7 @@ permalink: blog/blog40/
 categories: [Machine Learning, Deployment]
 ---
 
-![Photo by [R Mo](https://unsplash.com/@mooo3721?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)](https://cdn-images-1.medium.com/max/10150/0*KhRA4Qyf8mV5QmtR)
+![Photo by [R Mo](https://unsplash.com/@mooo3721?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)](/assets/img/medium/0-KhRA4Qyf8mV5QmtR.jpeg)
 Photo by [R Mo](https://unsplash.com/@mooo3721?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)
 
 <!--end_excerpt-->
@@ -23,12 +23,12 @@ In this article, I will walk you through how to easily create a Graphical User I
 
 In order to shift our focus on the Graphical Interface development and deployment, in this article, we are going to use the VGG16 pre-trained model available on Tensorflow to easily build a Portable Image Classifier. In Video 1, is available a quick animation demonstrating the final workflow of our application.
 
-![Video 1: GUI Demonstration](https://cdn-images-1.medium.com/max/2164/1*JjKKJ0PJGyhq5G1_AUVkwg.gif) <br>
+![Video 1: GUI Demonstration](/assets/img/medium/1-JjKKJ0PJGyhq5G1_AUVkwg.mp4) <br>
 Video 1: GUI Demonstration
 
 Transfer Learning, is an area of research focused on transferring useful knowledge acquired by a Machine Learning model to another model which we are planning to use for a different (but still to some extent related) topic. This can be particularly useful when working with a limited amount of data (Figure 1).
 
-![Figure 1: Transfer Learning Workflow ([Source](https://towardsdatascience.com/a-comprehensive-hands-on-guide-to-transfer-learning-with-real-world-applications-in-deep-learning-212bf3b2f27a))](https://cdn-images-1.medium.com/max/2000/1*b4GiiiIgxhfd3pUd86ZUuw.png)
+![Figure 1: Transfer Learning Workflow ([Source](https://towardsdatascience.com/a-comprehensive-hands-on-guide-to-transfer-learning-with-real-world-applications-in-deep-learning-212bf3b2f27a))](/assets/img/medium/1-b4GiiiIgxhfd3pUd86ZUuw.png)
 <br> Figure 1: Transfer Learning Workflow ([Source](https://towardsdatascience.com/a-comprehensive-hands-on-guide-to-transfer-learning-with-real-world-applications-in-deep-learning-212bf3b2f27a))
 
 One of the most common applications of transfer learning is [Computer Vision](https://towardsdatascience.com/roadmap-to-computer-vision-79106beb8be4). For example, in this article, we are going to use the [VGG16 model](https://neurohive.io/en/popular-networks/vgg16/) pre-trained on the [ImageNet dataset](http://www.image-net.org/) in order to quickly build a robust image classifier. In fact, the ImageNet dataset comprised of a huge amount of images (14 million) and about 21 thousand classes, making it therefore quite complete for this type of task.
@@ -61,7 +61,7 @@ Once our program is perfectly functioning locally, we can then export it into an
 
 One of the easiest ways to convert a Python file into an executable (for either Windows or Linux platforms) is to use [Pyinstaller](https://www.pyinstaller.org/) (Figure 2).
 
-![Figure 2: Pyinstaller [3]](https://cdn-images-1.medium.com/max/2000/1*06ypn4XciUhiWApn0wfMPA.jpeg)
+![Figure 2: Pyinstaller [3]](/assets/img/medium/1-06ypn4XciUhiWApn0wfMPA.jpeg)
 <br> Figure 2: Pyinstaller [3]
 
 In the case of a project with a single file and not too many dependencies, this can be done with just one command line statement:

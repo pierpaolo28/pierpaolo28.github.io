@@ -5,7 +5,7 @@ permalink: blog/blog95/
 categories: [Finance]
 ---
 
-![How AI Agents Streamline Document Audits (Image by Author).](https://miro.medium.com/v2/resize:fit:2752/format:webp/1*6iR6k1hT5g1w4Px_gRO24g.jpeg)<br>How AI Agents Streamline Document Audits (Image by Author).
+![How AI Agents Streamline Document Audits (Image by Author).](/assets/img/medium/1-6iR6k1hT5g1w4Px_gRO24g.jpeg)<br>How AI Agents Streamline Document Audits (Image by Author).
 
 <!--end_excerpt-->
 
@@ -65,7 +65,7 @@ To solve this, we employ a **Multi-Agent System** orchestrated by the ADK. We br
 
 We use ADK’s SequentialAgent to chain these steps into a deterministic pipeline (Figure 1).
 
-![Figure 1: Multi-Agent System (Image by Author).](https://miro.medium.com/v2/resize:fit:2000/format:webp/1*Y8CSOliA4U_Qh9Lj9TcWtA.png)<br>Figure 1: Multi-Agent System (Image by Author).
+![Figure 1: Multi-Agent System (Image by Author).](/assets/img/medium/1-Y8CSOliA4U_Qh9Lj9TcWtA.png)<br>Figure 1: Multi-Agent System (Image by Author).
 
 Step 1: Defining the Compliance Auditor
 ---------------------------------------
@@ -261,7 +261,7 @@ python compliance_audit.py
 adk web .
 ```
 
-![Figure 2: ADK Web (Image by Author).](https://miro.medium.com/v2/resize:fit:2000/format:webp/1*jgkgsidGJgSOHlRX8TSqXg.png)<br>Figure 2: ADK Web (Image by Author).
+![Figure 2: ADK Web (Image by Author).](/assets/img/medium/1-jgkgsidGJgSOHlRX8TSqXg.png)<br>Figure 2: ADK Web (Image by Author).
 
 Execution Output
 ----------------
@@ -367,7 +367,7 @@ From Red Tape to Risk Analysis
 
 By deploying this architecture, we shift the underwriter’s role. Instead of reading a 50-page document to find that a disclaimer is in 10-point font instead of 12-point, they receive a generated table (Figure 3):
 
-![Figure 3: Output Results (Image by Author).](https://miro.medium.com/v2/resize:fit:2000/format:webp/1*1tjxxLpTIRpSoip7iAoDyg.png)<br>Figure 3: Output Results (Image by Author).
+![Figure 3: Output Results (Image by Author).](/assets/img/medium/1-1tjxxLpTIRpSoip7iAoDyg.png)<br>Figure 3: Output Results (Image by Author).
 
 This shift allows the human expert to verify the AI’s findings in minutes rather than hours. The “sheer” volume of paperwork no longer dictates the pace of business.
 

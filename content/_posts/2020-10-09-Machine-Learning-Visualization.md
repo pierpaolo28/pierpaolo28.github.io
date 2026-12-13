@@ -4,7 +4,7 @@ permalink: blog/blog49/
 categories: [Machine Learning, Data Science, Deep Learning]
 ---
 
-![](https://cdn-images-1.medium.com/max/4000/1*T0bkLLop2jOj4V3zzD17BQ.gif)
+![](/assets/img/medium/1-T0bkLLop2jOj4V3zzD17BQ.mp4)
 
 <!--end_excerpt-->
 
@@ -174,14 +174,14 @@ Using this library, a Classification Decision Tree can be created by just using 
 
 The resulting plot is available in Figure 4.
 
-![Figure 4: Classification Decision Tree](https://cdn-images-1.medium.com/max/2000/1*v4lBNCeRsjOHSX-3mWnPDQ.png) <br>
+![Figure 4: Classification Decision Tree](/assets/img/medium/1-v4lBNCeRsjOHSX-3mWnPDQ.png) <br>
 Figure 4: Classification Decision Tree
 
 In Figure 4, the different classes are represented by a different colour. The feature distributions of all the different classes are represented in the tree’s starting node. As long as we move down each branch the algorithm tries then to best separate the different distributions using the feature described underneath each of the node graphs. The circles generated alongside the distributions represent the number of elements correctly classified after following a certain node, the bigger the number of elements the bigger the size of the circle.
 
 An example using a Decision Tree Regressor is instead shown in Figure 5.
 
-![Figure 5: Decision Tree Regressor](https://cdn-images-1.medium.com/max/2000/1*IFS5wC5tgC2TDVwyOEqqcg.png) <br>
+![Figure 5: Decision Tree Regressor](/assets/img/medium/1-IFS5wC5tgC2TDVwyOEqqcg.png) <br>
 Figure 5: Decision Tree Regressor
 
 ### Decision Boundaries
@@ -216,7 +216,7 @@ Decision Boundaries are one of the easiest approaches to graphically understand 
 
     plt.show()
 
-![Figure 6: Plotting Decision Boundaries](https://cdn-images-1.medium.com/max/6000/1*f3Uj0P7dwfYeMvjXyv4llg.png)
+![Figure 6: Plotting Decision Boundaries](/assets/img/medium/1-f3Uj0P7dwfYeMvjXyv4llg.png)
 Figure 6: Plotting Decision Boundaries
 
 Some possible alternatives to Mlxtend are: Yellowbrick, Plotly or a plain Sklearn and Numpy implementation. Step by step examples using all these different methods are available in this my notebook at [this link.](https://www.kaggle.com/pierpaolo28/machine-learning-visualization-5)
@@ -241,7 +241,7 @@ Another technique which can be quite useful when creating new neural network arc
 
     ann_viz(model, view=True, filename="example", title="Example ANN")
 
-![Figure 7: ANN Graph](https://cdn-images-1.medium.com/max/4424/1*CRJhzs40uqgeOmkm26oncA.png) <br>
+![Figure 7: ANN Graph](/assets/img/medium/1-CRJhzs40uqgeOmkm26oncA.png) <br>
 Figure 7: ANN Graph
 
 ### Livelossplot
@@ -250,7 +250,7 @@ Automatically being able to plot on live a neural network loss and accuracy duri
 
 In Figure 8, is available an example of loss plot created in real-time in Pytorch while training a Variational Autoencoder (VAE).
 
-![Figure 8: Live VAE training](https://cdn-images-1.medium.com/max/2000/1*kE4SGSkjhsF7LbHQAvmQDg.gif)
+![Figure 8: Live VAE training](/assets/img/medium/1-kE4SGSkjhsF7LbHQAvmQDg.gif)
 Figure 8: Live VAE training
 
 Using Livelossplot, this can be easily done by storing all the metrics we want to record in a dictionary and update the plot at the end of each iteration. This same procedure can then be applied if we are interested in creating multiple graphs (eg. one for the loss and one with the overall accuracy).
@@ -314,7 +314,7 @@ This can be easily done by adding the following function in the previous trainin
         plt.savefig('VAE_space'+str(it)+'.png', format='png', dpi=200)
         plt.show()
 
-![Figure 9: VAE Latent Space Evolution](https://cdn-images-1.medium.com/max/4000/1*T0bkLLop2jOj4V3zzD17BQ.gif)
+![Figure 9: VAE Latent Space Evolution](/assets/img/medium/1-T0bkLLop2jOj4V3zzD17BQ.mp4)
 Figure 9: VAE Latent Space Evolution
 
 Finally, a similar procedure can be applied in order to visualise live also how our VAE improves from iteration to iteration in generating realistic images (Figure 10).
@@ -343,7 +343,7 @@ Finally, a similar procedure can be applied in order to visualise live also how 
         plt.savefig('VAE'+str(it)+'.png', format='png', dpi=300)
         plt.show()
 
-![Figure 10: VAE improvement over time to create new digits](https://cdn-images-1.medium.com/max/7200/1*5plD-hrElRvhqn12A0Q6XA.gif)
+![Figure 10: VAE improvement over time to create new digits](/assets/img/medium/1-5plD-hrElRvhqn12A0Q6XA.mp4)
 Figure 10: VAE improvement over time to create new digits
 
 A practical demonstration of a Variational Autoencoder deployed online using ONNX in order to make inference on the fly, is available at [this link on my personal website](https://ppiconsulting.dev/Projects/ONNX/home.html?fbclid=IwAR13tKnQFfobSq4udV-N9FMfFZ6wUmAvU7GVn5yl0Cj4ttOw3uyl6TNNbMw).
@@ -376,7 +376,7 @@ As a simple example, we are now going to plot an embed space representing differ
     ax.set_zlabel("X3", fontsize=20)
     plt.show()
 
-![Figure 11: Word Embedding](https://cdn-images-1.medium.com/max/2800/1*i3WMsuUNkXuJ9JWszK9Vnw.gif)
+![Figure 11: Word Embedding](/assets/img/medium/1-i3WMsuUNkXuJ9JWszK9Vnw.mp4)
 Figure 11: Word Embedding
 
 In this example, the embedding dimensions of the network have been set directly to 3 in order to then easily create the 3D visualization. Another possible solution could have been to instead use a higher embedding output size and then apply some form of [feature extraction technique](https://towardsdatascience.com/feature-extraction-techniques-d619b56e31be) (eg. t-SNE, PCA, etc…) in order to visualise the results.
@@ -399,7 +399,7 @@ Another interesting technique which can be used to visualise categorical data is
     plt.title("Word Cloud", fontsize=20)
     plt.show()
 
-![Figure 12: Wordcloud Example](https://cdn-images-1.medium.com/max/3712/1*WftwV6bJMhbWMoSm_2Kbcg.png)
+![Figure 12: Wordcloud Example](/assets/img/medium/1-WftwV6bJMhbWMoSm_2Kbcg.png)
 Figure 12: Wordcloud Example
 
 As always, the complete code is available on my [Github account](https://github.com/pierpaolo28/Data-Visualization/tree/master/Machine%20Learning%20Visualization).

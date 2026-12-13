@@ -4,7 +4,7 @@ permalink: blog/blog66/
 categories: [Machine Learning]
 ---
 
-![](https://miro.medium.com/max/2000/0*ZCTYT_miuLgAEwKa)Photo by [Markus Winkler](https://unsplash.com/@markuswinkler?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)
+![](/assets/img/medium/0-ZCTYT_miuLgAEwKa.jpeg)Photo by [Markus Winkler](https://unsplash.com/@markuswinkler?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)
 
 <!--end_excerpt-->
 
@@ -54,7 +54,7 @@ Cognitive Services is a collection of customisable APIs for tasks related to vis
 
 A quick example demonstrating how easy it can be to get started using the Cognitive Services API is available below (Figure 1).
 
-![](https://miro.medium.com/max/2624/1*24kMMAM_6KLj8cq_PknG5g.png)
+![](/assets/img/medium/1-24kMMAM_6KLj8cq_PknG5g.png)
 Figure 1: Azure Cognitive Services Computer Vision API in action (Image by Author).
 
 ## Azure Machine Learning (ML)
@@ -74,7 +74,7 @@ Some of the key capabilities provided by Azure Machine Learning are:
 
 A quick example demonstrating some of the different sections of the Azure Machine Learning platform is available below (Figure 2).
 
-![](https://miro.medium.com/max/3840/1*7GwaoCXl9tDbfBciRvI54w.gif)
+![](/assets/img/medium/1-7GwaoCXl9tDbfBciRvI54w.mp4)
 Figure 2: Azure Machine Learning platform (Image by Author).
 
 ## AI Infrastructure

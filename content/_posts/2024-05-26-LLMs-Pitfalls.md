@@ -5,7 +5,7 @@ permalink: blog/blog88/
 categories: [Generative AI]
 ---
 
-![AI Generated (Image by Author).](https://cdn-images-1.medium.com/max/2048/1*dxWLgoIECXYX0kL3BPqyHA.jpeg)<br>AI Generated (Image by Author).
+![AI Generated (Image by Author).](/assets/img/medium/1-dxWLgoIECXYX0kL3BPqyHA.jpeg)<br>AI Generated (Image by Author).
 
 <!--end_excerpt-->
 
@@ -69,7 +69,7 @@ As LLMs are trained on a lot of data publicly available on the internet, they ca
 
 Guardrails can be applied either in the input (report malicious content before it is actually shown to the LLM) or output (check the LLM response before showing it to the user). It is important to notice that every time we add any sort of guardrail we are introducing latency and increasing the overall cost of answering a query (Figure 1).
 
-![Figure 1: LLM Guardrails Workflow (Image by Author).](https://cdn-images-1.medium.com/max/2000/1*kGmcY1rpbqhxORVavEsoTA.png)<br>Figure 1: LLM Guardrails Workflow (Image by Author).
+![Figure 1: LLM Guardrails Workflow (Image by Author).](/assets/img/medium/1-kGmcY1rpbqhxORVavEsoTA.png)<br>Figure 1: LLM Guardrails Workflow (Image by Author).
 
 Some examples where input guardrails can be applied are: identify off-topic questions and redirect the user to ask only appropriate questions, preventing jailbreaking attempts overriding the prompt, avoiding injection of malicious code (e.g. a user asking an LLM to validate/execute some malicious code).
 
@@ -93,7 +93,7 @@ Once deployed an LLM it is then important to not just track the performance of t
 
 * **Latency**: measures the total time to get a full response. This can be calculated by multiplying the time per output token by the number of tokens generated and adding the result to the time to first token (Figure 2).
 
-![Figure 2: LLM Latency Formula (Image by Author).](https://cdn-images-1.medium.com/max/2000/1*2Q_D2nNKCtEubDoQ4JJ5NA.png)<br>Figure 2: LLM Latency Formula (Image by Author).
+![Figure 2: LLM Latency Formula (Image by Author).](/assets/img/medium/1-2Q_D2nNKCtEubDoQ4JJ5NA.png)<br>Figure 2: LLM Latency Formula (Image by Author).
 
 ## Advanced RAG
 
@@ -103,7 +103,7 @@ To make the best use out of RAG, it is then vital to structure an infrastructure
 
 The most basic approach for RAG involves in taking your company proprietary data, dividing it into different chunks, creating an embedding representation for each of them, and indexing the result in a database/vector store. When a new query arrives, we can then look at our database for relevant content and pass it to the LLM alongside the original user query (Figure 3). As part of the process, the context to feed the LLM can optionally be re-ranked in order to meet some explicit business rules/preferences.
 
-![Figure 3: Basic RAG Workflow (Image by Author).](https://cdn-images-1.medium.com/max/2000/1*Ec9u1YtDeefwA6zKPMoTVA.png)<br>Figure 3: Basic RAG Workflow (Image by Author).
+![Figure 3: Basic RAG Workflow (Image by Author).](/assets/img/medium/1-Ec9u1YtDeefwA6zKPMoTVA.png)<br>Figure 3: Basic RAG Workflow (Image by Author).
 
 From the above diagram we can then infer there are 3 main variables we can tweak to improve the performance of our system: query (make the input easier to understand for an LLM), context (provide relevant and well-structured context) and LLM response (make sure the response is adequately supported by the context and relevant with respect to the original query).
 

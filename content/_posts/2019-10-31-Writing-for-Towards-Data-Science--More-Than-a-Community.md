@@ -4,7 +4,7 @@ permalink: blog/blog32/
 categories: [Extra]
 ---
 
-![](https://cdn-images-1.medium.com/max/2600/0*dD5UTIOOuzA7ko1F)
+![](/assets/img/medium/0-dD5UTIOOuzA7ko1F.jpeg)
 <span class="figcaption_hack">Photo by [Patrick
 Fore](https://unsplash.com/@patrickian4?utm_source=medium&utm_medium=referral)
 on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)</span>
@@ -164,7 +164,7 @@ components in a PCA (Principal Component Analysis) plot are distributed. Using a
 static figure it wouldn’t have been possible to see in such details the results
 in all the three different axes.
 
-![](https://cdn-images-1.medium.com/max/2000/1*CQql1Trl3_PO8YS198lRgQ.gif) <br>
+![](/assets/img/medium/1-CQql1Trl3_PO8YS198lRgQ.mp4) <br>
 <span class="figcaption_hack">Figure 1: PCA variance plot</span>
 
 An example of Interactive Data Visualization is instead shown below. In Figure

@@ -5,7 +5,7 @@ permalink: blog/blog93/
 categories: [Generative AI]
 ---
 
-![Video 1: Submarines and a whale in Zurich Lake (Image by Author).](https://miro.medium.com/v2/resize:fit:2560/format:webp/1*-26qT7GVnSiP_1RQZL_79A.gif)<br>Video 1: Submarines and a whale in Zurich Lake (Image by Author).
+![Video 1: Submarines and a whale in Zurich Lake (Image by Author).](/assets/img/medium/1--26qT7GVnSiP_1RQZL_79A.mp4)<br>Video 1: Submarines and a whale in Zurich Lake (Image by Author).
 
 <!--end_excerpt-->
 
@@ -130,13 +130,13 @@ Let’s combine these into a powerful, directorial prompt.
 
 > _A car driving in the city at night._
 
-![Video 2: Weak Prompt (Image by Author).](https://miro.medium.com/v2/resize:fit:1400/format:webp/1*lrCZm5DOejSdBbCar2Roaw.gif)<br>Video 2: Weak Prompt (Image by Author).
+![Video 2: Weak Prompt (Image by Author).](/assets/img/medium/1-lrCZm5DOejSdBbCar2Roaw.mp4)<br>Video 2: Weak Prompt (Image by Author).
 
 **Strong, Directorial Prompt:**
 
 > _Cinematic wide shot of a vintage 1980s sports car, gleaming cherry red, speeding through a rain-slicked neon alley at night. The camera tracks smoothly alongside the car. Moody, high-contrast film noir lighting with reflections of pink and blue neon signs on the wet asphalt._
 
-![Video 3: Directoral Prompt (Image by Author).](https://miro.medium.com/v2/resize:fit:1400/format:webp/1*aZJ4-Esawp6iiC54sASL0w.gif)<br>Video 3: Directoral Prompt (Image by Author).
+![Video 3: Directoral Prompt (Image by Author).](/assets/img/medium/1-aZJ4-Esawp6iiC54sASL0w.mp4)<br>Video 3: Directoral Prompt (Image by Author).
 
 Advanced Techniques for Cinematic Consistency
 =============================================
@@ -261,7 +261,7 @@ Shot 3: The Clue
 
 By pasting the verbatim bibles into each prompt and breaking the narrative into distinct, connected beats, we create a coherent sequence where the character, location, and aesthetic remain consistent.
 
-![Video 4: Storyboarding a Multi-Shot Scene (Image by Author).](https://miro.medium.com/v2/resize:fit:1400/format:webp/1*_gfxsxNUVYIxBLz1Dy-FWw.gif)<br>Video 4: Storyboarding a Multi-Shot Scene (Image by Author).
+![Video 4: Storyboarding a Multi-Shot Scene (Image by Author).](/assets/img/medium/1-_gfxsxNUVYIxBLz1Dy-FWw.mp4)<br>Video 4: Storyboarding a Multi-Shot Scene (Image by Author).
 
 The Hybrid Workflow — Generation Meets Editing
 ==============================================

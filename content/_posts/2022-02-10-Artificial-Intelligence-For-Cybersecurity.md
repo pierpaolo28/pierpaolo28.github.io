@@ -4,7 +4,7 @@ permalink: blog/blog69/
 categories: [Artificial Intelligence]
 ---
 
-![](https://miro.medium.com/max/1400/0*O0rlFEd-wUqUfEnz)Photo by [Flex Point Security](https://unsplash.com/@flexpointsecurity?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)
+![](/assets/img/medium/0-O0rlFEd-wUqUfEnz.jpeg)Photo by [Flex Point Security](https://unsplash.com/@flexpointsecurity?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)
 
 <!--end_excerpt-->
 
@@ -24,7 +24,7 @@ There are 3 main ways AI models can be added to a security system, depending on 
 
 These types of models can then be used at any of the 3 key stages of the security lifecycle (**Prevention -> Detection -> Response**). For example, in order to prevent security breaches in the first place, AI could be used to scan the organization source code for potential bugs, model potential threats, or address data loss concerns.
 
-![](https://miro.medium.com/max/1400/1*-DZU__OqCFxngRm-RMGmbw.png) <br>
+![](/assets/img/medium/1--DZU__OqCFxngRm-RMGmbw.png) <br>
 Figure 1: Cybersecurity Systems Lifecycle (Image by Author).
 
 One of the key advantages of using AI security systems is that the models can be automatically scheduled to retrain as new logs are stored making, therefore, easier to identify new threats, rather than having to rely on engineers to identify and address every possible future edge case. Additionally, using autonomous mitigation approaches can also lead to much faster responses to potential attacks (although, this would lead to humans having less control over the system, which could be problematic in the case of false positive/negative predictions).

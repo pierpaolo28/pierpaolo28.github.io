@@ -4,7 +4,7 @@ permalink: blog/blog81/
 categories: [Deep Learning, Machine Learning]
 ---
 
-![Photo by [Lance Asper](https://unsplash.com/@lance_asper?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)](https://cdn-images-1.medium.com/max/7984/0*qqc-HwrxACKIZun5)Photo by [Lance Asper](https://unsplash.com/@lance_asper?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)
+![Photo by [Lance Asper](https://unsplash.com/@lance_asper?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)](/assets/img/medium/0-qqc-HwrxACKIZun5.jpeg)Photo by [Lance Asper](https://unsplash.com/@lance_asper?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)
 
 <!--end_excerpt-->
 
@@ -55,7 +55,7 @@ df = df.loc[df['price_range'] <= 1]
 df.head()
 ```
 
-![Figure 1: Mobile Price Classification Dataset (Image by Author).](https://cdn-images-1.medium.com/max/2756/1*qCqWc_FXHhIEwmc_E29fsg.png)<br>
+![Figure 1: Mobile Price Classification Dataset (Image by Author).](/assets/img/medium/1-qCqWc_FXHhIEwmc_E29fsg.png)<br>
 Figure 1: Mobile Price Classification Dataset (Image by Author).
 
 Once cleaned the dataset, we can now divide it into training and test subsets and standardize the input features so that to make sure they all lie within the same ranges. At this point, the input data is also converted in JAX arrays.
@@ -104,7 +104,7 @@ for i in range(n_iter):
     history.append(float(loss(c, w, X_train, y_train)))
 ```
 
-![Figure 2: Logistic Regression Training History (Image by Author).](https://cdn-images-1.medium.com/max/2000/1*K2LeaCsdwvJT99jLH_QiWA.png)<br>Figure 2: Logistic Regression Training History (Image by Author).
+![Figure 2: Logistic Regression Training History (Image by Author).](/assets/img/medium/1-K2LeaCsdwvJT99jLH_QiWA.png)<br>Figure 2: Logistic Regression Training History (Image by Author).
 
 Once happy with the results, we can then test the model against our test set (Figure 3).
 
@@ -114,7 +114,7 @@ y_pred = jnp.where(y_pred > 0.5, 1, 0)
 print(classification_report(y_test, y_pred))
 ```
 
-![Figure 3: Classification Report on Test Data (Image by Author).](https://cdn-images-1.medium.com/max/2000/1*kKNu7ode8UAqC1hXjs_-aw.png)<br>Figure 3: Classification Report on Test Data (Image by Author).
+![Figure 3: Classification Report on Test Data (Image by Author).](/assets/img/medium/1-kKNu7ode8UAqC1hXjs_-aw.png)<br>Figure 3: Classification Report on Test Data (Image by Author).
 
 ## Conclusion
 

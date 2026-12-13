@@ -4,7 +4,7 @@ permalink: blog/blog42/
 categories: [Extra, Deep Learning]
 ---
 
-![Photo by [Will B](https://unsplash.com/@willbro?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)](https://cdn-images-1.medium.com/max/12000/0*XfosbY2xJCLpQlCC) Photo by [Will B](https://unsplash.com/@willbro?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)
+![Photo by [Will B](https://unsplash.com/@willbro?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)](/assets/img/medium/0-XfosbY2xJCLpQlCC.jpeg) Photo by [Will B](https://unsplash.com/@willbro?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)
 
 <!--end_excerpt-->
 
@@ -20,7 +20,7 @@ Some of the main motivations behind this study are that current neural networks 
 
 One of the main reason why models like CNNs require such a large amount of data is their inability to capture orientational and spatial relationships between the different elements which compose an image. In fact, one of the main techniques used in order to improve CNNs performances is Data Augmentation. When applying Data Augmentation, we help our model learn more in-depth and in a more general way what characterises different objects by creating additional data from the original one by for example rotating, cropping, flipping, etc… the original images. In this way, our model will more likely be able to recognise the same object even if seen from a different perspective (Figure 1).
 
-![Figure 1: Viewing the same object from a different perspective can cause misconception [1].](https://cdn-images-1.medium.com/max/2000/1*raMNsT7H947BObauwCRttQ.png)
+![Figure 1: Viewing the same object from a different perspective can cause misconception [1].](/assets/img/medium/1-raMNsT7H947BObauwCRttQ.png)
 
 Figure 1: Viewing the same object from a different perspective can cause misconception [1].
 
@@ -56,7 +56,7 @@ In Capsule Networks, the different neurons compete with each other in order to f
 
 As shown in Figure 2, basing our system on understanding objects on the grounds of geometric relationships we can then enable our model to be able to reliably detect an object (even if captured from a different point of view or under different light conditions) providing just one instance of it during training (no Data Augmentation needed).
 
-![Figure 2: Object Detection from different points of view [2]](https://cdn-images-1.medium.com/max/2000/1*gHnUO-A3vYj0qtqHXSkGPw.png)
+![Figure 2: Object Detection from different points of view [2]](/assets/img/medium/1-gHnUO-A3vYj0qtqHXSkGPw.png)
 
 Figure 2: Object Detection from different points of view [2]
 
@@ -74,7 +74,7 @@ This model architecture can be divided into 3 main different stages such as:
 
 Combining these three stages together we can then get our final Stacked Capsule Network. The whole process can be summarised in the workflow in Figure 3.
 
-![Figure 3: Stacked Capsule Networks General Workflow [3]](https://cdn-images-1.medium.com/max/2400/1*W_mGUOZzEYyeZnUchnq0WQ.jpeg)
+![Figure 3: Stacked Capsule Networks General Workflow [3]](/assets/img/medium/1-W_mGUOZzEYyeZnUchnq0WQ.jpeg)
 
 Figure 3: Stacked Capsule Networks General Workflow [3]
 

@@ -12,7 +12,7 @@ Docker is a program which can be used to run applications in isolated environmen
 > Containers are an abstraction at the app layer that packages code and dependencies together. Multiple containers can run on the same machine and share the OS kernel with other containers, each running as isolated processes in user space.
 -- [Amigoscode](https://www.youtube.com/watch?v=bhBSlnQcq2k&list=WL&index=1&t=37s)
 
-![Figure 1: Containers Infrastructure](https://cdn-images-1.medium.com/max/2000/1*6n2pJopaiJjMXavVMFh1PQ.png)<br>
+![Figure 1: Containers Infrastructure](/assets/img/medium/1-6n2pJopaiJjMXavVMFh1PQ.png)<br>
 Figure 1: Containers Infrastructure
 
 Using containers is therefore more efficient than virtual machines, which can instead be defined as:
@@ -20,7 +20,7 @@ Using containers is therefore more efficient than virtual machines, which can in
 > Virtual machines (VMs) are an abstraction of physical hardware turning one server into many servers. The hypervisor allows multiple VMs to run on a single machine. Each VM includes a full copy of an operating system, the application, necessary binaries and libraries - taking up tens of GBs. VMs can also be slow to boot.
 -- [Amigoscode](https://www.youtube.com/watch?v=bhBSlnQcq2k&list=WL&index=1&t=37s)
 
-![Figure 2: Virtual Machines Infrastructure](https://cdn-images-1.medium.com/max/2000/1*I4RJKhETwat916KcyzwAfw.png)<br>
+![Figure 2: Virtual Machines Infrastructure](/assets/img/medium/1-I4RJKhETwat916KcyzwAfw.png)<br>
 Figure 2: Virtual Machines Infrastructure
 
 Summarising, some of the benefits of using containers is that:

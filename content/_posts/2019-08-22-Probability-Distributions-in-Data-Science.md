@@ -4,7 +4,7 @@ permalink: blog/blog19/
 categories: [Data Science]
 ---
 
-![](https://miro.medium.com/max/2000/0*MVhtzB9Bk_z3-LdQ)
+![](/assets/img/medium/0-MVhtzB9Bk_z3-LdQ.jpeg)
 Photo by [Robert Stump](https://unsplash.com/@stumpie10?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)
 
 <!--end_excerpt-->
@@ -33,7 +33,7 @@ Probability Mass Functions gives the probability that a variable can be equal to
 
 There exist many different probability distributions in nature (Figure 1), in this article I will introduce you to the ones most commonly used in Data Science.
 
-![](https://cdn-images-1.medium.com/max/800/1*nOMS0KgevT7YfqtfnhgXUg.png) <br>
+![](/assets/img/medium/1-nOMS0KgevT7YfqtfnhgXUg.png) <br>
 Figure 1: Probability Distributions Flowchart [1]
 
 Throughout this article, I will provide code snippets on how to create each of the different distributions. If you are interested in additional resources, these are available in [this my GitHub repository](https://github.com/pierpaolo28/Artificial-Intelligence-Projects/tree/master/Statistics). 
@@ -54,7 +54,7 @@ In Figure 2, I provided an example of Bernoulli distribution in the case of a bi
 
 <script src="https://gist.github.com/pierpaolo28/4ccd9c9884d3919a9f034474019239cf.js"></script>
 
-![](https://cdn-images-1.medium.com/max/800/1*E86HJS-KN2LsPmO7JIzM6g.png) <br>
+![](/assets/img/medium/1-E86HJS-KN2LsPmO7JIzM6g.png) <br>
 Figure 2: Bernoulli distribution biased coin
 
 ### Uniform Distribution
@@ -65,7 +65,7 @@ As an example, imagine the roll of a fair dice. In this case, there are multiple
 
 <script src="https://gist.github.com/pierpaolo28/62b8c7e75a539f39ed90041884eda815.js"></script>
 
-![](https://cdn-images-1.medium.com/max/800/1*kkBsFaVJ4Vq6M2DTESGHkQ.png)<br>
+![](/assets/img/medium/1-kkBsFaVJ4Vq6M2DTESGHkQ.png)<br>
 Figure 3: Fair Dice Roll Distribution
 
 ### Binomial Distribution
@@ -78,7 +78,7 @@ Varying the amount of bias will change the way the distribution will look like (
 
 <script src="https://gist.github.com/pierpaolo28/f79f4578a87bc606dee57b219fbf0a73.js"></script>
 
-![](https://cdn-images-1.medium.com/max/800/1*9xnGfsDjY46UMS_caXD_cQ.png)<br>
+![](/assets/img/medium/1-9xnGfsDjY46UMS_caXD_cQ.png)<br>
 Figure 4: Binomial Distribution varying event occurrence probability
 
 The main characteristics of a Binomial Distribution are:
@@ -88,7 +88,7 @@ The main characteristics of a Binomial Distribution are:
 
 If we are given the probability of success (**p**) and the number of trials (**n**), we can then be able to calculate the probability of success (**x**) within these n trials using the formula below (Figure 5).
 
-![](https://cdn-images-1.medium.com/max/800/1*-rEJ3ny0J26ywYNmmRxaYA.png)<br>
+![](/assets/img/medium/1--rEJ3ny0J26ywYNmmRxaYA.png)<br>
 Figure 5: Binomial Distribution Formula [2]
 
 ### Normal (Gaussian) Distribution
@@ -101,7 +101,7 @@ The Normal Distribution is one of the most used distributions in Data Science. M
 
 <script src="https://gist.github.com/pierpaolo28/ef8bf77768dd59a931181a84b3bc476b.js"></script>
 
-![](https://cdn-images-1.medium.com/max/800/1*ZQ7Iwqx53bbBtivNC_r4hA.png)<br>
+![](/assets/img/medium/1-ZQ7Iwqx53bbBtivNC_r4hA.png)<br>
 Figure 6: Gaussian Distribution
 
 Some of the characteristics which can help us to recognise a normal distribution are:
@@ -111,12 +111,12 @@ Some of the characteristics which can help us to recognise a normal distribution
 
 A normal distribution can be derived using the following formula (Figure 7).
 
-![](https://cdn-images-1.medium.com/max/800/1*_eQ9M60dh-kPnnDUjOMfsA.jpeg)<br>
+![](/assets/img/medium/1-_eQ9M60dh-kPnnDUjOMfsA.jpeg)<br>
 Figure 7: Normal Distribution Formula [3]
 
 When using Normal Distributions, the distribution mean and standard deviation plays a really important role. If we know their values, we can then easily find out the probability of predicting exact values by just examining the probability distribution (Figure 8). In fact, thanks to the distribution properties, 68% of the data lies within one standard deviation of the mean, 95% within two standard deviations of the mean and 99.7% within three standard deviations of the mean.
 
-![](https://cdn-images-1.medium.com/max/800/1*vn1evGpGqvruHnbkoBmjzQ.png)<br>
+![](/assets/img/medium/1-vn1evGpGqvruHnbkoBmjzQ.png)<br>
 Figure 8: Normal Distribution 68--95--99.7 Rule [4]
 
 Many Machine Learning models are designed to work best-using data that follow a Normal Distribution. Some examples are:
@@ -138,7 +138,7 @@ When working with Poisson Distributions, we can be confident of the average time
 
 A Poisson Distribution can be modelled using the following formula (Figure 9), where **k** represents the expected number of events which can take place in a period.
 
-![](https://cdn-images-1.medium.com/max/800/1*ImoRC5aKfm6DkogM5gD-fw.png)<br>
+![](/assets/img/medium/1-ImoRC5aKfm6DkogM5gD-fw.png)<br>
 Figure 9: Poisson Distribution Formula [5]
 
 The main characteristics which describe Poisson Processes are:
@@ -152,7 +152,7 @@ In Figure 10, is shown how varying the expected number of events which can take 
 
 <script src="https://gist.github.com/pierpaolo28/49e4b8688a0e5c97289e9ebf5ba05f37.js"></script>
 
-![](https://cdn-images-1.medium.com/max/800/1*DB4GvCN_DuZvCB6KLn2KqQ.png)<br>
+![](/assets/img/medium/1-DB4GvCN_DuZvCB6KLn2KqQ.png)<br>
 Figure 10: Poisson Distribution varying λ
 
 ### Exponential Distribution
@@ -167,12 +167,12 @@ Exponential distributions are regulated by a parameter λ. The greater the value
 
 <script src="https://gist.github.com/pierpaolo28/62622bde46dcb3ca3242f47f82b349cf.js"></script>
 
-![](https://cdn-images-1.medium.com/max/800/1*ShdEzf-JKtd5yG1Uhl102Q.png)<br>
+![](/assets/img/medium/1-ShdEzf-JKtd5yG1Uhl102Q.png)<br>
 Figure 11: Exponential Distribution
 
 The Exponential Distribution is modelled using the following formula (Figure 12).
 
-![](https://cdn-images-1.medium.com/max/800/1*9wO2e5iYKWZQLiy70rqd3Q.png)<br>
+![](/assets/img/medium/1-9wO2e5iYKWZQLiy70rqd3Q.png)<br>
 Figure 12: Exponential Distribution Formula [6]
 
 * * * * *

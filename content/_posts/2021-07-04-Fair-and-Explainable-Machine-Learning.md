@@ -4,7 +4,7 @@ permalink: blog/blog59/
 categories: [Artificial Intelligence]
 ---
 
-![](https://miro.medium.com/max/12000/0*Pka37tvq8-RcQGMb)
+![](/assets/img/medium/0-Pka37tvq8-RcQGMb.jpeg)
 Photo by [Nicolas Jossi](https://unsplash.com/@nicopic?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)
 
 <!--end_excerpt-->

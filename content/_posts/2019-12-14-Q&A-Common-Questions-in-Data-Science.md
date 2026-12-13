@@ -4,7 +4,7 @@ permalink: blog/blog34/
 categories: [Data Science]
 ---
 
-![](https://cdn-images-1.medium.com/max/2600/0*YA7oZ_Z36iQbeHB2)
+![](/assets/img/medium/0-YA7oZ_Z36iQbeHB2.jpeg)
 <span class="figcaption_hack">Photo by [Ian
 Schneider](https://unsplash.com/@goian?utm_source=medium&utm_medium=referral) on
 [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)</span>
@@ -32,7 +32,7 @@ Because of the interdisciplinarity of this subject (Figure 1), Data Science can
 be both a really exciting field to work in and also a daunting place to get
 started in. That’s why asking questions can come naturally in this habitat.
 
-![](https://cdn-images-1.medium.com/max/2000/1*jd_xgOzAFw7rBklREtgOTQ.png)
+![](/assets/img/medium/1-jd_xgOzAFw7rBklREtgOTQ.png)
 <span class="figcaption_hack">Figure 1: Data Science in summary. [1]</span>
 
 ### Readers Questions

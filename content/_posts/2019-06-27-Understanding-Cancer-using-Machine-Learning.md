@@ -4,7 +4,7 @@ permalink: blog/blog8/
 categories: [Medicine, Machine Learning]
 ---
 
-![](https://cdn-images-1.medium.com/max/2000/1*WmGCezZGdyhX4ahjAm1p4g.png)
+![](/assets/img/medium/1-WmGCezZGdyhX4ahjAm1p4g.png)
 <span class="figcaption_hack">(Source:
 [https://news.developer.nvidia.com/wp-content/uploads/2016/06/DL-Breast-Cancer-Detection-Image.png](https://news.developer.nvidia.com/wp-content/uploads/2016/06/DL-Breast-Cancer-Detection-Image.png))</span>
 
@@ -48,7 +48,7 @@ considered. These results were obtained making use of the whole datasets and the
 classifiers aimed to correctly distinguish between the three different types of
 cancer.
 
-![](https://cdn-images-1.medium.com/max/2600/1*BKJic1LaaLpswgSkJDgWWw.png)
+![](/assets/img/medium/1-BKJic1LaaLpswgSkJDgWWw.png)
 
 ### Feature Extraction
 
@@ -59,7 +59,7 @@ of a dataset while preserving as much variance as possible. As can be noticed
 from Table 2, reducing the data dimensionality to just two features didn’t lead
 to a drastic decrease in accuracy.
 
-![](https://cdn-images-1.medium.com/max/2600/1*cQGDBkSXsPKAkQEP05Sbkw.png)
+![](/assets/img/medium/1-cQGDBkSXsPKAkQEP05Sbkw.png)
 
 Figure 1 provides the PCA classification results using Logistic Regression, the
 two axes represent the two principal components created by PCA. The Exon
@@ -67,7 +67,7 @@ expression dataset seemed to be the most affected by PCA, scoring at maximum 65%
 accuracy. The reason for this result is the major overlap between the different
 classes, this is shown in Figure 1(c).
 
-![](https://cdn-images-1.medium.com/max/2600/1*Qz95MlBFgGJDOsb5sVLYTQ.png)
+![](/assets/img/medium/1-Qz95MlBFgGJDOsb5sVLYTQ.png)
 
 Finally, I decided to apply another feature extraction technique such as t-SNE.
 This technique can be implemented to visualise high-dimensional data into a
@@ -78,7 +78,7 @@ been labelled using different colours (TCGA Liver = 0, Cervical = 1, Colon = 2).
 As can be seen, by Figure 2, t-SNE created two features able to separate well
 the three different classes.
 
-![](https://cdn-images-1.medium.com/max/2600/1*1E0GZH5skvYPDVd0Ec6u6Q.png)
+![](/assets/img/medium/1-1E0GZH5skvYPDVd0Ec6u6Q.png)
 
 ### Feature Selection
 
@@ -93,7 +93,7 @@ analysis due to its classification performance in all three datasets. The
 results can be seen in Figure 3 (DNA methylation), Figure 4 (Gene Expression)
 and Figure 5 (Exon Expression).
 
-![](https://cdn-images-1.medium.com/max/2000/1*n5wxdK2Fnl-hCxEhHMhPBw.png)
+![](/assets/img/medium/1-n5wxdK2Fnl-hCxEhHMhPBw.png)
 
 In each of these figures, the different cancer types are represented by a
 different colour (TCGA Liver = 0, Cervical = 1, Colon = 2). The feature
@@ -104,7 +104,7 @@ node graphs. The circles generated alongside the distributions represent the
 number of elements correctly classified after following a certain node, the
 bigger the number of elements the bigger the size of the circle.
 
-![](https://cdn-images-1.medium.com/max/2000/1*uH0AnbmUScmY4qYxiQJQ9A.png)
+![](/assets/img/medium/1-uH0AnbmUScmY4qYxiQJQ9A.png)
 
 In order to produce these graphs, I made use of the dtreeviz.trees library
 created by Terence Parr and Prince Grover. I decided to use this library since
@@ -113,7 +113,7 @@ tree. This can be particularly important in a biological ambit when trying to
 analyse the differences between classes and in observing how an algorithm makes
 its classification decisions.
 
-![](https://cdn-images-1.medium.com/max/2000/1*PgGUeqBqPBt049E6JzbOWg.png)
+![](/assets/img/medium/1-PgGUeqBqPBt049E6JzbOWg.png)
 
 ### Evaluation
 
@@ -123,7 +123,7 @@ databases, a series of relevant annotations have been added for each of the
 features (Table 3). In the case of cg27427318 and chr10:81374338–81375201 it was
 not possible to find any relevant information.
 
-![](https://cdn-images-1.medium.com/max/2600/1*x3xVt9cNt96vP1rYYU-bPQ.png)
+![](/assets/img/medium/1-x3xVt9cNt96vP1rYYU-bPQ.png)
 
 Some of the most interesting results that have been inferred from the analysed
 features are:
@@ -150,7 +150,7 @@ most important features from the datasets led to excellent classification
 results (thanks to the reduced noise). In all the considered cases, between 83%
 and 99% of the original data variance was preserved.
 
-![](https://cdn-images-1.medium.com/max/2600/1*WZDroBCBhaU6GZNBz12lJA.png)
+![](/assets/img/medium/1-WZDroBCBhaU6GZNBz12lJA.png)
 
 ### Conclusion
 

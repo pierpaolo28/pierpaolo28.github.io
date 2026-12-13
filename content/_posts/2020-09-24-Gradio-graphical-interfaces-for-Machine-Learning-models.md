@@ -4,7 +4,7 @@ permalink: blog/blog48/
 categories: [Machine Learning, Deep Learning]
 ---
 
-![](https://cdn-images-1.medium.com/max/2048/1*iJArJfAGlqMj7Uz7OU-Hdw.gif)
+![](/assets/img/medium/1-iJArJfAGlqMj7Uz7OU-Hdw.gif)
 
 <!--end_excerpt-->
 
@@ -44,7 +44,7 @@ In order to create a Gradio interface we just need to call the ***interface func
 
 Once created our interface we then just need to launch it (Figure 1). When launching the interface we can then decide if to pass extra parameters such as **share** or **debug** as true. These parameters can in fact be used to embed our Gradio interface not just on our notebook but also as a sharable webpage and to make it easier to debug our system during testing. Sharable links, remains although active just for 6 hours.
 
-![Figure 1: Gradio Image Classifier](https://cdn-images-1.medium.com/max/2008/1*ExxRYdgQhYpUV8hNPWRvxg.gif)Figure 1: Gradio Image Classifier
+![Figure 1: Gradio Image Classifier](/assets/img/medium/1-ExxRYdgQhYpUV8hNPWRvxg.gif)Figure 1: Gradio Image Classifier
 
 ### Text Generation
 
@@ -52,7 +52,7 @@ Generating text in order to predict the conclusion of a sentence or to generate 
 
 <script src="https://gist.github.com/pierpaolo28/8ada169e126fe43493fd16ef063215b1.js"></script>
 
-![Figure 2: Gradio Text Analysis](https://cdn-images-1.medium.com/max/2048/1*iJArJfAGlqMj7Uz7OU-Hdw.gif)Figure 2: Gradio Text Analysis
+![Figure 2: Gradio Text Analysis](/assets/img/medium/1-iJArJfAGlqMj7Uz7OU-Hdw.gif)Figure 2: Gradio Text Analysis
 
 ### Live General ML model prediction
 
@@ -60,7 +60,7 @@ Finally, in this example, I am going to show how Gradio can be used for classica
 
  <script src="https://gist.github.com/pierpaolo28/4e983ca7c7880c002dc69f1f90048735.js"></script>
 
-![Figure 3: Gradio Live General ML model prediction](https://cdn-images-1.medium.com/max/2008/1*lAR_ygdUMyeZbMS0wYFR8Q.gif)Figure 3: Gradio Live General ML model prediction
+![Figure 3: Gradio Live General ML model prediction](/assets/img/medium/1-lAR_ygdUMyeZbMS0wYFR8Q.gif)Figure 3: Gradio Live General ML model prediction
 
 ## Conclusion
 

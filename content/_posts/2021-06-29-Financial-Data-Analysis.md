@@ -4,7 +4,7 @@ permalink: blog/blog58/
 categories: [Finance]
 ---
 
-![](https://cdn-images-1.medium.com/max/2000/0*Rz-Ct2ZAElXtdGsv)
+![](/assets/img/medium/0-Rz-Ct2ZAElXtdGsv.jpeg)
 Photo by [Rick Tap](https://medium.com/r/?url=https%3A%2F%2Funsplash.com%2F%40ricktap%3Futm_source%3Dmedium%26utm_medium%3Dreferral) on [Unsplash](https://medium.com/r/?url=https%3A%2F%2Funsplash.com%3Futm_source%3Dmedium%26utm_medium%3Dreferral)
 
 
@@ -23,7 +23,7 @@ Two of the most traded types of assets in finance are Equities (Stocks) and Bond
 -   **_Stocks:_** companies move from being private to public through Initial Public Offering (IPO) in order to raise money. At this point, a company can be traded on the market and investors can invest in their shares and became stockholders (in hope to earn dividends).
 -   **_Bonds:_** are instead debt securities typically issued by governments or corporations. When buying a Bond, we are not acquiring ownership of a company but lending instead money which will then be paid back to us at a fixed rate of interest.
 
-![](https://cdn-images-1.medium.com/max/2000/1*xXHe0425tm3vqEDuWv7T5A.png)
+![](/assets/img/medium/1-xXHe0425tm3vqEDuWv7T5A.png)
 
 Figure 1: Stocks vs Bonds \[1\]
 
@@ -54,7 +54,7 @@ We can now load historical financial data of Microsoft for the last two years us
 
 <script src="https://gist.github.com/pierpaolo28/8029f38e61c99b851f8425e98da63062.js"></script>
 
-![](https://cdn-images-1.medium.com/max/2000/1*c4phCO5iB_hCKrTnzobvCw.png)
+![](/assets/img/medium/1-c4phCO5iB_hCKrTnzobvCw.png)
 
 Figure 2: Microsoft Stocks Dataset
 
@@ -62,7 +62,7 @@ Once loaded the data, we can then give a look at the close price distribution ov
 
 <script src="https://gist.github.com/pierpaolo28/b7a0e73e504e359cbe778e38bdb879d2.js"></script>
 
-![](https://cdn-images-1.medium.com/max/2000/1*r3kZitlYb0IiLsbbCycmlg.png)
+![](/assets/img/medium/1-r3kZitlYb0IiLsbbCycmlg.png)
 
 Figure 3: Microsoft Close Prices
 
@@ -70,7 +70,7 @@ In order to decompose our time series into its fundamental 4 components, we can 
 
 <script src="https://gist.github.com/pierpaolo28/c7e9322d2e6e5b73ac2f939b14d043e4.js"></script>
 
-![](https://cdn-images-1.medium.com/max/2000/1*8QGKKlY8sF-xprvbBsLK_w.png)
+![](/assets/img/medium/1-8QGKKlY8sF-xprvbBsLK_w.png)
 
 Figure 4: Stock Prices Series Decomposition
 
@@ -78,7 +78,7 @@ Finally, we can examine if our time series has any autocorrelation and how it’
 
 <script src="https://gist.github.com/pierpaolo28/f5134f96186f5afad08c322c7be5a329.js"></script>
 
-![](https://cdn-images-1.medium.com/max/2000/1*3e5N9NRrHIYJp6G-SMSYoA.png)
+![](/assets/img/medium/1-3e5N9NRrHIYJp6G-SMSYoA.png)
 
 Figure 5: Microsoft Close prices autocorrelation
 
@@ -107,7 +107,7 @@ Two main measures are typically considered in order to calculate the goodness of
 -   **_Standard Deviation:_** measures the volatility (risk) associated with our portfolio (the lower the better).
 -   **_Sharpe ratio:_** the Sharpe ratio is a measure used in order to express risk-adjusted return (which incorporates in a single value the investment return with it’s associated risk). The greater the Sharpe ratio, the better our portfolio can be considered (Figure 6). One of the main problems associated with the use of the Sharpe ratio is that it assumes the returns follow a normal distribution (which doesn’t always hold true). Therefore other techniques such as the Treynor Ratio and Jensen’s Alpha are commonly used as well.
 
-![](https://cdn-images-1.medium.com/max/2000/1*fHbp0Winwl4XRpL6cQ_u1A.png)
+![](/assets/img/medium/1-fHbp0Winwl4XRpL6cQ_u1A.png)
 
 Figure 6: Sharpe Ratio Formula \[2\]
 
@@ -123,7 +123,7 @@ In this section, we are now going to explore how to apply Modern Portfolio Theor
 
 <script src="https://gist.github.com/pierpaolo28/f0b2d074f6019321b014161b8dfc5316.js"></script>  
 
-![](https://cdn-images-1.medium.com/max/2000/1*wwtHVhNyDNmBQRx_XIVbbQ.png)
+![](/assets/img/medium/1-wwtHVhNyDNmBQRx_XIVbbQ.png)
 
 Figure 7: Example Portfolio Dataset
 
@@ -131,7 +131,7 @@ Once loaded the data, we can then give a look at how the different stocks compar
 
 <script src="https://gist.github.com/pierpaolo28/5c066f1f17b438c21634452c91ce7fed.js"></script>
 
-![](https://cdn-images-1.medium.com/max/2000/1*b8Mbb2gf4KY6_o4nSOuuAQ.png)
+![](/assets/img/medium/1-b8Mbb2gf4KY6_o4nSOuuAQ.png)
 
 Figure 8: Stocks Adjusted closing prices
 
@@ -141,11 +141,11 @@ Finally, we can create our simulation. We first start by converting our Adjusted
 
 As we can see in Figure 9, for this particular combination of stocks, assigning more than half the weight of our portfolio in Microsoft stocks, would then give us both reduced risk and a good return on the investment. As already mentioned before, this example portfolio has been created only for explaination purposes, took into consideration only data from a limited amount of time (2017–2019) and didn’t take into account of any other public company (which could potentially have led to better results). In a real life production enviroment, all these different considerantions (and many more!) would have defenitively been taken into account.
 
-![](https://cdn-images-1.medium.com/max/2000/1*qtB0jCKlwXZB4_bbdY6SMQ.png)
+![](/assets/img/medium/1-qtB0jCKlwXZB4_bbdY6SMQ.png)
 
 Figure 9: Set of optimized portfolios
 
-![](https://cdn-images-1.medium.com/max/2000/1*8bu82Z8kSrcaAEVUaCEwqg.png)
+![](/assets/img/medium/1-8bu82Z8kSrcaAEVUaCEwqg.png)
 
 Figure 10: Portfolio Optimization
 

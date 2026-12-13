@@ -4,7 +4,7 @@ permalink: blog/blog57/
 categories: [Reinforcement Learning]
 ---
 
-![](https://miro.medium.com/max/12000/0*34AxmKyhZ904m28o)<br>
+![](/assets/img/medium/0-34AxmKyhZ904m28o.jpeg)<br>
 Photo by [O12](https://unsplash.com/@o12?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)
 
 <!--end_excerpt-->
@@ -53,7 +53,7 @@ First of all, we need to import the required dependencies and divide our dataset
 
 <script src="https://gist.github.com/pierpaolo28/ffc52f74a4694dbdb26d3054736d4dd7.js"></script>
 
-![](https://miro.medium.com/max/4844/1*jwoqQ1CcnP7lFC1X2piyPQ.png)
+![](/assets/img/medium/1-jwoqQ1CcnP7lFC1X2piyPQ.png)
 
 Figure 1: Daily Demand Forecasting Orders Data Set
 
@@ -65,13 +65,13 @@ We can now create our own implementation of the Recursive Least Squares algorith
 
 As shown by the low Residual Error, our algorithm seemed to have successfully converged towards a relatively reliable solution. This can be additionally confirmed by comparing our results using instead a Mini Batch Gradient Descent Algorithm for the same task (Figure 2).
 
-![](https://miro.medium.com/max/19200/1*h0xRQUkwenTRpGqkhVOdYw.png)
+![](/assets/img/medium/1-h0xRQUkwenTRpGqkhVOdYw.png)
 
 Figure 2: Recursive Least Squares vs Mini Batch Gradient Descent
 
 Plotting the actual time series values against the Recursive Least Squares estimated ones we can ulteriorly confirm the reliability of our model for this simple problem (Figure 3).
 
-![](https://miro.medium.com/max/19200/1*xMpVnorMmASwhx0PbepMnQ.png)
+![](/assets/img/medium/1-xMpVnorMmASwhx0PbepMnQ.png)
 
 Figure 3: Total Orders Estimation Comparison
 

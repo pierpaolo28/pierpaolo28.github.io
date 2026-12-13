@@ -5,7 +5,7 @@ permalink: blog/blog97/
 categories: [Finance]
 ---
 
-![Revolutionizing Claims, from Deepfake Detection to Next-Best-Action (Image by Author).](https://miro.medium.com/v2/resize:fit:4800/format:webp/1*4RASX9V2BD-7v4G-feujJQ.png)<br>Revolutionizing Claims, from Deepfake Detection to Next-Best-Action (Image by Author).
+![Revolutionizing Claims, from Deepfake Detection to Next-Best-Action (Image by Author).](/assets/img/medium/1-4RASX9V2BD-7v4G-feujJQ.png)<br>Revolutionizing Claims, from Deepfake Detection to Next-Best-Action (Image by Author).
 
 <!--end_excerpt-->
 
@@ -64,7 +64,7 @@ Our goal is to automate and enhance the critical cognitive steps a human claims 
 2.  **The Reasoning Agent:** Takes the verified claim details (and any fraud flags) and analyzes them against a comprehensive set of company policies and guidelines to recommend the “Next-Best-Action.”
 3.  **The Orchestrator:** A root agent (SequentialAgent) manages the flow, ensuring the Investigator Agent runs first, followed by the Reasoning Agent, creating a coherent, end-to-end workflow.
 
-![Figure 1: System Architecture (Image by Author).](https://miro.medium.com/v2/resize:fit:2000/format:webp/1*SAvYqKqMXP0Zckzav1iVBw.png)<br>Figure 1: System Architecture (Image by Author).
+![Figure 1: System Architecture (Image by Author).](/assets/img/medium/1-SAvYqKqMXP0Zckzav1iVBw.png)<br>Figure 1: System Architecture (Image by Author).
 
 Step 1: The Investigator Agent — Detecting Digital Deception
 ------------------------------------------------------------

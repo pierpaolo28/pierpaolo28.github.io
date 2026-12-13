@@ -4,7 +4,7 @@ permalink: blog/blog37/
 categories: [Data Science]
 ---
 
-![Photo by [Patrick Tomasso](https://unsplash.com/@impatrickt?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)](https://cdn-images-1.medium.com/max/10944/0*fPoR8PVXZswFfiOe) <br> Photo by [Patrick Tomasso](https://unsplash.com/@impatrickt?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com/?utm_source=medium&utm_medium=referral)
+![Photo by [Patrick Tomasso](https://unsplash.com/@impatrickt?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)](/assets/img/medium/0-fPoR8PVXZswFfiOe.jpeg) <br> Photo by [Patrick Tomasso](https://unsplash.com/@impatrickt?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com/?utm_source=medium&utm_medium=referral)
 
 <!--end_excerpt-->
 
@@ -20,7 +20,7 @@ MkDocs is a static site generator which uses just a list of Markdown files and a
 
 If you are looking for an example of a website generated using MkDocs, you can find [here the book](https://ppiconsulting.dev/thesis_book/) I wrote about my research project “Alleviate Children’s Health Issues through Games and Machine Learning” of which I talked about in [my previous article](https://towardsdatascience.com/disability-diagnostic-using-eeg-time-series-analysis-8035300837ac) (Figure 1).
 
-![Figure 1: [Example documentation project created using Mkdocs.](https://ppiconsulting.dev/thesis_book/)](https://cdn-images-1.medium.com/max/6304/1*TO2nO48n_tOAsITEJPxjZA.png) <br> Figure 1: Example documentation project created using Mkdocs.
+![Figure 1: [Example documentation project created using Mkdocs.](https://ppiconsulting.dev/thesis_book/)](/assets/img/medium/1-TO2nO48n_tOAsITEJPxjZA.png) <br> Figure 1: Example documentation project created using Mkdocs.
 
 In this article, I am going to quickly walk you through how to generate your own online project documentation.
 

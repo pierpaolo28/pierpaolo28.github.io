@@ -4,7 +4,7 @@ permalink: blog/blog29/
 categories: [Data Science]
 ---
 
-![](https://cdn-images-1.medium.com/max/800/1*dn6881AU9C06if2SZJZRag.gif) <br>
+![](/assets/img/medium/1-dn6881AU9C06if2SZJZRag.mp4) <br>
 <span class="figcaption_hack">(Source:
 [https://blog.datasciencedojo.com/curse-of-dimensionality-python/](https://blog.datasciencedojo.com/curse-of-dimensionality-python/))</span>
 
@@ -66,7 +66,7 @@ First of all, we need to import all the necessary libraries.
 
 The dataset we will be using in this example is shown in the figure below.
 
-![](https://cdn-images-1.medium.com/max/2560/1*SsQFksHU9I-eRdxFVrdD6w.png) <br>
+![](/assets/img/medium/1-SsQFksHU9I-eRdxFVrdD6w.png) <br>
 <span class="figcaption_hack">Figure 1: Mushroom Classification dataset</span>
 
 Before feeding this data into our Machine Learning models I decided to divide
@@ -124,7 +124,7 @@ features and their respective labels.
 
 <script src="https://gist.github.com/pierpaolo28/7fd681f955c81b69dedca4886429fa2d.js"></script>
 
-![](https://cdn-images-1.medium.com/max/800/1*oK5qBetQ2mYCYWycmXn5HA.png) <br>
+![](/assets/img/medium/1-oK5qBetQ2mYCYWycmXn5HA.png) <br>
 <span class="figcaption_hack">Figure 2: PCA Dataset</span>
 
 Using our newly created data frame, we can now plot our data distribution in a
@@ -132,7 +132,7 @@ Using our newly created data frame, we can now plot our data distribution in a
 
 <script src="https://gist.github.com/pierpaolo28/11a16d52e52373c6b935f624127a7131.js"></script>
 
-![](https://cdn-images-1.medium.com/max/800/1*X7dQgs1gsJ0Sktz3t7J21Q.png) <br>
+![](/assets/img/medium/1-X7dQgs1gsJ0Sktz3t7J21Q.png) <br>
 <span class="figcaption_hack">Figure 3: 2D PCA Visualization</span>
 
 We can now repeat this same process keeping instead 3 dimensions and creating
@@ -176,7 +176,7 @@ different data points.
 
 <script src="https://gist.github.com/pierpaolo28/a626b9f738a293c554ad784c23b41822.js"></script>
 
-![](https://cdn-images-1.medium.com/max/800/1*zvIbx4sDDzAdU06JO8AEkw.png) <br>
+![](/assets/img/medium/1-zvIbx4sDDzAdU06JO8AEkw.png) <br>
 <span class="figcaption_hack">Figure 4: PCA Random Forest Decision Boundary</span>
 
 #### Independent Component Analysis (ICA)
@@ -279,7 +279,7 @@ situation.
 Finally, we can now visualize how our two classes distribution looks like
 creating a distribution plot of our one-dimensional data.
 
-![](https://cdn-images-1.medium.com/max/800/1*LKrrkJTDqt05tRhb_7_nlw.png) <br>
+![](/assets/img/medium/1-LKrrkJTDqt05tRhb_7_nlw.png) <br>
 <span class="figcaption_hack">Figure 5: LDA Classes Separation</span>
 
 #### Locally Linear Embedding (LLE)
@@ -302,7 +302,7 @@ unroll it so that to reduce our data into a two-dimensional space.
 Some examples of Manifold Learning algorithms are: Isomap, Locally Linear
 Embedding, Modified Locally Linear Embedding, Hessian Eigenmapping, etc…
 
-![](https://cdn-images-1.medium.com/max/800/1*3GN7xzRqDphYydJL4uhphA.png) <br>
+![](/assets/img/medium/1-3GN7xzRqDphYydJL4uhphA.png) <br>
 <span class="figcaption_hack">Figure 6: Manifold Learning [2]</span>
 
 I will now walk you through how to implement LLE in our example. According to
@@ -423,7 +423,7 @@ If all the input features are independent of each other, then the Autoencoder
 will find particularly difficult to encode and decode to input data into a
 lower-dimensional space.
 
-![](https://cdn-images-1.medium.com/max/800/1*QEmCZtruuWwtEOUzew2D4A.png) <br>
+![](/assets/img/medium/1-QEmCZtruuWwtEOUzew2D4A.png) <br>
 <span class="figcaption_hack">Figure 7: Autoencoder Architecture [4]</span>
 
 Autoencoders can be implemented in Python using Keras API. In this case, we

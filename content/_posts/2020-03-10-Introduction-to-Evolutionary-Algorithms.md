@@ -4,7 +4,7 @@ permalink: blog/blog38/
 categories: [Data Science]
 ---
 
-![Photo by [Johannes Plenio](https://unsplash.com/@jplenio?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)](https://cdn-images-1.medium.com/max/8082/0*wa2QlNPMnFHr6y9l)Photo by [Johannes Plenio](https://unsplash.com/@jplenio?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)
+![Photo by [Johannes Plenio](https://unsplash.com/@jplenio?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)](/assets/img/medium/0-wa2QlNPMnFHr6y9l.jpeg)Photo by [Johannes Plenio](https://unsplash.com/@jplenio?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)
 
 <!--end_excerpt-->
 
@@ -26,7 +26,7 @@ Evolution by natural selection is a scientific theory which aims to explain how 
 
 In evolutionary algorithms, a fitness value can be used as a guide to indicate how close we are to a solution (eg. the higher the value, the closer we are to our desired objective). By grouping closer together all the elements in a population which share a similar fitnesses and further apart all the dissimilar elements, we can then construct a Fitness Landscape (Figure 1). One of the main problems faced by evolutionary algorithms is the presence of local optima in the fitness landscape. Local optima, can, in fact, mislead our algorithm to not reach our desired global maxima in favour of a less optimal solution.
 
-![Figure 1: Fitness Landscape Example [1]](https://cdn-images-1.medium.com/max/2000/1*rUQM7zHAYZ-lfmpBHRruPg.png)
+![Figure 1: Fitness Landscape Example [1]](/assets/img/medium/1-rUQM7zHAYZ-lfmpBHRruPg.png)
 <br> Figure 1: Fitness Landscape Example [1]
 
 Using variation operators such as crossover and mutations could then be possible to jump across a valley and reach our desired objective.
@@ -35,7 +35,7 @@ If using mutation, we allow for a small probability that a random element compos
 
 When using crossover instead, we take two elements as parents and combine them together to generate a brand new offspring (Figure 2).
 
-![Figure 2: Different types of crossover [2]](https://cdn-images-1.medium.com/max/2000/1*JKcyA6EcQWEVfoyead-nbw.png)
+![Figure 2: Different types of crossover [2]](/assets/img/medium/1-JKcyA6EcQWEVfoyead-nbw.png)
 <br> Figure 2: Different types of crossover [2]
 
 In this article, I will walk you through two different approaches to implement evolutionary algorithms in order to solve a simple optimization problem.  These same techniques (as shown at the end of the article) can then be used in order to tackle much more complicated tasks such as [Machine Learning Hyperparameters Optimization](https://towardsdatascience.com/hyperparameters-optimization-526348bb8e2d). All the code used throughout this article is available at [this link on my GitHub repository](https://github.com/pierpaolo28/Artificial-Intelligence-Projects/blob/master/Genetic%20Algorithms/Genetic%20Algorithms%20Playground.ipynb).
@@ -93,7 +93,7 @@ A simple example of how to implement Fitness Proportionate Selection in Python i
 
 By using a population of 4 individuals and plotting the results, the graph in Figure 3 can be reproduced.
 
-![Figure 3: Fitness Proportionate Selection](https://cdn-images-1.medium.com/max/2000/1*DVsrCgyYdk3hiZElKoB6PA.png)
+![Figure 3: Fitness Proportionate Selection](/assets/img/medium/1-DVsrCgyYdk3hiZElKoB6PA.png)
 <br> Figure 3: Fitness Proportionate Selection
 
 When using Fitness Proportionate Selection, if one of the elements has much higher fitness compared to the others, it would be almost impossible for the other elements to be selected. To solve this problem, we can use Rank Proportionate Selection.
@@ -104,7 +104,7 @@ Rank selection ranks each individual based on its fitness (eg. the worst individ
 
 Plotting again the results using a population of 4 individuals, using this time Rank Based Selection, gives us the results shown in Figure 4.
 
-![Figure 4: Rank Based Selection](https://cdn-images-1.medium.com/max/2000/1*44hj1wmwDF1TflU9Mdtplg.png)
+![Figure 4: Rank Based Selection](/assets/img/medium/1-44hj1wmwDF1TflU9Mdtplg.png)
 <br> Figure 4: Rank Based Selection
 
 Finally, we can use as an alternative method, Tournament Selection. In this case, we can select *N* individuals at random from the population and select the best out of these elements to become our chosen element. This same process can then be repeated iteratively, depending on the number of elements we want to select from the population.

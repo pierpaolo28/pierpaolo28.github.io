@@ -4,7 +4,7 @@ permalink: blog/blog87/
 categories: [Data Engineering]
 ---
 
-![Photo by [Alexander Hafemann](https://unsplash.com/@mlenny?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)](https://cdn-images-1.medium.com/max/5000/0*uJziYH7WIp3mZhPX)<br>Photo by [Alexander Hafemann](https://unsplash.com/@mlenny?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)
+![Photo by [Alexander Hafemann](https://unsplash.com/@mlenny?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)](/assets/img/medium/0-uJziYH7WIp3mZhPX.jpeg)<br>Photo by [Alexander Hafemann](https://unsplash.com/@mlenny?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)
 
 <!--end_excerpt-->
 
@@ -30,7 +30,7 @@ To try to alleviate these issues, Apache Iceberg was ideated by Nextflix in 2017
 
 For example, Apache Iceberg and Delta Lake mostly have the same characteristics although for example, Iceberg can support also other file formats like ORC and Avro. Delta Lake on the other hand is currently heavily supported by Databricks and the open-source community and able to provide a greater variety of APIs (Figure 1).
 
-![Figure 1: Apache Iceberg vs Delta Lake (Image by Author).](https://cdn-images-1.medium.com/max/2000/1*ViVhJBHWq5kmdWsFDnehng.png)<br>Figure 1: Apache Iceberg vs Delta Lake (Image by Author).
+![Figure 1: Apache Iceberg vs Delta Lake (Image by Author).](/assets/img/medium/1-ViVhJBHWq5kmdWsFDnehng.png)<br>Figure 1: Apache Iceberg vs Delta Lake (Image by Author).
 
 Throughout the years, Apache Iceberg has been [open-sourced](https://github.com/apache/iceberg) by Nexflix and many other companies such as SnowFlake and Dremio have decided to invest in the project.
 
@@ -68,7 +68,7 @@ Apache Iceberg can then form the foundation for an organization to build its own
 
 In order to construct a Data Lakehouse, we need 5 key components: Storage Layer, File Format, Table Format, Catalog, Lakehouse Engine (Figure 2). For each of these components, we can then be free to pick any technology we best see fit for our use case. For example, as a computational engine, we can pick anything between Spark, Flink, Trino, Impala, Dremio, etc…
 
-![Figure 2: Data Lakehouse Components (Image by Author).](https://cdn-images-1.medium.com/max/2136/1*mRyBlLT2Fi7k4aUiC1gKdg.png)<br>Figure 2: Data Lakehouse Components (Image by Author).
+![Figure 2: Data Lakehouse Components (Image by Author).](/assets/img/medium/1-mRyBlLT2Fi7k4aUiC1gKdg.png)<br>Figure 2: Data Lakehouse Components (Image by Author).
 
 Following this approach, organizations would not be required anymore to maintain two different systems:
 

@@ -4,7 +4,7 @@ permalink: blog/blog64/
 categories: [Machine Learning]
 ---
 
-![](https://miro.medium.com/max/2000/0*Qo_I7nT3b-NsSLVl)Photo by [Alex Kulikov](https://unsplash.com/@burntime?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)
+![](/assets/img/medium/0-Qo_I7nT3b-NsSLVl.jpeg)Photo by [Alex Kulikov](https://unsplash.com/@burntime?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)
 
 <!--end_excerpt-->
 
@@ -42,7 +42,7 @@ At this level, we can find all AWS AI services focused on ease of use and high s
 
 A quick example demonstrating how easy it can be to get started using Amazon Rekognition is available below (Figure 2).
 
-![](https://miro.medium.com/max/3840/1*l5k62_P8Ys3eHCj4D7Y3ng.gif)<br>
+![](/assets/img/medium/1-l5k62_P8Ys3eHCj4D7Y3ng.mp4)<br>
 Figure 2: Amazon Rekognition Demo (Image by Author).
 
 ## ML Services
@@ -54,7 +54,7 @@ ML Services focuses on providing managed resources and services to Data Scientis
 - **Amazon SageMaker Neo:** makes it possible to deploy a Machine Learning model anywhere (on the Cloud or IoT Edge Devices) once trained. SageMaker Neo, makes this possible by taking a model trained in any of the major ML frameworks (e.g. Keras, PyTorch, [ONNX](https://towardsdatascience.com/onnx-easily-exchange-deep-learning-models-f3c42100fd77)) and then converts it into an optimised binary representation so that to reduce the amount of memory used to make inference with the model.
 - **Amazon Augmented AI:** is a service designed in order to create production ML models which keeps humans in the loop. For some applications such as Finance or Medicine, predictions made by ML models could be really important and have longstanding impacts. Using Augmented AI, we can be able to create workflows to make it possible for humans to check over model predictions and change them when necessary in order to provide feedback to the model (for potential re-training) and improve performances at the same time.
 
-![](https://miro.medium.com/max/3840/1*RuL35SfGmrH4qPHo1QxYtg.png)<br>
+![](/assets/img/medium/1-RuL35SfGmrH4qPHo1QxYtg.png)<br>
 Figure 3: Amazon Sagemaker Dashboard (Image by Author).
 
 ## ML Frameworks and Infrastructure

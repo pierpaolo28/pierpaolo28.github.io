@@ -5,7 +5,7 @@ permalink: blog/blog94/
 categories: [Strategy]
 ---
 
-![The Continent of Generative AI (Image by Author).](https://miro.medium.com/v2/resize:fit:1400/format:webp/1*dkQeNau1F61MHWO_cGmhvA.png)<br>The Continent of Generative AI (Image by Author).
+![The Continent of Generative AI (Image by Author).](/assets/img/medium/1-dkQeNau1F61MHWO_cGmhvA.png)<br>The Continent of Generative AI (Image by Author).
 
 <!--end_excerpt-->
 
@@ -55,7 +55,7 @@ But after traveling this landscape for a while, you start to see the bigger pict
 
 This post is my first draft of a new map. It’s a cartographer’s attempt to chart that continent, to trace the currents of core AI capabilities like “Simulation” and “Synthesis” as they flow from one industry to the next. It’s a blueprint meant not as a final, definitive guide, but as a new way to navigate this transformative era — by seeing the whole, connected world at once.
 
-![Figure 1: The Continent of Generative AI (Image by Author).](https://miro.medium.com/v2/resize:fit:1400/format:webp/1*dkQeNau1F61MHWO_cGmhvA.png)<br>Figure 1: The Continent of Generative AI (Image by Author).
+![Figure 1: The Continent of Generative AI (Image by Author).](/assets/img/medium/1-dkQeNau1F61MHWO_cGmhvA.png)<br>Figure 1: The Continent of Generative AI (Image by Author).
 
 Part 1: The Industry Verticals — AI in the Wild
 -----------------------------------------------
@@ -67,7 +67,7 @@ Business & Finance
 
 This sector runs on data, risk, and complex contracts. GenAI isn’t just helping; it’s becoming the new backbone for intelligence and automation.
 
-![Figure 2: Business & Finance (Image by Author).](https://miro.medium.com/v2/resize:fit:1400/format:webp/1*zvETZGcgK9w6qOQL_RXYEA.png)<br>Figure 2: Business & Finance (Image by Author).
+![Figure 2: Business & Finance (Image by Author).](/assets/img/medium/1-zvETZGcgK9w6qOQL_RXYEA.png)<br>Figure 2: Business & Finance (Image by Author).
 
 ### Insurance: Intelligence in Risk, Claims, and Customer Experience
 
@@ -107,7 +107,7 @@ Consumer & Services
 
 This is the world of customer experience, logistics, and content. Here, GenAI is making every interaction more personal, efficient, and engaging.
 
-![Figure 3: Consumer & Services (Image by Author).](https://miro.medium.com/v2/resize:fit:1400/format:webp/1*yv1r8sdMXOZqM0osEntIXg.png)<br>Figure 3: Consumer & Services (Image by Author).
+![Figure 3: Consumer & Services (Image by Author).](/assets/img/medium/1-yv1r8sdMXOZqM0osEntIXg.png)<br>Figure 3: Consumer & Services (Image by Author).
 
 ### Retail & CPG: The End of One-Size-Fits-All Shopping
 
@@ -147,7 +147,7 @@ Tech & Infrastructure
 
 This category covers the physical world — from factories to the energy grid. GenAI is creating more efficient, resilient, and innovative physical products and systems.
 
-![Figure 4: Tech & Infrastructure (Image by Author).](https://miro.medium.com/v2/resize:fit:1400/format:webp/1*vOADPmV2bUD1GU2b4MDcqg.png)<br>Figure 4: Tech & Infrastructure (Image by Author).
+![Figure 4: Tech & Infrastructure (Image by Author).](/assets/img/medium/1-vOADPmV2bUD1GU2b4MDcqg.png)<br>Figure 4: Tech & Infrastructure (Image by Author).
 
 ### Manufacturing: Designing the Future, Optimizing the Present
 
@@ -186,7 +186,7 @@ Public & Social
 
 These verticals are focused on society’s well-being, from our health to our education. GenAI’s role here is to augment human experts and broaden access to critical services.
 
-![Figure 5: Public & Social (Image by Author).](https://miro.medium.com/v2/resize:fit:1400/format:webp/1*vBkqw_F5at6DqOYQ3TQasw.png)<br>Figure 5: Public & Social (Image by Author).
+![Figure 5: Public & Social (Image by Author).](/assets/img/medium/1-vBkqw_F5at6DqOYQ3TQasw.png)<br>Figure 5: Public & Social (Image by Author).
 
 ### Healthcare & Life Sciences: Accelerating Discovery, Easing Burnout
 
@@ -218,7 +218,7 @@ Part 2: The Horizontals — The AI Toolkit for Every Company
 
 Beyond specific industries, every single company has core business functions. Building reusable GenAI assets for these “horizontals” is one of the fastest ways to scale value across an organization.
 
-![Figure 6: Horizontal Functions (Image by Author).](https://miro.medium.com/v2/resize:fit:1400/format:webp/1*pQt6iMAF-c1WuADZczoOkA.png)<br>Figure 6: Horizontal Functions (Image by Author).
+![Figure 6: Horizontal Functions (Image by Author).](/assets/img/medium/1-pQt6iMAF-c1WuADZczoOkA.png)<br>Figure 6: Horizontal Functions (Image by Author).
 
 ### Human Resources (HR)
 
@@ -257,7 +257,7 @@ Part 3: The Blueprint — Connecting the Dots with Reusable Patterns
 
 This is where it all comes together. When you zoom out from the map, you see that these dozens of use cases are all powered by a handful of foundational AI patterns. Master these, and you can build for any industry. This is the blueprint for a truly reusable AI strategy.
 
-![Figure 7: The Complete Landscape (Image by Author).](https://miro.medium.com/v2/resize:fit:1400/format:webp/1*oKV0Y-GiDuxeOMfBYz1QLQ.png)<br>Figure 7: The Complete Landscape (Image by Author).
+![Figure 7: The Complete Landscape (Image by Author).](/assets/img/medium/1-oKV0Y-GiDuxeOMfBYz1QLQ.png)<br>Figure 7: The Complete Landscape (Image by Author).
 
 **Pattern 1: Synthetic Data Generation**
 
@@ -283,7 +283,7 @@ The power to model reality. This is crucial for Supply Chain (Retail), Network O
 
 This spans everything from creating Marketing Copy to highly technical outputs like Generative Design (Manufacturing) and Code Generation (IT).
 
-![Figure 8: Interconnected Patterns (Image by Author).](https://miro.medium.com/v2/resize:fit:1400/format:webp/1*KfJB4BgqwrDZqddgWOUdzQ.png)<br>Figure 8: Interconnected Patterns (Image by Author).
+![Figure 8: Interconnected Patterns (Image by Author).](/assets/img/medium/1-KfJB4BgqwrDZqddgWOUdzQ.png)<br>Figure 8: Interconnected Patterns (Image by Author).
 
 Conclusion
 ----------

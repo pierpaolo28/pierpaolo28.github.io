@@ -4,7 +4,7 @@ permalink: blog/blog17/
 categories: [Extra]
 ---
 
-![](https://cdn-images-1.medium.com/max/2560/1*FeSc_WWKBHW1JJ9WlC94JQ.jpeg)
+![](/assets/img/medium/1-FeSc_WWKBHW1JJ9WlC94JQ.jpeg)
 <span class="figcaption_hack">(Source: <https://fsmedia.imgix.net/7b/5e/73/1d/0b6f/4146/9e58/67b0faf61bf5/ready-player-one-tech-might-already-be-here.jpeg?rect=0%2C0%2C2632%2C1314&auto=format%2Ccompress&dpr=2&w=650>) </span>
 
 <!--end_excerpt-->
@@ -28,7 +28,7 @@ Some commonly employed applications examples of Augmented Reality are: 
 -   [Gaming](https://www.ericsson.com/en/trends-and-insights/consumerlab/consumer-insights/reports/ready-steady-game)
 -   [Museums/Art Galeries Tours](https://www.museumnext.com/article/how-museums-are-using-augmented-reality/)
 
-![](https://cdn-images-1.medium.com/max/1200/1*t7VCdVxPgAdLOMgRd71X3Q.jpeg)<br>
+![](/assets/img/medium/1-t7VCdVxPgAdLOMgRd71X3Q.jpeg)<br>
 <span class="figcaption_hack"> Figure 1: Augmented Reality in action [3] </span>
 
 Use of Augmented Reality is projected to increase in the next few years and companies such as Google and Apple already developed tools such as [ARCore](https://developers.google.com/ar/distribute/) and [ARKit](https://developer.apple.com/augmented-reality/) to make easier for developers to create AR apps respectively on for the Play Store and App Store.
@@ -63,7 +63,7 @@ In order to experience VR, it is typically made use of equipment such as Head Mo
 -   **Head-Mounted Display** = a device which contains a display mounted in front of the user's eyes (in some cases also a smartphone can be used).
 -   **Input devices** = Data Gloves, Trackpads, Joysticks.
 
-![](https://cdn-images-1.medium.com/max/1200/1*6Tje54sTMBRucEez6WmL8w.jpeg)<br>
+![](/assets/img/medium/1-6Tje54sTMBRucEez6WmL8w.jpeg)<br>
 <span class="figcaption_hack"> Figure 2: Virtual Reality Accessories [5] </span>
 
 There are three main types of Virtual Reality [6]:

@@ -30,7 +30,8 @@
   width: min(100% - 2 * var(--gutter), var(--wide));
   margin: var(--sp-4) auto var(--sp-7);
 }
-.post-cover img {
+.post-cover img,
+.post-cover video {
   width: 100%;
   max-height: 78svh;
   object-fit: contain;

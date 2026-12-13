@@ -4,7 +4,7 @@ permalink: blog/blog3/
 categories: [Extra]
 ---
 
-![](https://cdn-images-1.medium.com/max/2600/1*RTrPxt84Jh1FellBD_IvCA.jpeg)
+![](/assets/img/medium/1-RTrPxt84Jh1FellBD_IvCA.jpeg)
 <span class="figcaption_hack">(Reproduced from:
 [https://www.vox.com/energy-and-environment/2016/10/28/13427822/americans-overestimate-renewable-energy](https://www.vox.com/energy-and-environment/2016/10/28/13427822/americans-overestimate-renewable-energy))</span>
 
@@ -64,7 +64,7 @@ band to the conduction band has to be equal or greater to the size of the
 semiconductor band gap. Free electrons are able to move freely throughout the
 material.
 
-![](https://cdn-images-1.medium.com/max/2000/1*cVcvAyIKBUzmj0BWdqvIHA.png)
+![](/assets/img/medium/1-cVcvAyIKBUzmj0BWdqvIHA.png)
 <span class="figcaption_hack"> <br>
   Figure 1: Semiconductors energy bands. Reproduced from: [1]</span>
 
@@ -81,11 +81,11 @@ solar cell, thanks to the generation of electron-hole pairs, photons of light
 can then be absorbed generating current flow (Blue line in Figure 2, Equation 2
 in Figure 3).
 
-![](https://cdn-images-1.medium.com/max/2000/1*h3wXFmnuHBHw6-5dzpohRQ.png)
+![](/assets/img/medium/1-h3wXFmnuHBHw6-5dzpohRQ.png)
 <span class="figcaption_hack">Figure 2: Dark and Illuminated solar cell IV characteristics. Reproduced From
 [2]</span>
 
-![](https://cdn-images-1.medium.com/max/2000/1*bWl_qb48krJXxMAyPVLBeQ.jpeg)
+![](/assets/img/medium/1-bWl_qb48krJXxMAyPVLBeQ.jpeg)
 <span class="figcaption_hack">Figure 3: Solar Cell Equivalent Circuit Model.</span>
 
 If photons of light are absorbed, the electrons are then collected from the
@@ -93,7 +93,7 @@ conduction band by a selective contact and they are then driven around an
 external load to produce electricity (Figure 4). Finally, a second selective
 contact returns them to the valence band.
 
-![](https://cdn-images-1.medium.com/max/1500/1*hD6_r5rt6PrTGAoo5mOquw.png)
+![](/assets/img/medium/1-hD6_r5rt6PrTGAoo5mOquw.png)
 <span class="figcaption_hack">Figure 4: Solar Cell PN junction structure. Reproduced From [2]</span>
 
 The Photovoltaic effect takes place if there is a small positive voltage across
@@ -111,7 +111,7 @@ Second generation solar cells using thin films can instead now reach over 20% of
 Finally, third generation solar cells will aim in the future to be more efficient than
 the first two generations (PCE > 20%) while keeping affordable costs.
 
-![](https://cdn-images-1.medium.com/max/2000/1*t-NpGNSn8nfGsQinH9cqvw.jpeg)
+![](/assets/img/medium/1-t-NpGNSn8nfGsQinH9cqvw.jpeg)
 <span class="figcaption_hack"> <br>
   Figure 5: Solar cells Generations — Projected trends in 2002. Reproduced from: [3]</span>
 
@@ -126,7 +126,7 @@ Photons with energies below the bandgap can’t be absorbed by the semiconductor
 while photons with energies greater than the bandgap can be, but the extra
 energy gets lost as heat [5].
 
-![](https://cdn-images-1.medium.com/max/1500/1*2xQLSlIY05XTyKGiM3c63A.jpeg)
+![](/assets/img/medium/1-2xQLSlIY05XTyKGiM3c63A.jpeg)
 <span class="figcaption_hack"> <br>
   Figure 6= Tandem solar cells are able to cover more spectrum than single
 junction solar cells (Increasing EQE). Reproduced from: [6]</span>
@@ -145,7 +145,7 @@ solar cells usually make use of Indium gallium phosphide (InGaP) for the top
 junction, Indium gallium arsenide (InGaAs) for the middle junction and Germanium
 (Ge) for the bottom junction.
 
-![](https://cdn-images-1.medium.com/max/2000/1*ZGEz9821aolZFaS0X54GpQ.jpeg)
+![](/assets/img/medium/1-ZGEz9821aolZFaS0X54GpQ.jpeg)
 <span class="figcaption_hack"> <br>
   Figure 7 = Different multi-junction solar cells made of III-V semiconductor
 materials. Reproduced from: [7]</span>

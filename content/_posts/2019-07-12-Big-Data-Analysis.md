@@ -4,7 +4,7 @@ permalink: blog/blog10/
 categories: [Data Engineering]
 ---
 
-![](https://cdn-images-1.medium.com/max/800/1*OYalBcMGoyYc5lN0ywSXiQ.png) <br>
+![](/assets/img/medium/1-OYalBcMGoyYc5lN0ywSXiQ.png) <br>
 <span class="figcaption_hack">(Source:
 [https://images.xenonstack.com/blog/10-vs-of-big-data.png](https://images.xenonstack.com/blog/10-vs-of-big-data.png))</span>
 
@@ -55,7 +55,7 @@ Hadoop, Pig, Hive, Cassandra and Kafka. Each of these different tools has its
 advantages and disadvantages which determines how companies might decide to
 employ them [2].
 
-![](https://cdn-images-1.medium.com/max/1200/1*OxQRy91ZgWWgaO0RHgqO1Q.png) <br>
+![](/assets/img/medium/1-OxQRy91ZgWWgaO0RHgqO1Q.png) <br>
 <span class="figcaption_hack">Figure 1: Big Data Tools [2]</span>
 
 Big Data Analysis is now commonly used by many companies to predict market
@@ -82,7 +82,7 @@ In MapReduce, we take the input data and divide it into many parts. Each part is
 then sent to a different machine to be processed and finally aggregated
 according to a specified _groupby_ function.
 
-![](https://cdn-images-1.medium.com/max/800/1*MrHPIUqCywZJx5QDuFospw.jpeg) <br>
+![](/assets/img/medium/1-MrHPIUqCywZJx5QDuFospw.jpeg) <br>
 <span class="figcaption_hack">Figure 2: MapReduce in action [3]</span>
 
 ### Apache Spark
@@ -98,7 +98,7 @@ Apache Spark is commonly used for:
 1.  Preprocess a large amount of data (SQL).
 1.  Analyse data using Machine Learning and process graph networks.
 
-![](https://cdn-images-1.medium.com/max/800/1*n62DivImmGFUwAU7C1nTNw.png) <br>
+![](/assets/img/medium/1-n62DivImmGFUwAU7C1nTNw.png) <br>
 <span class="figcaption_hack">Figure 3: Apache Spark Libraries [4] </span>
 
 Apache Spark can be used with programming languages such as Python, R and Scala.
@@ -115,7 +115,7 @@ workers fail.
 RDDs can be used to perform two types of operations in Spark: Transformations
 and Actions (Figure 4).
 
-![](https://cdn-images-1.medium.com/max/800/1*C0kdjWUggJqdKgWvjlWxqA.png) <br>
+![](/assets/img/medium/1-C0kdjWUggJqdKgWvjlWxqA.png) <br>
 <span class="figcaption_hack">Figure 4: Apache Spark Workflow [5]</span>
 
 Transformations create new datasets from RDDs and returns as result an RDD (eg.
@@ -145,7 +145,7 @@ and fault tolerant ecosystem. The main components of Hadoop are [6]:
 - **Hadoop MapReduce** = is used for loading the data from a database, formatting
   it and performing a quantitative analysis on it.
 
-![](https://cdn-images-1.medium.com/max/1200/1*WV4svFnRNAPPUzIxMbsNvg.jpeg) <br>
+![](/assets/img/medium/1-WV4svFnRNAPPUzIxMbsNvg.jpeg) <br>
 <span class="figcaption_hack">Figure 5: Hadoop Ecosystem [7]</span>
 
 Some application examples of Hadoop are: search (eg. Yahoo), log processing/Data

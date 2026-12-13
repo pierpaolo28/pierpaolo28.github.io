@@ -4,7 +4,7 @@ permalink: blog/blog73/
 categories: [Data Engineering]
 ---
 
-![Photo by [Ian Schneider](https://unsplash.com/@goian?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)](https://cdn-images-1.medium.com/max/10644/0*t12C1zhnV1W4p-k2)Photo by [Ian Schneider](https://unsplash.com/@goian?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)
+![Photo by [Ian Schneider](https://unsplash.com/@goian?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)](/assets/img/medium/0-t12C1zhnV1W4p-k2.jpeg)Photo by [Ian Schneider](https://unsplash.com/@goian?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)
 
 <!--end_excerpt-->
 
@@ -56,7 +56,7 @@ Apache Spark started as a research project of Matei Zaharia at UC Berkeley in 20
 
 A Spark application can be broken down into many different components (Figure 1). A driver is used in order to instantiate a Spark session and use it in order to interact with the different components of the cluster (e.g. cluster manager and executors). As part of a program execution, the driver is then responsible to request the necessary resources from the cluster manager (e.g. memory, CPUs) in order to let the executors (e.g. Java Virtual Machines) carry on their tasks and communicate directly with the executors to optimize the execution. Spark is currently able to support 4 different types of cluster managers: standalone, Hadoop YARN, Apache Mesos and Kubernetes.
 
-![Figure 1: Apache Spark Architecture (Image by Author).](https://cdn-images-1.medium.com/max/3896/1*yIbqNPFXU8590SXN-rqw3Q.png)Figure 1: Apache Spark Architecture (Image by Author).
+![Figure 1: Apache Spark Architecture (Image by Author).](/assets/img/medium/1-yIbqNPFXU8590SXN-rqw3Q.png)Figure 1: Apache Spark Architecture (Image by Author).
 
 Throughout the process, the data is stored as partitions, and executors are preferably assigned tasks that require processing data that is closest to them (to minimize network bandwidth).
 
@@ -76,7 +76,7 @@ Finally, Spark makes also possible to run Machine Learning workflows using their
 
 * **Evaluators**: used in order to assess our Machine Learning models through various classification, regression, etc… metrics.
 
-![Figure 2: Spark ML Workflow (Image by Author).](https://cdn-images-1.medium.com/max/4292/1*WcLSm1wLXclfWWCfJCCtsg.png)Figure 2: Spark ML Workflow (Image by Author).
+![Figure 2: Spark ML Workflow (Image by Author).](/assets/img/medium/1-WcLSm1wLXclfWWCfJCCtsg.png)Figure 2: Spark ML Workflow (Image by Author).
 
 Additionally, Spark ML can be integrated with various other open source packages such as Hyperopt, Horovod, MLFlow, etc… in order to provide a complete user experience.
 

@@ -4,7 +4,7 @@ permalink: blog/blog23/
 categories: [Data Science]
 ---
 
-![](https://cdn-images-1.medium.com/max/2000/1*TX77o_zJ4zbpJ3vN4BkLsg.jpeg)
+![](/assets/img/medium/1-TX77o_zJ4zbpJ3vN4BkLsg.jpeg)
 <span class="figcaption_hack">(Source:
 [https://hackernoon.com/5-free-r-programming-courses-for-data-scientists-and-ml-programmers-5732cb9e10](https://hackernoon.com/5-free-r-programming-courses-for-data-scientists-and-ml-programmers-5732cb9e10))</span>
 
@@ -21,7 +21,7 @@ therefore commonly used in statistical inference, data analysis and Machine
 Learning. R is currently one of the most requested programming language in the
 Data Science job market (Figure 1).
 
-![](https://cdn-images-1.medium.com/max/2000/1*lsI8O_2yGfYoUpCT6kNynw.png) <br>
+![](/assets/img/medium/1-lsI8O_2yGfYoUpCT6kNynw.png) <br>
 <span class="figcaption_hack">Figure 1: Most Requested programming languages for Data Science in 2019 [1]</span>
 
 R is available to be installed from [r-project.org](http://www.r-project.org/)
@@ -79,7 +79,7 @@ R, we can create new objects using the **<-** operator.
 
 <script src="https://gist.github.com/pierpaolo28/65f657ea6d7065203efbe8cd16b5c563.js"></script>
 
-![](https://cdn-images-1.medium.com/max/2600/1*RzDAdwpOXq7ORvz1crltzg.png) <br>
+![](/assets/img/medium/1-RzDAdwpOXq7ORvz1crltzg.png) <br>
 <span class="figcaption_hack">Figure 2: Dataset Head</span>
 
 The summary function provides us with a brief statistical description of each
@@ -96,7 +96,7 @@ integers or strings) as levels. They can, for example, be used to one hot encode
 a feature or to create Bar Charts (as we will see later on). Therefore they are
 especially useful when working with columns with few unique values.
 
-![](https://cdn-images-1.medium.com/max/2000/1*T-bvpDXlP_1u4Cjl719Hfg.png) <br>
+![](/assets/img/medium/1-T-bvpDXlP_1u4Cjl719Hfg.png) <br>
 <span class="figcaption_hack">Figure 3: Dataset Summary</span>
 
 Finally, we can now check if our Dataset contains any Not A Numbers (NaNs) value
@@ -106,7 +106,7 @@ using the code shown below.
 
 As we can see from Figure 4, no missing numbers have been found.
 
-![](https://cdn-images-1.medium.com/max/2000/1*dLrXdkrfZCsRQ8vVskgJYQ.png) <br>
+![](/assets/img/medium/1-dLrXdkrfZCsRQ8vVskgJYQ.png) <br>
 <span class="figcaption_hack">Figure 4: Percentage of NaNs in each feature</span>
 
 #### Data Visualization
@@ -116,7 +116,7 @@ dataset (Figure 5).
 
 <script src="https://gist.github.com/pierpaolo28/dafb5a92a3f893d9c9105e0a85c552e6.js"></script>
 
-![](https://cdn-images-1.medium.com/max/2000/1*hTwUWOHz4Aqw5CQ-eAjHBg.png) <br>
+![](/assets/img/medium/1-hTwUWOHz4Aqw5CQ-eAjHBg.png) <br>
 <span class="figcaption_hack">Figure 5: Correlation Matrix</span>
 
 Successively, we can start analysing individual features using Bar and Box
@@ -134,7 +134,7 @@ not support Bluetooth, is Dual Sim and has 4G support.
 
 <script src="https://gist.github.com/pierpaolo28/bdec9c3bce257040da18eb6c224437ce.js"></script>
 
-![](https://cdn-images-1.medium.com/max/2000/1*15BiE6Sl6xI10xgO0F6HZg.png) <br>
+![](/assets/img/medium/1-15BiE6Sl6xI10xgO0F6HZg.png) <br>
 <span class="figcaption_hack">Figure 6: Bar Plot Analysis</span>
 
 These plots have been created using R **ggplot2** library. When calling the
@@ -155,7 +155,7 @@ has 4G.
 
 <script src="https://gist.github.com/pierpaolo28/9c23c05b3623c012a8055a1104874630.js"></script>
 
-![](https://cdn-images-1.medium.com/max/2000/1*ecc1dSMUIcruaGc_Ah-poQ.png) <br>
+![](/assets/img/medium/1-ecc1dSMUIcruaGc_Ah-poQ.png) <br>
 <span class="figcaption_hack">Figure 7: Classes Distribution Percentage</span>
 
 We can now go on creating 3 different Box Plots using the same technique used
@@ -171,7 +171,7 @@ consistently lead to an increase in Price. Instead, more expensive phones seem
 to be overall more lightweight. In the RAM vs Price Range plot have
 interestingly been registred some outliers values in the overall distribution.
 
-![](https://cdn-images-1.medium.com/max/2000/1*CTX61Y3K4UG7_lKBLedwdg.png) <br>
+![](/assets/img/medium/1-CTX61Y3K4UG7_lKBLedwdg.png) <br>
 <span class="figcaption_hack">Figure 8: Box Plot Analysis</span>
 
 Finally, we are now going to examine the distribution of camera quality in
@@ -184,7 +184,7 @@ more information
 
 <script src="https://gist.github.com/pierpaolo28/5fe61123a7fdd056c38afba7038f4811.js"></script>
 
-![](https://cdn-images-1.medium.com/max/2000/1*g5gfU-x3F200_OltYlDDQg.png) <br>
+![](/assets/img/medium/1-g5gfU-x3F200_OltYlDDQg.png) <br>
 <span class="figcaption_hack">Figure 9: Histogram Analysis</span>
 
 #### Machine Learning
@@ -204,7 +204,7 @@ parameters of our trained model (Figure 10).
 
 <script src="https://gist.github.com/pierpaolo28/5d4a393b8bdf1d55bafffc66daae8039.js"></script>
 
-![](https://cdn-images-1.medium.com/max/2000/1*GDrVoWCUEQ__UHBqiEKquA.png) <br>
+![](/assets/img/medium/1-GDrVoWCUEQ__UHBqiEKquA.png) <br>
 <span class="figcaption_hack">Figure 10: Machine Learning Model Summary</span>
 
 Finally, we can now test our model making some predictions on the test set.
@@ -213,7 +213,7 @@ model accuracy (Figure 11). In this case, an Accuracy of 96.6% was registered.
 
 <script src="https://gist.github.com/pierpaolo28/f6ec3f283ffd770ce387fba2282489ef.js"></script>
 
-![](https://cdn-images-1.medium.com/max/2000/1*mzj3sdAtFO9AcVs3uOBdqQ.png) <br>
+![](/assets/img/medium/1-mzj3sdAtFO9AcVs3uOBdqQ.png) <br>
 <span class="figcaption_hack">Figure 11: Model Accuracy Report</span>
 
 *****

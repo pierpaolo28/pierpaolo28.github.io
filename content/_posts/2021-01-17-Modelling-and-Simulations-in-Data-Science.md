@@ -4,7 +4,7 @@ permalink: blog/blog53/
 categories: [Data Science, Machine Learning]
 ---
 
-![](https://cdn-images-1.medium.com/max/1200/0*7ylIOIJ3OJSjLeDj)Photo by [Kristopher Allison](https://medium.com/r/?url=https%3A%2F%2Funsplash.com%2F%40kristopher_allison%3Futm_source%3Dmedium%26utm_medium%3Dreferral) on [Unsplash](https://medium.com/r/?url=https%3A%2F%2Funsplash.com%3Futm_source%3Dmedium%26utm_medium%3Dreferral)
+![](/assets/img/medium/0-7ylIOIJ3OJSjLeDj.jpeg)Photo by [Kristopher Allison](https://medium.com/r/?url=https%3A%2F%2Funsplash.com%2F%40kristopher_allison%3Futm_source%3Dmedium%26utm_medium%3Dreferral) on [Unsplash](https://medium.com/r/?url=https%3A%2F%2Funsplash.com%3Futm_source%3Dmedium%26utm_medium%3Dreferral)
 
 <!--end_excerpt-->
 
@@ -70,13 +70,13 @@ Using MESA visualization capabilities, we can then create this same plot (Figure
 
 <script src="https://gist.github.com/pierpaolo28/9b6b7eec63fd754880931bd7bab32d66.js"></script>
 
-![](https://cdn-images-1.medium.com/max/800/1*igjNHh21_M7VpWW6wb1igg.gif)
+![](/assets/img/medium/1-igjNHh21_M7VpWW6wb1igg.mp4)
 
 Figure 2: MESA Time Series Chart
 
 Furthermore, we can also create a 2D representation of how the fire spread in our forest (Figure 3). Running multiple simulations with different sizes for the forest and density of tree population, we would then be able to create enough data to perform a Machine Learning analysis.
 
-![](https://cdn-images-1.medium.com/max/800/1*r0NQM_DdM25evR6hRRkciQ.gif)
+![](/assets/img/medium/1-r0NQM_DdM25evR6hRRkciQ.gif)
 
 Figure 3: 2D view of the fire spreading through the forest
 
@@ -86,7 +86,7 @@ HASH is a free platform which can be used to quickly create highly parallelizabl
 
 For instance, it is already available a model quite similar to the one we just coded in MESA ([Wildfires — Regrowth](https://medium.com/r/?url=https%3A%2F%2Fhash.ai%2F%40hash%2Fwildfires-regrowth), Figure 4). Adjusting the different parameters of the model, it could then be possible to obtain similar results to the ones we had before.
 
-![](https://cdn-images-1.medium.com/max/800/1*VBFrSZwg-qVnB7LdJ0mCGQ.gif)
+![](/assets/img/medium/1-VBFrSZwg-qVnB7LdJ0mCGQ.mp4)
 
 Figure 4: Forest Fire Simulation in HASH
 
@@ -96,13 +96,13 @@ If you are interested in learning more about how to create simulations with HASH
 
 These type of models are typically designed using either ordinary differential equations or stochastic elements as well (e.g. SIR model in Figure 5).
 
-![](https://cdn-images-1.medium.com/max/800/1*ujab-aK8L5vtejdKE4oN7w.png)
+![](/assets/img/medium/1-ujab-aK8L5vtejdKE4oN7w.png)
 
 Figure 5: SIR Model Equations
 
 Diagrams representations of this type of models can be of great help in order to understand how the model equations work and what are the possible movements between different the different allowed states (Figure 6).
 
-![](https://cdn-images-1.medium.com/max/800/1*Oq_TWM3nCNSDhhnzrfaTbQ.png)
+![](/assets/img/medium/1-Oq_TWM3nCNSDhhnzrfaTbQ.png)
 
 Figure 6: SIR Diagram Representation
 

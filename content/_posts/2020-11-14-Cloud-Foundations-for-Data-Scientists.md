@@ -4,7 +4,7 @@ permalink: blog/blog51/
 categories: [Data Science]
 ---
 
-![Photo by [C Dustin](https://unsplash.com/@dianamia?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)](https://cdn-images-1.medium.com/max/11424/0*F3jWwKGoi184H73t)Photo by [C Dustin](https://unsplash.com/@dianamia?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)
+![Photo by [C Dustin](https://unsplash.com/@dianamia?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)](/assets/img/medium/0-F3jWwKGoi184H73t.jpeg)Photo by [C Dustin](https://unsplash.com/@dianamia?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)
 
 <!--end_excerpt-->
 
@@ -49,7 +49,7 @@ In order to make resources renting costs low and make the best use out of the av
 
 Virtual Machines have been created in order to emulate computers hardware (Figure 1). Different instances of virtual machines can be created to run on a single computer simultaneously, each of them having a preferred operating system, memory and storage allocation. Once created a virtual machine, this can then be accessed remotely using a desktop client and used like any other physical computer (eg. install programs, run applications, etc…). In this way, hardware usage can be maximised by using a single computer as a collection of different computers.
 
-![Figure 1: Virtual Machines Infrastructure](https://cdn-images-1.medium.com/max/2000/1*I4RJKhETwat916KcyzwAfw.png)
+![Figure 1: Virtual Machines Infrastructure](/assets/img/medium/1-I4RJKhETwat916KcyzwAfw.png)
 
 Another great advantage of using VMs in the cloud is that our system can become easily scalable. Therefore, if are need more resources than planned to complete a project, extra memory and storage capability can be provided on the fly by the cloud provider (reducing so any possible downtime in the deployment).
 
@@ -64,7 +64,7 @@ In order to avoid these types of problem, Containers have been ideated. Containe
 
 One of the most common services which can be used in order to create containers is [Docker](https://www.docker.com/) (Figure 2).
 
-![Figure 2: Containers Infrastructure](https://cdn-images-1.medium.com/max/2000/1*6n2pJopaiJjMXavVMFh1PQ.png)
+![Figure 2: Containers Infrastructure](/assets/img/medium/1-6n2pJopaiJjMXavVMFh1PQ.png)
 
 One of the most efficient ways to create complex systems is to divide them into different Container applications each having a distinguishable role. For example, if we are working on a website it could be a good idea to divide the website into three main containers: front-end, back-end and database. Every time we want to introduce new features, we can then update our Container of interest without having to touch the other ones. As we add more components to our application and its complexity increases more and more Containers might be needed. In order to efficiently maintain and organise Containers, services such as Kubernetes have been created.
 

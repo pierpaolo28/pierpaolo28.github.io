@@ -4,7 +4,7 @@ permalink: blog/blog45/
 categories: [Artificial Intelligence]
 ---
 
-![Photo by [Jean-Louis Paulin](https://unsplash.com/@jlxp?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)](https://cdn-images-1.medium.com/max/7500/0*JJ_pG31OapiVdlBC) Photo by [Jean-Louis Paulin](https://unsplash.com/@jlxp?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)
+![Photo by [Jean-Louis Paulin](https://unsplash.com/@jlxp?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)](/assets/img/medium/0-JJ_pG31OapiVdlBC.jpeg) Photo by [Jean-Louis Paulin](https://unsplash.com/@jlxp?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)
 
 <!--end_excerpt-->
 
@@ -30,7 +30,7 @@ From this point onward, two different approaches developed in order to try to re
 
 Thanks to the symbolic approach, projects such as Shakey the robot have been realised, while thanks to the connectivist approach Artificial Neural Networks and nowadays Deep Learning models have been constructed (Figure 1). One of the first successful examples of a system able to express intelligent behaviour, is Arthur Samuel checkers playing program. This program was in fact successfully able to learn to play at a good level the checkers game using heuristic search (Mini-Max algorithm). Samuel additionally included different features in order to train his program which resembles to some extent an early approach to Reinforcement Learning. In fact, the program was able to successfully play against himself and learn from its past mistakes in order to make improvements.
 
-![Figure 1: Artificial Intelligence Timeline [2]](https://cdn-images-1.medium.com/max/2400/1*W3f8P3qN5u1RwWbDF3N0RQ.jpeg)
+![Figure 1: Artificial Intelligence Timeline [2]](/assets/img/medium/1-W3f8P3qN5u1RwWbDF3N0RQ.jpeg)
 <br> Figure 1: Artificial Intelligence Timeline [2]
 
 ### A biological perspective
@@ -49,7 +49,7 @@ An alternative approach (as advocated by Brooks) could be to instead try to imit
 
 Over the last century, many connectivist and symbolic implementations of Artificial Intelligence (AI) systems have been implemented in the hope to create Intelligent systems (Figure 2). Although, still nowadays we can’t be sure if using either (or both) of these two approaches it would ever be possible to create a Strong AI system.
 
-![Figure 2: Symbolic vs Connectivist Research Publications over time [3]](https://cdn-images-1.medium.com/max/4000/1*bEShGnjOOHSX-HYM4ccbkQ.jpeg)
+![Figure 2: Symbolic vs Connectivist Research Publications over time [3]](/assets/img/medium/1-bEShGnjOOHSX-HYM4ccbkQ.jpeg)
 <br> Figure 2: Symbolic vs Connectivist Research Publications over time [3]
 
 A Reinforcement and Online Learning approach might provide the best possible way in order to tackle such a task. In fact, this can be considered as the closest approach able to mimic how biological systems learn:

@@ -4,7 +4,7 @@ permalink: blog/blog67/
 categories: [Machine Learning]
 ---
 
-![](https://miro.medium.com/max/9758/0*TAhM7kN2auVTGx4d)Photo by [Artem Gavrysh](https://unsplash.com/@tmwd?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)
+![](/assets/img/medium/0-TAhM7kN2auVTGx4d.jpeg)Photo by [Artem Gavrysh](https://unsplash.com/@tmwd?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)
 
 <!--end_excerpt-->
 
@@ -41,7 +41,7 @@ In addition to just storing all the different features, Feature Stores have also
 
 Finally, Feature Stores have been designed in order to support both batch and online types of applications. For batch applications, it might be necessary to store a large amount of data (depending on how frequently the batches are updated), for online applications instead achieving low latency is usually the main priority. In order to achieve this, Feature Stores, are commonly designed as some form of **dual-database** (e.g. SQL database to store batch data and a key-value store for fast processing of online data).
 
-![](https://miro.medium.com/max/1400/1*csGgYhd67Dxt65KfIyEwXA.png)
+![](/assets/img/medium/1-csGgYhd67Dxt65KfIyEwXA.png)
 Figure 1: Example Feature Store (Image by Author).
 
 Making use of Feature Stores can therefore lead to many different benefits for an organization such as:

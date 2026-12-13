@@ -4,7 +4,7 @@ permalink: blog/blog70/
 categories: [Data Science]
 ---
 
-![](https://miro.medium.com/max/1400/0*u8VdVhpcf4NqDvgR)Photo by [Jason Coudriet](https://unsplash.com/@jcoudriet?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)
+![](/assets/img/medium/0-u8VdVhpcf4NqDvgR.jpeg)Photo by [Jason Coudriet](https://unsplash.com/@jcoudriet?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)
 
 <!--end_excerpt-->
 
@@ -54,7 +54,7 @@ First of all, we need to import all the necessary dependencies and inspect the h
 
 <script src="https://gist.github.com/pierpaolo28/681655156601176c8b4d16284702fd9f.js"></script>
 
-![](https://miro.medium.com/max/1400/1*u6I-s5zC2B9X9U64A_7wWA.png)
+![](/assets/img/medium/1-u6I-s5zC2B9X9U64A_7wWA.png)
 Figure 1: Students Performance in Exams dataset (Image by Author).
 
 Using the following code snippet, we can then create a 3D scatterplot and save it to our online collection as ***3d\_embed\_ex*** (remember to add your Plotly Chart Studio username and the API Key you copied before from your account settings).

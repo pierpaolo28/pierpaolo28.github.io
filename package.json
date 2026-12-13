@@ -12,6 +12,7 @@
     "links": "node script/check-links.mjs",
     "gif-video": "sh script/gif-video.sh",
     "project-image": "sh script/project-image.sh",
+    "medium-images": "node script/medium-images.mjs",
     "postinstall": "playwright install chromium"
   },
   "devDependencies": {

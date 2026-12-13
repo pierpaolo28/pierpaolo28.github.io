@@ -4,7 +4,7 @@ permalink: blog/blog68/
 categories: [Machine Learning, Deployment]
 ---
 
-![](https://miro.medium.com/max/2000/0*wA6s5UJIrnAu6BCK)Photo by [Juliana Malta](https://unsplash.com/@julianamalta?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)
+![](/assets/img/medium/0-wA6s5UJIrnAu6BCK.jpeg)Photo by [Juliana Malta](https://unsplash.com/@julianamalta?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)
 
 <!--end_excerpt-->
 
@@ -22,7 +22,7 @@ The idea of using Design Patterns in Software Development was first brought by E
 
 As part of this article, we are now going to discover the different Design Patterns constituting **MLOps**. MLOps (Machine Learning -> Operations) is a set of processes designed to transform experimental Machine Learning models into productionized services ready to make decisions in the real world. At his core, MLOps is based on the same principles of DevOps but with an additional focus on data validation and continuous training/evaluation (Figure 1).
 
-![](https://miro.medium.com/max/1334/1*JNjFneXah2Ys6zxYUnSSIQ.png) <br>
+![](/assets/img/medium/1-JNjFneXah2Ys6zxYUnSSIQ.png) <br>
 Figure 1: DevOps and MLOps (Image by Author).
 
 Some of the main benefits of MLOps are:
@@ -39,7 +39,7 @@ On the other hand, **DevOps** emphasizes two key concepts for software developme
 
 Machine Learning (ML) projects are constructed by many different steps (Figure 2).
 
-![](https://miro.medium.com/max/1400/1*dQFQcpac9_2cVqPI_VT6XQ.png) <br>
+![](/assets/img/medium/1-dQFQcpac9_2cVqPI_VT6XQ.png) <br>
 Figure 2: ML Project Key Steps (Image by Author).
 
 When prototyping a new model, it can be quite common to start by using a single script (**monolithic**) in order to code the whole process but as the project might increase in complexity and more team members might start getting involved, it could then become necessary to divide each different step of the project into a separate script (**microservice**). Some of the benefits of taking this approach could then be:
@@ -51,7 +51,7 @@ When prototyping a new model, it can be quite common to start by using a single 
 
 The Workflow Pipeline design pattern, aims to define a blueprint in order to create ML Pipelines. ML Pipelines can be represented as a **Directed Acyclic Graph (DAG)**, in which each of its steps is characterized by a container (Figure 3).
 
-![](https://miro.medium.com/max/1400/1*tVyHRzrvhLm9ICWnuhy4iA.png) <br>
+![](/assets/img/medium/1-tVyHRzrvhLm9ICWnuhy4iA.png) <br>
 Figure 3: Directed Acyclic Graph Example (Image by Author).
 
 Following this structure, it could then be possible to create reproducible and manageable ML processes. Some of the benefits of using Workflow Pipelines could then be:
@@ -65,7 +65,7 @@ Following this structure, it could then be possible to create reproducible and m
 
 Feature Stores are a data management layer designed for Machine Learning processes (Figure 4). The main use of this design pattern is to simplify how organizations manage and use Machine Learning features. This is done, by creating some form of central repository used by a company to store all the features which have ever been created for ML processes. In this way, if Data Scientists might need the same subset of features for different ML projects, they would not have to go through the process of converting raw data into processed features multiple times (which could be time expensive). Two of the most common open-source Feature Store solutions are [Feast](https://feast.dev/) and [Hopsworks](https://www.hopsworks.ai/).
 
-![](https://miro.medium.com/max/1400/1*4WBZqIK5JQDpAZgE2HhZ1Q.png) <br>
+![](/assets/img/medium/1-4WBZqIK5JQDpAZgE2HhZ1Q.png) <br>
 Figure 4: Feature Store Design Pattern (Image by Author).
 
 Additional information about Feature Stores can be found in [my previous article.](https://towardsdatascience.com/getting-started-with-feature-stores-121006ee81c9)
@@ -74,7 +74,7 @@ Additional information about Feature Stores can be found in [my previous article
 
 The Transform design pattern aims to make it easier to deploy and maintain Machine Learning models in production by keeping inputs, features and transforms as separate entities (Figure 5). Raw data needs in fact to usually go through different preprocessing steps in order to then be used as input for a Machine Learning model and some of these transformations needs then to be saved in order to be reused when preprocessing data for inference.
 
-![](https://miro.medium.com/max/1400/1*63q2qHRTeU2dLhH3snablA.png) <br>
+![](/assets/img/medium/1-63q2qHRTeU2dLhH3snablA.png) <br>
 Figure 5: Inputs and Features relationship (Image by Author).
 
 For example, normalization/standardization techniques are commonly applied to numerical data before training an ML model in order to deal with outliers and make the data look like more a gaussian distribution. These transformations should then be saved so that they could be reused in the future when new data is made available for inference. If these transformations would not be saved, we would then create a data skew between training and serving with the input data provided for inference having a different distribution compared to the input data used to train the ML model.
@@ -91,7 +91,7 @@ In order to try to solve an ML problem, it might be necessary to use different f
 
 In some scenarios, it cannot be possible to solve an ML problem using just a single ML model. In this case, it would then be necessary to create a series of ML models which are dependent on each other in order to achieve an end goal. As an example, let us imagine we are trying to predict what kind of items to recommend to a user (Figure 6). To solve this problem, we want first to create a model able to predict if the user is more or less than 18 years old and then depending on the response from this model route our flow to one of two different ML recommendation engines (one designed to recommend products for above 18 users and the other one to recommend products to under 18 users).
 
-![](https://miro.medium.com/max/1400/1*6U8Obq2Ouew3YLD_NKdmww.png) <br>
+![](/assets/img/medium/1-6U8Obq2Ouew3YLD_NKdmww.png) <br>
 Figure 6: Cascade Design Pattern (Image by Author).
 
 In order to create this _Cascade_ of ML models, we would then need to make sure to train them together. In fact, because of their dependency on one another, if the first model would change (without updating the other models) this could then lead to instability to the subsequent models. This type of process could then be automated using the Workflow Pipeline design pattern.

@@ -4,7 +4,7 @@ permalink: blog/blog39/
 categories: [Data Science]
 ---
 
-![Photo by [Ennio Dybeli](https://unsplash.com/@ennio5?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)](https://cdn-images-1.medium.com/max/8000/0*5nVls8Bei4qXn47E)
+![Photo by [Ennio Dybeli](https://unsplash.com/@ennio5?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)](/assets/img/medium/0-5nVls8Bei4qXn47E.jpeg)
 <br> Photo by [Ennio Dybeli](https://unsplash.com/@ennio5?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)
 
 <!--end_excerpt-->
@@ -33,7 +33,7 @@ When trying to implement a CV system, we need to take into consideration two mai
 
 Once an image is acquired from a hardware device, there are many possible ways to numerically represents colours (Colour Spaces) within a software system. Two of the most famous colour spaces are RGB (Red, Green, Blue) and HSV (Hue, Saturation, Value). One of the main advantages of using an HSV colour space is that by taking just the HS components we can make our system illumination invariant (Figure 1).
 
-![Figure 1: RGB vs HSV colour spaces [1]](https://cdn-images-1.medium.com/max/2000/1*R1VPTG4lcLawrz-XlMjQ-Q.png) <br>
+![Figure 1: RGB vs HSV colour spaces [1]](/assets/img/medium/1-R1VPTG4lcLawrz-XlMjQ-Q.png) <br>
 Figure 1: RGB vs HSV colour spaces [1]
 
 ## Feature Extractor
@@ -46,7 +46,7 @@ Once an image enters a system and is represented by using a colour space, we can
 
 * **Group Operators**: in this case, we take a group of points from the original image in order to create a single point into the transformed version of the image. This type of operation is typically done by using Convolution. Different types of kernels can be used to be convolved with the image in order to obtain our transformed result (Figure 2). Some examples are: Direct Averaging, Gaussian Averaging and the Median Filter. Applying a convolution operation to an image can, as a result, decrease the amount of noise in the image and improve smoothing (although this can also end up slightly blurring the image). Since we are using a group of points in order to create a single new point in the new image, the dimensions of the new image will necessarily be lower than the original one. One solution to this problem is to apply either zero paddings (setting the pixel values to zero) or by using a smaller template at the border of the image. One of the main limitations of using convolution is its execution speed when working with large template sizes, one possible solution to this problem is to use a Fourier Transform instead.
 
-![Figure 2: [Kernel Convolution](https://stats.stackexchange.com/questions/296679/what-does-kernel-size-mean/296701)](https://cdn-images-1.medium.com/max/2560/1*nDCLdHdKK32s8PohosPxwQ.gif)
+![Figure 2: [Kernel Convolution](https://stats.stackexchange.com/questions/296679/what-does-kernel-size-mean/296701)](/assets/img/medium/1-nDCLdHdKK32s8PohosPxwQ.mp4)
 <br> Figure 2: [Kernel Convolution](https://stats.stackexchange.com/questions/296679/what-does-kernel-size-mean/296701)
 
 Once pre-processed an image, we can then apply more advanced techniques in order to try to extract the edges and shapes within an image by using methods such as First Order Edge Detection (eg. Prewitt Operator, Sobel Operator, Canny Edge Detector) and Hough Transforms.
@@ -79,12 +79,12 @@ This process can be summarised in the following few steps:
 
 New images can then be classified by repeating this same process for each image we want to classify and then using any classification algorithm to find out which image in our vocabulary resembles the most our test image.
 
-![Figure 3: Bag of Visual Words [2]](https://cdn-images-1.medium.com/max/2000/1*lkH57rnmkb9AVIOhWTJ1rg.jpeg)
+![Figure 3: Bag of Visual Words [2]](/assets/img/medium/1-lkH57rnmkb9AVIOhWTJ1rg.jpeg)
 <br> Figure 3: Bag of Visual Words [2]
 
 Nowadays, thanks to the creation of Artificial Neural Networks architectures such as Convolutional Neural Networks (CNNs) and Recurrent Artificial Neural Networks (RCNNs), it has been possible to ideate an alternative workflow for Computer Vision (Figure 4).
 
-![Figure 4: Computer Vision Workflow [3]](https://cdn-images-1.medium.com/max/2000/1*f_cn3EWJ3LdO0RhSPIxC7g.png)
+![Figure 4: Computer Vision Workflow [3]](/assets/img/medium/1-f_cn3EWJ3LdO0RhSPIxC7g.png)
 <br> Figure 4: Computer Vision Workflow [3]
 
 In this case, the Deep Learning Algorithm incorporates both the Feature Extraction and Classification steps of the Computer Vision workflow. When using Convolutional Neural Networks, each layer of the neural network applies the different feature extraction techniques at his description (eg. Layer 1 detects edges, Layer 2 finds shapes in an image, Layer 3 segments the image, etc…) before providing the feature vectors to the dense layer classifier.

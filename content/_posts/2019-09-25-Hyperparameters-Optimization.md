@@ -4,7 +4,7 @@ permalink: blog/blog25/
 categories: [Data Science, Machine Learning]
 ---
 
-![](https://cdn-images-1.medium.com/max/800/1*UMtPi1QBHpfE4iF_egJ8sQ.gif)
+![](/assets/img/medium/1-UMtPi1QBHpfE4iF_egJ8sQ.mp4)
 
 <!--end_excerpt-->
 
@@ -44,7 +44,7 @@ explained:
 1.  **Automated Hyperparameter Tuning (Bayesian Optimization, Genetic Algorithms)**
 1.  **Artificial Neural Networks (ANNs) Tuning**
 
-![](https://cdn-images-1.medium.com/max/800/1*5mStLTnIxsANpOHSwAFJhg.png) <br>
+![](/assets/img/medium/1-5mStLTnIxsANpOHSwAFJhg.png) <br>
 <span class="figcaption_hack">Figure 1: ML Optimization Workflow [1]</span>
 
 In order to demonstrate how to perform Hyperparameters Optimization in Python, I
@@ -61,7 +61,7 @@ different classes. Additionally, just a limited amount of features has been used
 to make the optimization tasks more challenging. The final dataset is shown in
 the figure below (Figure 2).
 
-![](https://cdn-images-1.medium.com/max/800/1*x_3CkiJZdiKT4_Ck2zLx2w.png) <br>
+![](/assets/img/medium/1-x_3CkiJZdiKT4_Ck2zLx2w.png) <br>
 <span class="figcaption_hack">Figure 2: Credit Card Fraud Detection Dataset</span>
 
 All the code used in this article (and more!) is available in my [GitHub
@@ -155,7 +155,7 @@ iteration we change the left-over partition). Once having trained N times the
 model we then average the training results obtained in each iteration to obtain
 our overall training performance results (Figure 3).
 
-![](https://cdn-images-1.medium.com/max/800/1*8frCfJ7W8UwkasHo_BWSMA.png) <br>
+![](/assets/img/medium/1-8frCfJ7W8UwkasHo_BWSMA.png) <br>
 <span class="figcaption_hack">Figure 3: K-Fold Cross-Validation [2]</span>
 
 Using Cross-Validation when implementing Hyperparameters optimization can be
@@ -179,7 +179,7 @@ affect our Random Forest accuracy.
 
 <script src="https://gist.github.com/pierpaolo28/5529e22b6dcdf782e1f8f22d395e5ce9.js"></script>
 
-![](https://cdn-images-1.medium.com/max/800/1*rWQeenq71eBZAQvHJMJlIQ.png) <br>
+![](/assets/img/medium/1-rWQeenq71eBZAQvHJMJlIQ.png) <br>
 <span class="figcaption_hack">Figure 4: Criterion vs N Estimators Accuracy Heatmap</span>
 
 We can then take this a step further by making our visualization more

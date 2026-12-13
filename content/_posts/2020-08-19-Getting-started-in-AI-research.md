@@ -4,7 +4,7 @@ permalink: blog/blog46/
 categories: [Artificial Intelligence]
 ---
 
-![Photo by [Philipp Berndt](https://unsplash.com/@philberndt?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)](https://cdn-images-1.medium.com/max/10400/0*zF1BaisV1GhtHdbJ)Photo by [Philipp Berndt](https://unsplash.com/@philberndt?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)
+![Photo by [Philipp Berndt](https://unsplash.com/@philberndt?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)](/assets/img/medium/0-zF1BaisV1GhtHdbJ.jpeg)Photo by [Philipp Berndt](https://unsplash.com/@philberndt?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)
 
 <!--end_excerpt-->
 
@@ -16,7 +16,7 @@ categories: [Artificial Intelligence]
 
 Focus on research in Artificial Intelligence (AI) is nowadays growing more and more every year, particularly in fields such as Deep Learning, Reinforcement Learning and Natural Language Processing (Figure 1).
 
-![Figure 1: Growth of research in Artificial Intelligence [1]](https://cdn-images-1.medium.com/max/2920/1*lPqQFaUr-NeifYFmNFBTyQ.png) <br>
+![Figure 1: Growth of research in Artificial Intelligence [1]](/assets/img/medium/1-lPqQFaUr-NeifYFmNFBTyQ.png) <br>
 Figure 1: Growth of research in Artificial Intelligence [1]
 
 State of the art research in AI is usually carried out in top universities research groups and research-focused companies such as Deep Mind or Open AI, but what if you would like to give your own contribution in your spare time?
@@ -37,7 +37,7 @@ Additionally, websites like [Papers with Code](https://paperswithcode.com/), hav
 
 [Season of Docs](https://developers.google.com/season-of-docs) is an annual program organised by Google aimed at connecting technical writers with open-source organizations in order to improve libraries documentation.
 
-![Figure 2: Season of Docs [2]](https://cdn-images-1.medium.com/max/4168/1*-h6ZLLi873PRFPQOlGHmfw.png)<br>
+![Figure 2: Season of Docs [2]](/assets/img/medium/1--h6ZLLi873PRFPQOlGHmfw.png)<br>
 Figure 2: Season of Docs [2]
 
 By joining the program, writers will, in fact, be able to contribute to the documentation of open-source organizations such as Julia, Numpy, Matplotlib, Bokeh and many more.

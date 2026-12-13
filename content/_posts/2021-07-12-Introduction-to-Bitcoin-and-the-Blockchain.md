@@ -4,7 +4,7 @@ permalink: blog/blog60/
 categories: [Finance]
 ---
 
-![](https://cdn-images-1.medium.com/max/2600/0*2ViIIvP73S67AcIZ)
+![](/assets/img/medium/0-2ViIIvP73S67AcIZ.jpeg)
 Photo by [Pascal Bernardon](https://medium.com/r/?url=https%3A%2F%2Funsplash.com%2F%40pbernardon%3Futm_source%3Dmedium%26utm_medium%3Dreferral) on [Unsplash](https://medium.com/r/?url=https%3A%2F%2Funsplash.com%3Futm_source%3Dmedium%26utm_medium%3Dreferral)
 
 <!--end_excerpt-->
@@ -19,7 +19,7 @@ The Bitcoin blockchain is a decentralised and democratic model. Miners (users wh
 
 The overall Blockchain workflow is exemplified in Figure 1.
 
-![](https://cdn-images-1.medium.com/max/1200/1*0A5O3Cobb-uHIlfGvkYy7A.png) <br>
+![](/assets/img/medium/1-0A5O3Cobb-uHIlfGvkYy7A.png) <br>
 Figure 1: Blockchain Workflow ([Image Source](https://medium.com/r/?url=https%3A%2F%2Fcryptolume.co%2Fpros-and-cons-of-blockchain-technology%2F))
 
 The maximum number of Bitcoins is 21 million, although the actual quantity will most likely be a bit lower than this taking into account that Bitcoins are represented with a limited number of decimals (8). This number can be calculated by considering that: every new block added on the blockchain originally introduced 50 new Bitcoins into the system, this amount is then halved every 210000 added blocks and a maximum of 33 halving events can take place (due to the limited decimal representation).
@@ -48,7 +48,7 @@ Some possible approaches which can be used in order to prevent privacy breaches 
 
 Double spending is a type of attack which aims to erase a transaction from the blockchain by building a competing fork able to achieve wide consensus where the performed transaction is not recorded (therefore allowing the user to spend money on a good, receive the good and keep the initial amount of money spent).
 
-![](https://cdn-images-1.medium.com/max/1200/1*And1qS26SpSxpUKvivBfHw.jpeg)
+![](/assets/img/medium/1-And1qS26SpSxpUKvivBfHw.jpeg)
 <br>
 Figure 2: Double Spending Attack ([Image Source](https://medium.com/r/?url=https%3A%2F%2Fcoinsutra.com%2Fbitcoin-double-spending%2F))
 

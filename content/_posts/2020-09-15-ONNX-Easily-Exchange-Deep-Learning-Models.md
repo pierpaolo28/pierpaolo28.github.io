@@ -4,7 +4,7 @@ permalink: blog/blog47/
 categories: [Deep Learning]
 ---
 
-![Photo by [noodle kimm](https://unsplash.com/@noodlekim?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)](https://cdn-images-1.medium.com/max/7300/0*inljZli6_6SNIVKX)Photo by [noodle kimm](https://unsplash.com/@noodlekim?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)
+![Photo by [noodle kimm](https://unsplash.com/@noodlekim?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)](/assets/img/medium/0-inljZli6_6SNIVKX.jpeg)Photo by [noodle kimm](https://unsplash.com/@noodlekim?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)
 
 <!--end_excerpt-->
 
@@ -20,7 +20,7 @@ Some example of supported frameworks are: PyTorch, TensorFlow, Keras, SAS, Matla
 
 In Figure 1, is available a simple example of a Variational Autoencoder PyTorch model deployed online using ONNX.js in order to make inference on demand. A complete working example of this deployed model is available at [this link on my personal website](https://ppiconsulting.dev/Projects/ONNX/home.html).
 
-![Figure 1: Online VAE using ONNX.js](https://cdn-images-1.medium.com/max/2168/1*w7zv_HHG8lS5r2-U7wlzAQ.gif)Figure 1: Online VAE using ONNX.js
+![Figure 1: Online VAE using ONNX.js](/assets/img/medium/1-w7zv_HHG8lS5r2-U7wlzAQ.mp4)Figure 1: Online VAE using ONNX.js
 
 The main goal of ONNX is to bring together all the different AI frameworks and make as easy as possible to make them communicate with each other in order to build better models which can be supported on any type of platform or hardware.
 

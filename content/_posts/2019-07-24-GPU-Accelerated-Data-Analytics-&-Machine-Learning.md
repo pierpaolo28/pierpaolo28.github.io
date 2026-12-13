@@ -4,7 +4,7 @@ permalink: blog/blog12/
 categories: [Data Science, Machine Learning]
 ---
 
-![](https://cdn-images-1.medium.com/max/2600/1*MvW5Sdj0r95REY0llCd3AQ.jpeg)
+![](/assets/img/medium/1-MvW5Sdj0r95REY0llCd3AQ.jpeg)
 <span class="figcaption_hack">(Source:
 [https://res.infoq.com/news/2018/10/Nvidia-keynote-gtc/en/resources/1BFA0900F-5083-497B-8275-B80D87C9CFF8-1539179054604.jpeg](https://res.infoq.com/news/2018/10/Nvidia-keynote-gtc/en/resources/1BFA0900F-5083-497B-8275-B80D87C9CFF8-1539179054604.jpeg))</span>
 
@@ -51,7 +51,7 @@ Additionally, it is also able to scale from one to multi-GPUs [3].
 All RAPIDS libraries are based on Python and are designed to have Pandas and
 Sklearn like interfaces to facilitate adoption.
 
-![](https://cdn-images-1.medium.com/max/2600/1*878gvZ3l8DXP357A1m55jg.png)
+![](/assets/img/medium/1-878gvZ3l8DXP357A1m55jg.png)
 <span class="figcaption_hack">Figure 1: Data Processing Evolution [3]</span>
 
 All RAPIDS packages are now free to be used on [Anaconda, Docker and cloud-based
@@ -68,7 +68,7 @@ Theory](https://www.analyticsvidhya.com/blog/2018/09/introduction-graph-theory-a
 RAPIDS has additionally integration with: PyTorch & Chainer for Deep Learning,
 Kepler GL for visualization, and Dask for distributed computation [4].
 
-![](https://cdn-images-1.medium.com/max/2600/1*kYer2MYrg3akmZdn2Z8RaQ.png)
+![](/assets/img/medium/1-kYer2MYrg3akmZdn2Z8RaQ.png)
 <span class="figcaption_hack">Figure 2: RAPIDS architecture [3]</span>
 
 ### Demonstration
@@ -107,7 +107,7 @@ The values of the means and standard deviations of the distributions have been
 chosen so that to make this classification problem fairly easy (linearly
 separable data).
 
-![](https://cdn-images-1.medium.com/max/2000/1*MtzZAGyFwyf0LkeccAH7Ig.png) <br>
+![](/assets/img/medium/1-MtzZAGyFwyf0LkeccAH7Ig.png) <br>
 <span class="figcaption_hack">Figure 3: Sample Dataset</span>
 
 Once created the dataset, I divided it features and labels and then defined a
@@ -149,7 +149,7 @@ read this [my
 article](https://towardsdatascience.com/svm-feature-selection-and-kernels-840781cc1a6c)
 about it.
 
-![](https://cdn-images-1.medium.com/max/2000/1*Zuf5kYJa3j1fLKwr9OSY9A.png)
+![](/assets/img/medium/1-Zuf5kYJa3j1fLKwr9OSY9A.png)
 <span class="figcaption_hack">Figure 4: XGBoost Feature Importance</span>
 
 Finally, we can now calculate the accuracy of our classifier.
