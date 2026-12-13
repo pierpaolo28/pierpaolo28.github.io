@@ -56,12 +56,11 @@ You can find the project repository at [GitHub - google/agents-cli](https://gith
 *   [A closer look at Agents CLI](https://www.youtube.com/watch?v=X-5C_LZK_Js)
 *   [What is Agent Platform explainer](https://www.youtube.com/watch?v=j8qW5poBkEU&t=178s)
 
-### Community Talks
+### Community Coverage
 
 *   [AI Agents from Prototype to Production](https://www.youtube.com/watch?v=s89yER2PYAM) (FDE of NY, Datadog HQ)
 *   [Fix Silent Agent Bugs and Cut Token Spend with Agents CLI](https://adventofagents.com/2026/12/06) (Advent of Agents 2026, Day 6)
-*   [Skills for agents: vertical vs horizontal](https://www.linkedin.com/feed/update/urn:li:activity:7493390859653255168/) (short video)
-*   More on the [Speaker Sessions](/blog/publications/Speaker-Sessions/) page
+*   More on the [Speaker Sessions](/blog/publications/Speaker-Sessions/) and [Honorable Mentions](/blog/publications/Honorable-Mentions/) pages
 
 ### Resources & Documentation
 

@@ -204,12 +204,6 @@ Presented "ADK Dev Skills" at the MLOps Community NYC Event ["Building AI Agents
   <img src="/assets/testimonials/img/MLOpsCommunityNYC2.jpeg" alt="drawing" style="width:350px;"/>
 </div>
 
-## Skills for Agents: Vertical vs Horizontal
-
-There is a difference when building skills for agents vs building skills for humans: a short video shared by [Linda Haviv](https://www.linkedin.com/feed/update/urn:li:activity:7493390859653255168/){:target="\_blank"} on vertical skills (one skill built for one specific product) and horizontal skills (a skill that travels from agent to agent), and the best practices built into Agents CLI.
-
-<iframe src="https://www.linkedin.com/embed/feed/update/urn:li:activity:7493390859653255168" height="720" width="504" frameborder="0" allowfullscreen="" title="Skills for agents: vertical vs horizontal"></iframe>
-
 ## TopCoding: Generative AI @ Google
 
 Guest speaker at the [TopCoding](https://www.topcoding.io/){:target="\_blank"} community live event "Generative AI @ Google", talking about my tech journey, how I got into Google and building in GenAI today.
@@ -245,9 +239,3 @@ Panel moderated by Grady Gardner with Koustuv Dasgupta, Tom L. and Dr. Craig Wil
   <img src="/assets/testimonials/img/glg_ai_circle_stage.jpg" alt="GLG Frontier x AI Circle panel in New York">
   <img src="/assets/testimonials/img/glg_ai_circle_speakers.jpg" alt="Three of the GLG Frontier x AI Circle panelists">
 </div>
-
-## Advent of Agents 2026: Day 6
-
-[Fix Silent Agent Bugs and Cut Token Spend with Agents CLI](https://adventofagents.com/2026/12/06){:target="\_blank"}, the Day 6 session of Advent of Agents.
-
-<a class="yt-facade" href="https://www.youtube.com/watch?v=UcbsdDFKfgQ" data-yt="UcbsdDFKfgQ" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/UcbsdDFKfgQ/hqdefault.jpg" alt="Fix Silent Agent Bugs and Cut Token Spend with Agents CLI — YouTube video" loading="lazy" decoding="async" width="480" height="360"><span class="yt-facade__play">Play video</span></a>
