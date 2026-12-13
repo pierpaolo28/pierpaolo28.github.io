@@ -262,7 +262,10 @@ body_class: page-home
       <a class="arrow-link" href="{{ '/work.html' | relative_url }}">All {{ site.work.size }} projects</a>
     </header>
     <p class="section-intro">Collection of some of my open-source projects realised and deployed during the last few years.</p>
-    {%- assign projects = site.work | where_exp: "p", "p.featured-img" | sort: 'date' | reverse | slice: 0, 6 %}
+    {%- assign with_img = site.work | where_exp: "p", "p.featured-img" -%}
+    {%- assign pinned_work = with_img | where: "pinned", true -%}
+    {%- assign recent_work = with_img | where_exp: "p", "p.pinned != true" | sort: 'date' | reverse -%}
+    {%- assign projects = pinned_work | concat: recent_work | slice: 0, 6 %}
     <ul class="tile-grid tile-grid--3" role="list">
       {%- for p in projects %}
       <li>

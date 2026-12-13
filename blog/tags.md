@@ -14,7 +14,10 @@ description: Projects by Pier Paolo Ippolito, grouped by tag.
     {%- for t in tags %}{% assign n = site.work | where_exp: "p", "p.tags contains t" | size %}<a class="chip" href="#{{ t | slugify }}">{{ t }}<span class="chip__count">{{ n }}</span></a>{% endfor %}
   </nav>
   {%- for t in tags %}
-  {%- assign items = site.work | where_exp: "p", "p.tags contains t" | sort: 'date' | reverse %}
+  {%- assign tagged = site.work | where_exp: "p", "p.tags contains t" -%}
+  {%- assign tagged_pinned = tagged | where: "pinned", true -%}
+  {%- assign tagged_recent = tagged | where_exp: "p", "p.pinned != true" | sort: 'date' | reverse -%}
+  {%- assign items = tagged_pinned | concat: tagged_recent %}
   <section class="topic" id="{{ t | slugify }}" aria-labelledby="h-{{ t | slugify }}">
     <div class="topic__head">
       <h2 id="h-{{ t | slugify }}">{{ t }}</h2>
