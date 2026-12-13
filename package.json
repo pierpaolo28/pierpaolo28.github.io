@@ -10,6 +10,7 @@
     "favicons": "node script/favicons.mjs",
     "github-stats": "node script/github-stats.mjs",
     "links": "node script/check-links.mjs",
+    "gif-video": "sh script/gif-video.sh",
     "postinstall": "playwright install chromium"
   },
   "devDependencies": {

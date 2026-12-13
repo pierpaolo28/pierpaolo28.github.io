@@ -96,6 +96,17 @@ npm run cards          # renders share previews
 npm run links          # checks internal links
 ```
 
+### Large animated GIFs
+
+GIFs over about 1 MB are slow on phones. Make a video version once and the site shows
+it instead (same look, typically 80–95% smaller), playing only while on screen:
+
+```bash
+npm run gif-video -- assets/img/posts/my-animation.gif   # needs ffmpeg
+```
+
+Commit the `.mp4` and `.poster.jpg` it writes next to the GIF, and keep the GIF itself.
+
 ### Handy front-matter options
 
 | Option                                     | What it does                                                          |

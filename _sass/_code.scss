@@ -22,3 +22,8 @@
   .err { color: inherit; background: none; }
   .w { color: inherit; }
 }
+
+// GitHub's gist theme colours variables #e36209 (3.5:1 on white); darken it
+// to meet the 4.5:1 text contrast minimum.
+.gist .pl-v,
+.gist .pl-smw { color: #a84400 !important; }

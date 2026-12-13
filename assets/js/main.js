@@ -291,6 +291,37 @@ const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
   }, { threshold: 0.25 }).observe(video);
 })();
 
+// Animated GIFs served as video: play while on screen, like a GIF ----------
+// A video the reader paused stays paused. With reduced motion (or without JS)
+// nothing autoplays and the native controls stay.
+(() => {
+  const videos = $$('video[data-gif]');
+  if (!videos.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const held = new WeakSet();
+  const auto = new WeakSet(); // pauses we caused, so they aren't read as the reader's
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(({ target: v, isIntersecting }) => {
+      if (isIntersecting) { if (!held.has(v)) v.play().catch(() => {}); }
+      else if (!v.paused) { auto.add(v); v.pause(); }
+    });
+  }, { threshold: 0.25 });
+  const toggle = (v) => (v.paused ? v.play().catch(() => {}) : v.pause());
+  videos.forEach((v) => {
+    v.muted = true;
+    // Plays like a GIF: no control bar; click, tap, Enter or Space pauses and resumes.
+    v.controls = false;
+    v.tabIndex = 0;
+    v.title = 'Click to pause or play';
+    v.addEventListener('click', () => toggle(v));
+    v.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(v); }
+    });
+    v.addEventListener('pause', () => { if (auto.has(v)) auto.delete(v); else held.add(v); });
+    v.addEventListener('play', () => held.delete(v));
+    io.observe(v);
+  });
+})();
+
 // YouTube facades: swap the thumbnail for the player only when asked ---------
 document.addEventListener('click', (e) => {
   const a = e.target.closest?.('a.yt-facade[data-yt]');
