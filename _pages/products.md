@@ -139,7 +139,7 @@ Find the repository on [GitHub - pierpaolo28/Awesome-FDE-Roadmap](https://github
 
 Presented at the FDE of NY meetup at Datadog HQ, followed by the panel [The FDE Operating Model](https://www.youtube.com/watch?v=a0IVSuvEwjk).
 
-<a href="https://www.producthunt.com/products/awesome-forward-deployment-engineering?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-awesome-forward-deployment-engineering" target="_blank" rel="noopener noreferrer" class="ph-badge"><img loading="lazy" alt="Awesome Forward Deployment Engineering - The definitive guide to becoming an AI FDE | Product Hunt" width="250" height="54" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1217698&amp;theme=light&amp;t=1786196088947"></a>
+<a href="https://www.producthunt.com/products/awesome-forward-deployment-engineering?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-awesome-forward-deployment-engineering" target="_blank" rel="noopener noreferrer" class="ph-badge"><img loading="lazy" alt="Awesome Forward Deployment Engineering - The definitive guide to becoming an AI FDE | Product Hunt" width="250" height="54" src="/assets/img/producthunt/awesome-fde-featured.svg"></a>
 
   </div>
 </section>
@@ -158,7 +158,7 @@ Features:
 
 Now available for [web](https://linkaout.com/){:target="\_blank"} and [iOS](https://apps.apple.com/gb/app/linkaout/id6740182553){:target="\_blank"}!
 
-<a href="https://www.producthunt.com/products/linkaout?utm_source=badge-follow&utm_medium=badge&utm_souce=badge-linkaout" target="_blank" rel="noopener" class="ph-badge"><img loading="lazy" src="https://api.producthunt.com/widgets/embed-image/v1/follow.svg?product_id=1002599&theme=light" alt="Linkaout - Find&#0032;Events&#0032;Nearby | Product Hunt" width="250" height="54" /></a>
+<a href="https://www.producthunt.com/products/linkaout?utm_source=badge-follow&utm_medium=badge&utm_souce=badge-linkaout" target="_blank" rel="noopener" class="ph-badge"><img loading="lazy" src="/assets/img/producthunt/linkaout-follow.svg" alt="Linkaout - Find&#0032;Events&#0032;Nearby | Product Hunt" width="250" height="54" /></a>
 
 [![Linkaout](/assets/testimonials/img/linkaout.png)](https://linkaout.com/){:target="\_blank"}
 
