@@ -4,7 +4,7 @@ permalink: blog/blog4/
 categories: [Medicine]
 ---
 
-![](https://cdn-images-1.medium.com/max/2000/1*8XSOdpRkyV4BC7E3yKqXZA.jpeg)
+![](/assets/img/medium/1-8XSOdpRkyV4BC7E3yKqXZA.jpeg)
 <span class="figcaption_hack">(Image reproduced from:
 [https://blog.f1000.com/2017/02/01/f1000prime-f1000prime-faculty-launch-bioinformatics-biomedical-informatics-computational-biology/](https://blog.f1000.com/2017/02/01/f1000prime-f1000prime-faculty-launch-bioinformatics-biomedical-informatics-computational-biology/))</span>
 
@@ -65,7 +65,7 @@ in which, depending on the probability of the state we are in, we emit a letter
 and then move to the next state. The next state can possibly be equal to the
 original one.
 
-![](https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Hmm_temporal_bayesian_net.svg/1280px-Hmm_temporal_bayesian_net.svg.png)
+![Hidden Markov model drawn as a Bayesian network across time slices](/assets/img/posts/hmm-temporal-bayesian-net.svg)
 <span class="figcaption_hack">Figure 1: Hidden Markov Model [2]</span>
 
 **Population genetics** tries to model evolution. To do so, it commonly makes
@@ -79,8 +79,8 @@ evolutionary distance. There are two main types of evolutionary trees:
 distance-based trees and sequence-based trees. Evolutionary trees are used to
 explain distances between different species.
 
-![](https://www.researchgate.net/profile/Michael_Horn5/publication/254004984/figure/fig1/AS:340880901853184@1458283748109/A-phylogenetic-tree-showing-evolutionary-relationships-between-five-groups-of-organisms_W640.jpg) <br>
-<span class="figcaption_hack">Figure 2: Evolutionary Trees [3]</span>
+![A phylogenetic tree of living things, branching into Bacteria, Archaea and Eukarya](/assets/img/posts/phylogenetic-tree.png) <br>
+<span class="figcaption_hack">Figure 2: Evolutionary Trees [3] (public domain)</span>
 
 **Gene regulation networks** are formed thanks to the interaction of different
 proteins in an organism. The different proteins control’s each other and
@@ -122,12 +122,11 @@ provided by UCSC Xena, University of California Santa Cruz.
 [https://en.wikipedia.org/wiki/Hidden_Markov_model](https://en.wikipedia.org/wiki/Hidden_Markov_model)
 ,May 2019.
 
-[3] Of BATs and APEs: An interactive tabletop game for natural history museums.
-Michael S. Horn et al. Accessed at:
-[https://www.researchgate.net/publication/254004984_Of_BATs_and_APEs_An_interactive
-_tabletop_game_for_natural_history_
-museums/figures?lo=1](https://www.researchgate.net/publication/254004984_Of_BATs_and_APEs_An_interactive_tabletop_game_for_natural_history_museums/figures?lo=1),
-May 2019.
+[3] Phylogenetic tree of living things, based on RNA data and proposed by Carl
+Woese. NASA Astrobiology Institute; vector version by Eric Gaba. Wikimedia
+Commons, public domain. Accessed at:
+[https://commons.wikimedia.org/wiki/File:Phylogenetic_tree.svg](https://commons.wikimedia.org/wiki/File:Phylogenetic_tree.svg)
+, December 2026.
 
 [4] Chemistry LibreTexts. 4.1: Chemical Reaction Equations. Accessed at:
 [https://chem.libretexts.org/Courses/Bellarmine_University/BU%3A_Chem_103_(Christianson)/

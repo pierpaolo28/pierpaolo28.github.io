@@ -4,7 +4,7 @@ permalink: blog/blog7/
 categories: [Machine Learning, Deployment]
 ---
 
-![](https://cdn-images-1.medium.com/max/2000/1*lfsNq-qhWwOo-bzqwh7Igw.jpeg) <br>
+![](/assets/img/medium/1-lfsNq-qhWwOo-bzqwh7Igw.jpeg) <br>
 <span class="figcaption_hack">(Source =
 [https://image.slidesharecdn.com/slides-170512093121/95/deploying-machine-learning-models-to-production-8-638.jpg?cb=1507239367](https://image.slidesharecdn.com/slides-170512093121/95/deploying-machine-learning-models-to-production-8-638.jpg?cb=1507239367))</span>
 
@@ -34,7 +34,7 @@ Android devices.
 
 ## Flask
 
-![](https://cdn-images-1.medium.com/max/2000/1*0OD66Df9V6iylNEa3DgpeQ.png) <br>
+![](/assets/img/medium/1-0OD66Df9V6iylNEa3DgpeQ.png) <br>
 <span class="figcaption_hack">(Source =
 [https://kenya-tech.com/wp-content/uploads/2019/01/flask-python.png](https://kenya-tech.com/wp-content/uploads/2019/01/flask-python.png))</span>
 
@@ -89,7 +89,7 @@ local server. If we want instead to make our model available on the Web, we can
 deploy our Flask App to an online platform such as Heroku.
 
 ## Heroku
-![Heroku logo](https://upload.wikimedia.org/wikipedia/commons/e/ec/Heroku_logo.svg){: .narrow} <br>
+![Heroku logo](/assets/img/posts/heroku-logo.svg){: .narrow} <br>
 <span class="figcaption_hack">(Source =
 [https://commons.wikimedia.org/wiki/File:Heroku_logo.svg](https://commons.wikimedia.org/wiki/File:Heroku_logo.svg))</span>
 
