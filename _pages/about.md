@@ -15,6 +15,7 @@ redirect_from:
 
 <figure class="about-reel">
   <video data-reel muted loop playsinline preload="none" poster="{{ '/assets/img/about/timeline-poster.jpg' | relative_url }}" aria-label="Photo montage of events and milestones">
+    <source src="{{ '/assets/img/about/timeline-720.mp4' | relative_url }}" type="video/mp4" media="(max-width: 40rem)">
     <source src="{{ '/assets/img/about/timeline.mp4' | relative_url }}" type="video/mp4">
   </video>
   <button class="about-reel__toggle js-only" type="button" data-reel-toggle aria-pressed="false">Play</button>
