@@ -12,6 +12,15 @@
 }
 .story__steps { position: relative; z-index: 1; }
 
+// Phones and tablets: the pinned chart follows the header as it slides away
+// and back, so no strip of scrolling text shows above the chart. The header
+// is opaque here because the story text scrolls up behind it.
+@media (max-width: 63.99rem) {
+  .story__stage { transition: top var(--t-med) var(--ease), background-color var(--t-slow) var(--ease); }
+  :root:has(.site-header[data-hidden="true"]):not(:has(.site-header :focus-visible)) .story__stage { top: 0; }
+  :root:has(.story__stage) .site-header::before { background: var(--bg); }
+}
+
 .chart {
   position: absolute;
   inset: var(--sp-4) var(--gutter) var(--sp-3);
@@ -185,8 +194,12 @@
   dt { color: var(--fg-3); letter-spacing: 0.04em; text-transform: uppercase; }
   dd { margin: 0; color: var(--fg); }
 }
-@media (max-width: 34.99rem) {
-  .chart__stat-row div:last-child { display: none; }
+// Narrow phones: the plot is too short for the extra row; busiest year shows
+// in the squares and stars are in the cover's facts.
+// Short screens (phones in landscape) get the same compact version.
+@media (max-width: 34.99rem), (max-width: 63.99rem) and (max-height: 32rem) {
+  .chart__stat-row { display: none; }
+  .chart__stat-num { font-size: 2.4rem; }
 }
 
 // Steps -------------------------------------------------------------------
