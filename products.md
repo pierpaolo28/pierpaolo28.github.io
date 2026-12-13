@@ -21,7 +21,7 @@ If you are interested in developing a product with me, feel free to explore the 
   <div class="block__aside"></div>
   <ol class="product-index">
     <li><a href="#agents-cli-in-agent-platform-google">Agents CLI in Agent Platform (Google)</a></li>
-    <li><a href="#google-adk-recipes-google">Google ADK Recipes (Google)</a></li>
+    <li><a href="#google-adk-recipes-google">ADK Recipes (Google)</a></li>
     <li><a href="#google-adk-dev-skills">Google ADK Dev Skills</a></li>
     <li><a href="#awesome-forward-deployment-engineering-fde">Awesome Forward Deployment Engineering (FDE)</a></li>
     <li><a href="#linkaout">Linkaout</a></li>
@@ -73,7 +73,7 @@ You can find the project repository at [GitHub - google/agents-cli](https://gith
 </section>
 
 <section class="block block__grid" id="google-adk-recipes-google" aria-labelledby="google-adk-recipes-google-h">
-  <div class="block__aside"><p class="label">02</p><h2 class="block__title" id="google-adk-recipes-google-h">Google ADK Recipes (Google)</h2></div>
+  <div class="block__aside"><p class="label">02</p><h2 class="block__title" id="google-adk-recipes-google-h">ADK Recipes (Google)</h2></div>
   <div class="prose" markdown="1">
 
 Product Manager for [google/adk-recipes](https://github.com/google/adk-recipes), an open-source repository that serves as the single source of truth for building and shipping production AI agents with the Agent Development Kit (ADK).
