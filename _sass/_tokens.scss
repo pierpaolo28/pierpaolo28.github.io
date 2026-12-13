@@ -24,6 +24,10 @@
   --c-cat-genai: var(--c-accent);
   --c-cat-other: #8a8478;
   --c-code:      #4f7a43;
+  // Home page map: where each place sits in the story
+  --c-place-home:  var(--c-cat-ds);
+  --c-place-study: var(--c-cat-ml);
+  --c-place-work:  var(--c-accent);
 
   // Semantic palette — default ("paper")
   --bg:      var(--c-paper);

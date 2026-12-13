@@ -7,6 +7,15 @@ const el = (name, attrs = {}) => {
   for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
   return node;
 };
+const RAD = Math.PI / 180;
+const mercY = (lat) => Math.log(Math.tan(Math.PI / 4 + (lat * RAD) / 2)) / RAD;
+const MAP_STATES = new Set(['europe', 'world']);
+// What each map step frames (lon/lat); the land layers extend beyond these so
+// the plot is always filled.
+const MAP_VIEWS = {
+  europe: { lon: [-7, 21], lat: [37.5, 54.5], layer: 'europe' },
+  world: { lon: [-92, 122], lat: [-6, 58], layer: 'world' },
+};
 const fmtDate = (iso) =>
   new Date(iso + 'T12:00:00').toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
 
@@ -33,7 +42,35 @@ export function initChart(story) {
   const axisCode = el('g', { class: 'axis axis--code' });
   const code = el('g', { class: 'code' });
   const dots = el('g', { class: 'dots' });
-  svg.append(axisTime, axisYears, axisTips, axisCode, code, dots);
+  // Places: dotted land + route (scaled together as one view), with pins in
+  // screen space on top so they keep their size while the map zooms.
+  // The plot edges fade out (two luminance masks, one per axis) rather than
+  // cutting the land off.
+  const map = el('g', { class: 'map' });
+  const defs = el('defs');
+  const fadeRects = [];
+  ['x', 'y'].forEach((axis) => {
+    const grad = el('linearGradient', { id: `chart-fade-${axis}-g`, x1: 0, y1: 0, x2: axis === 'x' ? 1 : 0, y2: axis === 'y' ? 1 : 0 });
+    [[0, 0], [0.07, 1], [0.93, 1], [1, 0]].forEach(([o, v]) =>
+      grad.append(el('stop', { offset: o, 'stop-color': v ? '#fff' : '#000' }))
+    );
+    const mask = el('mask', { id: `chart-fade-${axis}`, maskUnits: 'userSpaceOnUse', maskContentUnits: 'userSpaceOnUse' });
+    const rect = el('rect', { fill: `url(#chart-fade-${axis}-g)` });
+    mask.append(rect);
+    fadeRects.push(mask, rect);
+    defs.append(grad, mask);
+  });
+  const mapView = el('g', { class: 'map__view' });
+  const land = { world: el('path', { class: 'land land--world' }), europe: el('path', { class: 'land land--europe' }) };
+  const routes = el('g', { class: 'routes' });
+  mapView.append(land.world, land.europe, routes);
+  const mapFadeX = el('g', { mask: 'url(#chart-fade-x)' });
+  const mapFadeY = el('g', { mask: 'url(#chart-fade-y)' });
+  mapFadeY.append(mapView);
+  mapFadeX.append(mapFadeY);
+  map.append(defs, mapFadeX);
+  const pinsG = el('g', { class: 'pins' });
+  svg.append(map, axisTime, axisYears, axisTips, axisCode, code, dots, pinsG);
   let squares = []; // [{ el, year, x, y, base }]
   let unit = 1;
 
@@ -46,6 +83,86 @@ export function initChart(story) {
 
   let W = 0, H = 0, R = 4;
   const pos = {};
+
+  // Places data (from _data/places.yml) and the route between them.
+  const placesEl = story.querySelector('[data-chart-places]');
+  const places = placesEl ? JSON.parse(placesEl.textContent) : null;
+  const placeById = new Map();
+  const moves = [];
+  if (places) {
+    places.places.forEach((p) => {
+      const g = el('g', { class: 'pin', 'data-role': p.role });
+      g.append(
+        el('circle', { class: 'pin__hit', r: 14 }),
+        el('circle', { class: 'pin__ring', r: 5 }),
+        el('circle', { class: 'pin__dot', r: 4.5 })
+      );
+      const labelEl = el('text', { class: 'pin__label' });
+      labelEl.textContent = p.city;
+      g.append(labelEl);
+      g.dataset.id = p.id;
+      pinsG.append(g);
+      placeById.set(p.id, { ...p, el: g, labelEl, mx: p.lon, my: -mercY(p.lat), views: new Set(), at: {} });
+    });
+    // Order of appearance per view: the first place at once, each later one
+    // when the line reaching it has been drawn.
+    const STEP_MS = 520;
+    const t = { europe: 0, world: 0 };
+    const first = placeById.get(places.moves[0]?.from);
+    if (first) first.at.europe = 0;
+    places.moves.forEach((m) => {
+      const a = placeById.get(m.from), b = placeById.get(m.to);
+      if (!a || !b) return;
+      const view = m.view === 'europe' ? 'europe' : 'world';
+      const path = el('path', { class: `route${m.kind === 'visit' ? ' route--visit' : ''}`, pathLength: 1 });
+      routes.append(path);
+      // Each view shows its own moves plus those of the views before it.
+      const delay = t[view];
+      t[view] += STEP_MS;
+      moves.push({ a, b, view, el: path, delay });
+      [a, b].forEach((p) => {
+        p.views.add(view);
+        if (view === 'europe') p.views.add('world');
+      });
+      if (b.at[view] === undefined) b.at[view] = delay + STEP_MS * 0.8;
+      if (a.at[view] === undefined) a.at[view] = delay;
+    });
+    placeById.get(places.moves[places.moves.length - 1]?.to)?.el.classList.add('is-now');
+    // Route curve: a quadratic arc bowing north, in map units.
+    moves.forEach((m) => {
+      const { mx: x1, my: y1 } = m.a, { mx: x2, my: y2 } = m.b;
+      const dx = x2 - x1, dy = y2 - y1;
+      const len = Math.hypot(dx, dy) || 1;
+      let nx = dy / len, ny = -dx / len;
+      if (ny > 0) { nx = -nx; ny = -ny; }
+      const k = len * 0.22;
+      const cx = (x1 + x2) / 2 + nx * k, cy = (y1 + y2) / 2 + ny * k;
+      m.el.setAttribute('d', `M${x1.toFixed(3)} ${y1.toFixed(3)}Q${cx.toFixed(3)} ${cy.toFixed(3)} ${x2.toFixed(3)} ${y2.toFixed(3)}`);
+    });
+
+    // Land dots: a small bitmap per layer, decoded into one path of
+    // zero-length round-capped segments (one per land cell).
+    fetch(new URL(`../data/land.json${new URL(import.meta.url).search}`, import.meta.url))
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((data) => {
+        for (const [name, L] of Object.entries(data.layers)) {
+          if (!land[name]) continue;
+          const bits = Uint8Array.from(atob(L.bits), (c) => c.charCodeAt(0));
+          const parts = [];
+          for (let k = 0; k < L.cols * L.rows; k++) {
+            if (!(bits[k >> 3] & (0x80 >> (k & 7)))) continue;
+            const x = L.x0 + ((k % L.cols) + 0.5) * L.cell;
+            const y = (Math.floor(k / L.cols) + 0.5) * L.cell - L.y0;
+            parts.push(`M${x.toFixed(2)} ${y.toFixed(2)}h0`);
+          }
+          land[name].setAttribute('d', parts.join(''));
+          land[name].style.strokeWidth = `${(L.cell * (name === 'europe' ? 0.36 : 0.46)).toFixed(3)}px`;
+        }
+        map.classList.add('is-loaded');
+      })
+      .catch(() => {}); // pins and routes still tell the story without land
+  }
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
   function stripLayout() {
     const padX = 8;
@@ -194,6 +311,47 @@ export function initChart(story) {
     pos.stripR = R;
     pos.cols = cols;
     pos.colsR = rCols;
+    if (places) measureMap();
+  }
+
+  // Fit each map view into the plot; the world view (which shows the places
+  // headline) keeps clear of it.
+  const placesStat = story.querySelector('.chart__stat--places');
+  function measureMap() {
+    for (let i = 0; i < fadeRects.length; i += 2) {
+      const rect = fadeRects[i + 1];
+      rect.setAttribute('width', W);
+      rect.setAttribute('height', H);
+    }
+    const pad = 10;
+    const full = { x: pad, y: pad, w: W - 2 * pad, h: H - 2 * pad };
+    // The world view sits below the headline, or beside it when that leaves
+    // more room (short, wide plots such as phones in landscape).
+    const worldAreas = [full];
+    if (placesStat) {
+      const bottom = placesStat.offsetTop + placesStat.offsetHeight + 12;
+      const left = placesStat.offsetLeft - 16;
+      worldAreas.splice(0, 1,
+        { x: pad, y: bottom, w: W - 2 * pad, h: H - bottom - pad },
+        { x: pad, y: pad, w: left - pad, h: H - 2 * pad });
+    }
+    const fit = (v, area) => {
+      const x0 = v.lon[0], x1 = v.lon[1];
+      const y0 = -mercY(v.lat[1]), y1 = -mercY(v.lat[0]);
+      return Math.min(area.w / (x1 - x0), area.h / (y1 - y0));
+    };
+    pos.map = {};
+    for (const [name, v] of Object.entries(MAP_VIEWS)) {
+      const area = name === 'world'
+        ? worldAreas.filter((a) => a.w > 40 && a.h > 40).sort((a, b) => fit(v, b) - fit(v, a))[0] || full
+        : full;
+      const x0 = v.lon[0], x1 = v.lon[1];
+      const y0 = -mercY(v.lat[1]), y1 = -mercY(v.lat[0]);
+      const s = fit(v, area);
+      const tx = area.x + (area.w - (x1 - x0) * s) / 2 - x0 * s;
+      const ty = area.y + (area.h - (y1 - y0) * s) / 2 - y0 * s;
+      pos.map[name] = { s, tx, ty };
+    }
   }
 
   let state = 'intro';
@@ -214,6 +372,47 @@ export function initChart(story) {
     squares.forEach((sq) => {
       sq.el.style.setProperty('--delay', animate && showCode ? `${sq.delay}ms` : '0ms');
       sq.el.style.transform = `translate(${sq.x.toFixed(1)}px, ${(showCode ? sq.y : sq.base).toFixed(1)}px)`;
+    });
+    if (places) applyMap(animate);
+  }
+
+  // The map holds the Europe framing until the world step, so entering the
+  // places from above starts close in, and leaving the world zooms back.
+  let mapViewName = 'europe';
+  function applyMap(animate) {
+    const onMap = MAP_STATES.has(state);
+    const prevView = mapViewName;
+    if (onMap) mapViewName = state;
+    const view = pos.map[mapViewName];
+    const zooming = animate && onMap && prevView !== mapViewName;
+    const zoomWait = zooming && mapViewName === 'world' ? 800 : 0; // routes wait for the zoom out
+    const delayOf = (ms) => (animate && !reduceMotion.matches ? `${Math.round(ms)}ms` : '0ms');
+    mapView.style.transform = `translate(${view.tx.toFixed(2)}px, ${view.ty.toFixed(2)}px) scale(${view.s.toFixed(4)})`;
+    routes.style.strokeWidth = `${(1.5 / view.s).toFixed(4)}px`;
+    map.dataset.view = mapViewName;
+    moves.forEach((m) => {
+      const shown = onMap && (m.view === state || (m.view === 'europe' && state === 'world'));
+      const isNew = shown && m.view === state;
+      m.el.classList.toggle('is-shown', shown);
+      m.el.style.setProperty('--delay', isNew ? delayOf(zoomWait + m.delay) : '0ms');
+    });
+    placeById.forEach((p) => {
+      const x = view.tx + p.mx * view.s;
+      const y = view.ty + p.my * view.s;
+      p.el.style.transform = `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px)`;
+      const shown = onMap && p.views.has(mapViewName);
+      p.el.classList.toggle('is-shown', shown);
+      p.el.style.setProperty('--delay', shown ? delayOf(zoomWait + (p.at[mapViewName] || 0)) : '0ms');
+      const side = p.label?.[mapViewName];
+      p.el.dataset.label = side || 'none';
+      if (side) {
+        const off = 9;
+        const [lx, ly, anchor] =
+          side === 'left' ? [-off, 4, 'end'] : side === 'right' ? [off, 4, 'start'] : side === 'above' ? [0, -off - 2, 'middle'] : [0, off + 10, 'middle'];
+        p.labelEl.setAttribute('x', lx);
+        p.labelEl.setAttribute('y', ly);
+        p.labelEl.setAttribute('text-anchor', anchor);
+      }
     });
   }
 
@@ -283,12 +482,30 @@ export function initChart(story) {
     code.querySelectorAll('.is-active').forEach((n) => n.classList.remove('is-active'));
     col.forEach((n) => n.classList.add('is-active'));
   }
+  function showPlaceTip(pin) {
+    const p = placeById.get(pin.dataset.id);
+    if (!p || !MAP_STATES.has(state) || !pin.classList.contains('is-shown')) return;
+    const b = document.createElement('b');
+    b.textContent = `${p.city}${p.country && p.country !== p.city ? `, ${p.country}` : ''}`;
+    tip.replaceChildren(b, document.createTextNode(p.note || ''));
+    const box = pin.querySelector('.pin__dot').getBoundingClientRect();
+    const pr = plot.getBoundingClientRect();
+    tip.style.left = `${Math.min(Math.max(box.left + box.width / 2 - pr.left, 100), pr.width - 100)}px`;
+    tip.style.top = `${box.top - pr.top}px`;
+    tip.hidden = false;
+    pinsG.querySelector('.is-active')?.classList.remove('is-active');
+    pin.classList.add('is-active');
+  }
   svg.addEventListener('pointerover', (e) => {
-    if (e.target.matches('.dot')) showTip(e.target);
+    const pin = e.target.closest('.pin');
+    if (pin) showPlaceTip(pin);
+    else if (e.target.matches('.dot')) showTip(e.target);
     else if (e.target.matches('.sq')) showCodeTip(e.target);
   });
   svg.addEventListener('pointerleave', hideTip);
   svg.addEventListener('click', (e) => {
+    const pin = e.target.closest('.pin');
+    if (pin) { showPlaceTip(pin); return; }
     const sq = e.target.closest('.sq');
     if (sq && state === 'code') { if (e.pointerType === 'touch') showCodeTip(sq); else if (gh) window.open(gh.url, '_blank', 'noopener'); return; }
     const c = e.target.closest('.dot');

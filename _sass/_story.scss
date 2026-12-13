@@ -62,6 +62,15 @@
 .chart__key--code i { border-radius: 1px; }
 [data-state="code"] .chart__key--code { display: inline-flex; }
 [data-state="code"] .chart__key:not(.chart__key--code) { opacity: 0.4; }
+.chart__key--place { display: none; }
+.chart__key[data-key="grew-up"] { --key: var(--c-place-home); }
+.chart__key[data-key="studied"] { --key: var(--c-place-study); }
+.chart__key[data-key="worked"] { --key: var(--c-place-work); }
+[data-state="europe"], [data-state="world"] {
+  .chart__legend { opacity: 1; }
+  .chart__key { display: none; }
+  .chart__key--place { display: inline-flex; }
+}
 
 // Dots: positioned with transforms so moves can be transitioned.
 .is-measuring .dot, .is-measuring .sq, .is-measuring .axis * { transition: none !important; }
@@ -98,6 +107,8 @@
 .story[data-state="tips"] .dot--tip { opacity: 1; pointer-events: auto; }
 [data-state="tips"] .dot:not(.dot--tip) { opacity: 0.35; }
 [data-state="code"] .dot { opacity: 0.3; pointer-events: none; }
+.story[data-state="europe"] .dot,
+.story[data-state="world"] .dot { opacity: 0 !important; pointer-events: none; transition-delay: 0ms; }
 
 // GitHub contributions: unit squares that grow down from the year axis.
 .sq {
@@ -112,6 +123,81 @@
 }
 [data-state="code"] .sq { opacity: 1; pointer-events: auto; }
 [data-state="code"] .code:has(.is-active) .sq:not(.is-active) { opacity: 0.35; }
+
+// Places: a dotted map that zooms from Europe out to the world. The view
+// group and the pins move with the same duration and easing, so the pins stay
+// pinned to the land while it zooms.
+.map { opacity: 0; transition: opacity var(--t-med) var(--ease); pointer-events: none; }
+[data-state="europe"] .map, [data-state="world"] .map { opacity: 1; }
+.map__view { transform-box: view-box; transform-origin: 0 0; transition: transform var(--t-slow) var(--ease-in-out); }
+.land {
+  fill: none;
+  stroke: var(--fg-3);
+  stroke-linecap: round;
+  opacity: 0;
+  transition: opacity var(--t-slow) var(--ease);
+}
+.map[data-view="world"] .land--world,
+.map[data-view="europe"] .land--europe { opacity: 0.42; }
+.route {
+  fill: none;
+  stroke: var(--fg-2);
+  stroke-linecap: round;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.7s var(--ease-in-out) var(--delay, 0ms);
+}
+.routes { transition: stroke-width var(--t-slow) var(--ease-in-out); }
+.route.is-shown { stroke-dashoffset: 0; }
+// Time away while still based in the same city: dashed and faded in.
+.route--visit {
+  stroke-dasharray: 0.012 0.014;
+  stroke-dashoffset: 0;
+  opacity: 0;
+  transition: opacity 0.7s var(--ease) var(--delay, 0ms);
+}
+.route--visit.is-shown { opacity: 1; }
+.is-measuring .map__view, .is-measuring .routes, .is-measuring .route, .is-measuring .pin, .is-measuring .pin * { transition: none !important; }
+
+.pin { transition: transform var(--t-slow) var(--ease-in-out); pointer-events: none; }
+.pin[data-role="grew-up"] { --pin: var(--c-place-home); }
+.pin[data-role="studied"] { --pin: var(--c-place-study); }
+.pin[data-role="worked"] { --pin: var(--c-place-work); }
+.pin__hit { fill: transparent; }
+.pin__dot, .pin__ring, .pin__label {
+  opacity: 0;
+  transform: scale(0.2);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity var(--t-med) var(--ease), transform var(--t-med) var(--ease);
+  transition-delay: var(--delay, 0ms);
+}
+.pin__label { transform: translateY(3px); }
+.pin__dot { fill: var(--pin); stroke: var(--bg); stroke-width: 1.5; }
+.pin__ring { fill: none; stroke: var(--pin); stroke-width: 1.5; }
+.pin__label {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  fill: var(--fg);
+  stroke: var(--bg);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+.pin[data-label="none"] .pin__label { display: none; }
+.pin.is-shown { pointer-events: auto; cursor: pointer; }
+.pin.is-shown .pin__dot, .pin.is-shown .pin__label { opacity: 1; transform: none; }
+.pin.is-active .pin__dot { stroke: var(--fg); stroke-width: 2; }
+// The last stop on the route gets a slow pulse while the world view is shown.
+@media (prefers-reduced-motion: no-preference) {
+  [data-state="world"] .pin.is-now.is-shown .pin__ring { animation: pin-pulse 2.4s var(--ease) 1.6s infinite; }
+}
+@keyframes pin-pulse {
+  0% { opacity: 0.8; transform: scale(1); }
+  100% { opacity: 0; transform: scale(3.2); }
+}
 
 .axis text {
   font-family: var(--mono);
@@ -162,7 +248,8 @@
   transform: translateY(8px);
   transition: opacity var(--t-med) var(--ease), transform var(--t-slow) var(--ease-in-out);
 }
-[data-state="code"] .chart__stat { opacity: 1; transform: none; transition-delay: 200ms; }
+[data-state="code"] .chart__stat--code,
+[data-state="world"] .chart__stat--places { opacity: 1; transform: none; transition-delay: 200ms; }
 .chart__stat p { margin: 0; }
 .chart__stat-num {
   font-family: var(--serif);
@@ -171,6 +258,16 @@
   letter-spacing: -0.02em;
   font-variant-numeric: tabular-nums lining-nums;
   color: var(--c-code);
+}
+.chart__stat--places .chart__stat-num { color: var(--fg); }
+// The land runs on behind the places headline; a soft wash keeps it legible.
+.chart__stat--places { isolation: isolate; }
+.chart__stat--places::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -1.5rem -1rem -1rem -2.5rem;
+  background: radial-gradient(closest-side, var(--bg) 70%, transparent);
 }
 .chart__stat-cap {
   margin-top: var(--sp-2) !important;
@@ -229,6 +326,9 @@
 .hl--genai { --hl: var(--c-cat-genai); }
 .hl--code { --hl: var(--c-code); }
 .hl--tip { --hl: var(--fg-2); border-bottom-style: dotted; }
+.hl--grew-up { --hl: var(--c-place-home); }
+.hl--studied { --hl: var(--c-place-study); }
+.hl--worked { --hl: var(--c-place-work); }
 
 .story__cover {
   padding: var(--sp-8) var(--gutter) var(--sp-7);

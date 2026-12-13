@@ -185,6 +185,13 @@ The essay and tip counts update by themselves. The GitHub figures come from
 `_data/github.json`, which the deploy workflow refreshes before every build and once a
 week. To refresh it by hand: `npm run github-stats`.
 
+The last two steps of the scroller map the places lived, studied and worked in. Cities,
+roles and the route between them are in `_data/places.yml` (the comments at the top
+explain each field); the counts in the text follow from it. The dotted land is
+`assets/data/land.json`, built once from Natural Earth's public-domain land shapes by
+`script/land-dots.mjs` (its header has the two commands). It only needs rebuilding if
+the map's coverage changes.
+
 </details>
 
 <details>
@@ -228,7 +235,9 @@ assets/js/                site behaviour, home chart, cookie consent
 assets/img/               images, share cards (og/), icons, badges
 _plugins/editorial.rb     the build plugin described above
 script/                   helper scripts behind the npm commands
-_data/                    generated data: image sizes, share cards, GitHub stats
+_data/                    places on the home map, plus generated data: image sizes,
+                          share cards, GitHub stats
+assets/data/land.json     the dotted land behind the home map
 docker/                   the image behind `docker compose up`
 .github/workflows/        build and deploy to GitHub Pages
 ```
