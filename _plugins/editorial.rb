@@ -47,8 +47,13 @@ module Editorial
     m ? "https://miro.medium.com/v2/resize:fit:#{width}/#{m[2]}" : src
   end
 
+  # Storyblok-hosted images requested at quality(100) are several times heavier
+  # than quality(80) with no visible difference at article sizes.
+  STORYBLOK_Q100 = %r{\A(https://a\.storyblok\.com/.+filters:[^ ]*?)quality\(100\)}.freeze
+
   def medium_resize(src)
-    m = src.to_s.match(MEDIUM_LEGACY)
+    src = src.to_s.sub(STORYBLOK_Q100, '\\1quality(80)')
+    m = src.match(MEDIUM_LEGACY)
     m ? medium_url(src, [m[1].to_i, MEDIUM_MAX].min) : src
   end
 
