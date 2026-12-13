@@ -14230,25 +14230,6 @@ Cell toolbars are only shown when the ctb_global_show class is also set.
   </div>
 </div>
 
-<!-- Adding comments section -->
-<div id="disqus_thread"></div>
-<script>
-  (function () {
-	// DON'T EDIT BELOW THIS LINE
-	var d = document,
-	  s = d.createElement("script");
-	s.src = "https://pier-paolo-website.disqus.com/embed.js";
-	s.setAttribute("data-timestamp", +new Date());
-	(d.head || d.body).appendChild(s);
-  })();
-</script>
-<noscript
-  >Please enable JavaScript to view the
-  <a href="https://disqus.com/?ref_noscript"
-	>comments powered by Disqus.</a
-  ></noscript
->
-
 <footer id="main-footer">
   Copyright &copy; 2020
 </footer>
