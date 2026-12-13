@@ -78,21 +78,23 @@ That's all the front matter you need. The first image becomes the cover and the 
 line becomes the subtitle. The share preview text is taken from the opening paragraph.
 Add `math: true` if the essay uses LaTeX.
 
-### Then, before you push
+### Then push
 
-If the new content has images, or you added or renamed a page, refresh the generated
-assets once:
+That's it. On every push the build also measures new images, renders a share preview
+(LinkedIn, X, WhatsApp, Slack…) for any page that lacks one, and checks every internal
+link. If a link points to a page or file that doesn't exist, the build stops and lists
+it, so nothing broken goes live; fix the link and push again.
+
+Optionally, to keep the build fast and see the share preview before publishing, run
+the same steps locally and commit what they update (`_data/` and `assets/img/og/`):
 
 ```bash
 npm install            # first time only: installs Playwright for the scripts below
 npm run images         # records image sizes (wide images and no layout jumps)
 bundle exec jekyll build
-npm run cards          # renders share previews for LinkedIn, X, WhatsApp, Slack…
+npm run cards          # renders share previews
+npm run links          # checks internal links
 ```
-
-Commit the files these update (`_data/` and `assets/img/og/`) along with your content.
-Skipping them is not fatal: the page still works, it just uses a plainer share image
-and a standard image width until you run them.
 
 ### Handy front-matter options
 
@@ -228,6 +230,11 @@ docker/                   the image behind `docker compose up`
 
 Push to `master` (or merge a pull request) and GitHub Actions builds and publishes the
 site, usually within two minutes. Pull requests get a build check without being published.
+Dependabot opens a pull request once a month when Jekyll, its plugins, the build actions
+or Playwright have updates; merge it once its build check is green.
+
+The site as it was before the 2026 redesign is kept under the tag `pre-redesign`, and the
+redesign's step-by-step history under `redesign-history`.
 Pages is set to deploy from **GitHub Actions** in the repository settings, and the
 `ppiconsulting.dev` domain is verified for this account.
 
