@@ -1,5 +1,6 @@
 ---
-date: 2023-08-01
+date: 2019-10-01
+pinned: true  # always listed first among projects
 title: Augmented Reality Business Card (Live)
 tags: [Artificial Intelligence, Extra]
 featured-img: ar

@@ -11,7 +11,10 @@ permalink: /work.html
 {%- assign tags = "" | split: "" -%}
 {%- for p in site.work %}{% for t in p.tags %}{% assign tags = tags | push: t %}{% endfor %}{% endfor -%}
 {%- assign tags = tags | uniq | sort_natural -%}
-{%- assign projects = site.work | sort: 'date' | reverse -%}
+{%- comment -%} Pinned projects (pinned: true) come first, then newest first. {%- endcomment -%}
+{%- assign pinned_work = site.work | where: "pinned", true -%}
+{%- assign recent_work = site.work | where_exp: "p", "p.pinned != true" | sort: 'date' | reverse -%}
+{%- assign projects = pinned_work | concat: recent_work -%}
 <div class="container" data-filter>
   <div class="page-actions">
     <div class="filters js-only" role="search">
