@@ -203,3 +203,50 @@ Presented "ADK Dev Skills" at the MLOps Community NYC Event ["Building AI Agents
   <img src="/assets/testimonials/img/MLOpsCommunityNYC.jpeg" alt="drawing" style="width:350px;"/>
   <img src="/assets/testimonials/img/MLOpsCommunityNYC2.jpeg" alt="drawing" style="width:350px;"/>
 </div>
+
+## Skills for Agents: Vertical vs Horizontal
+
+There is a difference when building skills for agents vs building skills for humans: a short video shared by [Linda Haviv](https://www.linkedin.com/feed/update/urn:li:activity:7493390859653255168/){:target="\_blank"} on vertical skills (one skill built for one specific product) and horizontal skills (a skill that travels from agent to agent), and the best practices built into Agents CLI.
+
+<iframe src="https://www.linkedin.com/embed/feed/update/urn:li:activity:7493390859653255168" height="720" width="504" frameborder="0" allowfullscreen="" title="Skills for agents: vertical vs horizontal"></iframe>
+
+## TopCoding: Generative AI @ Google
+
+Guest speaker at the [TopCoding](https://www.topcoding.io/){:target="\_blank"} community live event "Generative AI @ Google", talking about my tech journey, how I got into Google and building in GenAI today.
+
+<div class="photo-row photo-row--single">
+  <img src="/assets/testimonials/img/topcoding_genai_google.jpg" alt="TopCoding community event poster: Pier Paolo Ippolito, Generative AI @ Google, 18 September 2026">
+</div>
+
+## FDE of NY - Datadog HQ
+
+Presented about Agents CLI, the [Awesome FDE Roadmap](/products/#awesome-forward-deployment-engineering-fde) initiative and had a great discussion with Yashih W., Ron Potok and Elias Posen about how the role of an FDE is shifting in an AI Native Engineering world, at the FDE of NY meetup at Datadog HQ.
+
+<div class="photo-row">
+  <img src="/assets/testimonials/img/fde_ny_datadog_talk.jpg" alt="Pier Paolo Ippolito presenting at the FDE of NY meetup at Datadog HQ">
+  <img src="/assets/testimonials/img/fde_ny_datadog_panel.jpg" alt="Panel discussion at the FDE of NY meetup">
+  <img src="/assets/testimonials/img/fde_ny_datadog_group.jpg" alt="Speakers and organisers of the FDE of NY meetup">
+</div>
+
+### AI Agents from Prototype to Production
+
+<a class="yt-facade" href="https://www.youtube.com/watch?v=s89yER2PYAM" data-yt="s89yER2PYAM" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/s89yER2PYAM/hqdefault.jpg" alt="AI Agents from Prototype to Production — YouTube video" loading="lazy" decoding="async" width="480" height="360"><span class="yt-facade__play">Play video</span></a>
+
+### The FDE Operating Model (Panel)
+
+<a class="yt-facade" href="https://www.youtube.com/watch?v=a0IVSuvEwjk" data-yt="a0IVSuvEwjk" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/a0IVSuvEwjk/hqdefault.jpg" alt="The FDE Operating Model, Forward Deployed Engineering panel — YouTube video" loading="lazy" decoding="async" width="480" height="360"><span class="yt-facade__play">Play video</span></a>
+
+## GLG Frontier x AI Circle - New York
+
+Panel moderated by Grady Gardner with Koustuv Dasgupta, Tom L. and Dr. Craig Wilen on how to build and deploy a model you can trust in high-stakes situations: where AI is delivering results, how institutions are bringing models into real workflows, and how access can constrain progress more than intelligence. [Event recap](https://www.linkedin.com/feed/update/urn:li:activity:7535117940887818240/){:target="\_blank"}.
+
+<div class="photo-row">
+  <img src="/assets/testimonials/img/glg_ai_circle_panel.jpg" alt="Panelists speaking at GLG Frontier x AI Circle in New York">
+  <img src="/assets/testimonials/img/glg_ai_circle_stage.jpg" alt="GLG Frontier x AI Circle panel in New York">
+</div>
+
+## Advent of Agents 2026: Day 6
+
+[Fix Silent Agent Bugs and Cut Token Spend with Agents CLI](https://adventofagents.com/2026/12/06){:target="\_blank"}, the Day 6 session of Advent of Agents.
+
+<a class="yt-facade" href="https://www.youtube.com/watch?v=UcbsdDFKfgQ" data-yt="UcbsdDFKfgQ" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/UcbsdDFKfgQ/hqdefault.jpg" alt="Fix Silent Agent Bugs and Cut Token Spend with Agents CLI — YouTube video" loading="lazy" decoding="async" width="480" height="360"><span class="yt-facade__play">Play video</span></a>

@@ -210,6 +210,9 @@ a.card:hover h3 { color: var(--accent); }
 .yt-facade { position: relative; display: block; aspect-ratio: 16 / 9; background: #000; overflow: hidden; text-decoration: none; margin-block: var(--sp-5); }
 .yt-facade img { width: 100%; height: 100%; object-fit: cover; margin: 0 !important; opacity: .9; transition: opacity var(--t-med) var(--ease); }
 .yt-facade:hover img { opacity: 1; }
+// Inside articles the plugin's figure rules would size the thumbnail to its
+// own width (leaving black bars); keep it filling the 16:9 frame.
+.prose .yt-facade img, .prose .fig .yt-facade img { width: 100%; max-width: none; height: 100%; }
 .yt-facade__play { position: absolute; left: var(--sp-4); bottom: var(--sp-4); padding: .55rem .9rem; background: var(--accent); color: var(--on-accent); font-family: var(--mono); font-size: var(--step--2); letter-spacing: var(--tracking-label); text-transform: uppercase; }
 .yt-facade iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .contact-grid .block__title { margin-bottom: var(--sp-5); }
