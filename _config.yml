@@ -130,6 +130,7 @@ plugins:
 
 exclude:
   - README.md
+  - CONTRIBUTING.md
   - LICENSE.md
   - Gemfile
   - Gemfile.lock

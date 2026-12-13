@@ -14,6 +14,25 @@ def get_meta_property(content, prop):
         return (match.group(1) or match.group(2)).decode('utf-8')
     return None
 
+def save_image(image_url, title, headers):
+    """Downloads the post image to assets/img/thoughts/ and returns its site path."""
+    slug = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")[:60] or "thought"
+    try:
+        req = urllib.request.Request(image_url, headers=headers)
+        with urllib.request.urlopen(req) as response:
+            kind = response.headers.get("Content-Type", "")
+            data = response.read()
+    except Exception as e:
+        print(f"Could not download the image ({e}); the card will have no image.")
+        return ""
+    ext = {"image/png": "png", "image/webp": "webp", "image/gif": "gif"}.get(kind.split(";")[0], "jpg")
+    os.makedirs("assets/img/thoughts", exist_ok=True)
+    path = f"assets/img/thoughts/{slug}.{ext}"
+    with open(path, "wb") as f:
+        f.write(data)
+    print(f"Saved image to {path}")
+    return "/" + path
+
 def main():
     print("--- LinkedIn Post Importer ---")
     url = input("Enter LinkedIn Post URL: ").strip()
@@ -100,12 +119,17 @@ def main():
 
     date_str = datetime.datetime.now().strftime('%b %Y')
 
+    # LinkedIn image links expire after a few weeks, so keep a copy in the repo.
+    if use_image and image_url:
+        image_url = save_image(image_url, link_title, headers)
+        use_image = bool(image_url)
+
     # Template
     image_html = ""
     if use_image and image_url:
         image_html = f"""
     <div class="thought-image-container">
-      <img src="{image_url}" alt="{html.escape(link_title)}" class="thought-image" onerror="this.style.display='none'">
+      <img src="{image_url}" alt="{html.escape(link_title, quote=True)}" class="thought-image" onerror="this.style.display='none'">
     </div>"""
 
 
