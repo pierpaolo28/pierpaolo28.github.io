@@ -243,6 +243,7 @@ Panel moderated by Grady Gardner with Koustuv Dasgupta, Tom L. and Dr. Craig Wil
 <div class="photo-row">
   <img src="/assets/testimonials/img/glg_ai_circle_panel.jpg" alt="Panelists speaking at GLG Frontier x AI Circle in New York">
   <img src="/assets/testimonials/img/glg_ai_circle_stage.jpg" alt="GLG Frontier x AI Circle panel in New York">
+  <img src="/assets/testimonials/img/glg_ai_circle_speakers.jpg" alt="Three of the GLG Frontier x AI Circle panelists">
 </div>
 
 ## Advent of Agents 2026: Day 6
