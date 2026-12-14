@@ -121,6 +121,15 @@
   aspect-ratio: 16 / 9;
 }
 .prose iframe[src*="plot.ly"], .prose iframe[src*="plotly"] { height: auto; aspect-ratio: 4 / 3; min-height: 22rem; }
+.prose iframe.chart-embed {
+  width: 100%;
+  height: clamp(28rem, 64vh, 38rem);
+  border: 1px solid var(--line);
+  background: #fff;
+}
+.prose iframe.chart-embed--compact {
+  height: clamp(24rem, 54vh, 32rem);
+}
 .prose .wrapper { margin-block: 2em; }
 .prose video { width: 100%; }
 

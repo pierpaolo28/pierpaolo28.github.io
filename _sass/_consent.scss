@@ -14,9 +14,9 @@
   display: grid;
   gap: var(--sp-4) var(--sp-7);
   align-items: center;
-  max-width: 76rem;
+  width: min(100% - 2 * var(--gutter), var(--max));
   margin-inline: auto;
-  padding: var(--sp-5) var(--gutter);
+  padding-block: var(--sp-5);
   @media (min-width: 56rem) { grid-template-columns: 1fr auto; }
 }
 .consent__copy .label { margin: 0 0 var(--sp-2); }

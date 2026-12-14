@@ -196,7 +196,7 @@ so posts imported from Medium years ago look as good as new ones:
 
 Visitors in the EU (and everyone else) choose what loads. Until they do, nothing optional
 runs: no Google Analytics, no Disqus, no Crisp chat, no Buy Me a Coffee widget, no
-Spotify, X or LinkedIn embeds, and no Plotly, Datawrapper, Tableau
+Spotify, X or LinkedIn embeds, and no Datawrapper, Tableau
 or Prezi charts. Their choice is remembered for 12 months and can be changed from
 **Cookie settings** in the footer. The policy lives in `_pages/cookies.md`.
 

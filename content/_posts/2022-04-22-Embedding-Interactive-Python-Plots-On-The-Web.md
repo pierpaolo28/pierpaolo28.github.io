@@ -17,6 +17,13 @@ A guide on how to use Plotly Chart Studio and Datapane to share Python plots on 
 Introduction
 ============
 
+<aside class="note" role="note">
+<p class="note__label">Update</p>
+<div class="note__body">
+<p>Both hosted services featured in this 2022 tutorial have since been retired: <a href="https://plotly.com/chart-studio-updates/" target="_blank" rel="noopener">Plotly Chart Studio shut down on October 31, 2025</a>, and Datapane's hosted sharing platform has closed. The interactive figures below have been restored as self-hosted Plotly.js embeds on this site. To publish interactive Plotly charts today without a third-party hosting account, export a standalone HTML file with <code>fig.write_html("chart.html", include_plotlyjs="cdn")</code> and embed it via an <code>&lt;iframe&gt;</code> (see the updated <a href="/blog/tips/Plotly-Embeds/">Plotly Embeds tip</a>).</p>
+</div>
+</aside>
+
 One of the most important steps in the Data Science pipeline is Data Visualization.
 
  In fact, thanks to Data Visualization, Data Scientists can be able to quickly gather insights about the data they have available and any possible anomaly.
@@ -63,8 +70,10 @@ Using the following code snippet, we can then create a 3D scatterplot and save i
 
 Going to your Plotly Chart Studio account and your *My Files* section, you should then be able to see the graph you just created in Python. Clicking on *Share* and then on the *Embed* tab, you would then be able to see the ***iframe*** and ***HTML*** code you can use to share your interactive plot anywhere on the web (as shown in Figure 2 below).
 
-<iframe width="900" height="800" frameborder="0" scrolling="no" src="//plotly.com/~pierpaolo28/83.embed"></iframe>
-Figure 2: 3D Scatterplot Plotly Chart Studio Embed (Image by Author).
+<div class="wrapper">
+<iframe class="chart-embed" src="/assets/charts/blog70-students-3d-scatter.html" title="Students Performance in Exams 3D Scatterplot" loading="lazy"></iframe>
+</div>
+Figure 2: 3D Scatterplot Plotly Embed (restored as self-hosted Plotly.js, Image by Author).
 
 Datapane
 ========
@@ -86,15 +95,19 @@ In order to provide a demonstration of how Datapane can be used, the [Students P
 
 In order to share your newly created report, you can then just go to your Datapane account, click on *My Reports*, select the report you are interested in and click on *Share* (Figure 3).
 
-<iframe src="https://datapane.com/reports/vAqxz2k/3d-embed-ex2/embed/" width="100%" height="540px" style="border: none;">IFrame not supported</iframe>
-Figure 3: 3D Scatterplot Datapane Embed (Image by Author).
+<div class="wrapper">
+<iframe class="chart-embed" src="/assets/charts/blog70-students-3d-scatter.html" title="Students Performance in Exams 3D Scatterplot (restored from Datapane example)" loading="lazy"></iframe>
+</div>
+Figure 3: 3D Scatterplot Embed (restored as self-hosted Plotly.js after Datapane's closure, Image by Author).
 
 More complicated reports could then be created by adding more pages and visualizations (Figure 4). In the following example, a two pages report is created: one to show the first five rows of the dataset and one to show instead a 3D Scatter plot.
 
 <script src="https://gist.github.com/pierpaolo28/12db2a433e856de7501dc4d45966865e.js"></script>
 
-<iframe src="https://datapane.com/reports/wAwZRDk/3d-embed-ex3/embed/" width="100%" height="540px" style="border: none;">IFrame not supported</iframe>
-Figure 4: 2 Pages Datapane Embed (Image by Author).
+<div class="wrapper">
+<iframe class="chart-embed" src="/assets/charts/blog70-students-2page-report.html" title="Students Performance 2-Page Report (Overview table and 3D Scatterplot)" loading="lazy"></iframe>
+</div>
+Figure 4: 2-Page Interactive Report (restored as a self-hosted multi-tab embed after Datapane's closure, Image by Author).
 
 Conclusion
 ==========

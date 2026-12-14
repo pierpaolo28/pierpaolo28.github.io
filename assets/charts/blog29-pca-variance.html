@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>PCA Explained Variance Ratio</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; background: #ffffff; color: #1c1a16; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; overflow: hidden; }
+  #chart { width: 100%; height: 100vh; }
+</style>
+</head>
+<body>
+<div id="chart" role="img" aria-label="PCA Explained Variance Ratio"></div>
+<script id="chart-spec" type="application/json">{"data":[{"name":"Individual","type":"bar","x":["PC 1","PC 2","PC 3"],"y":[0.0889,0.0813,0.072]},{"name":"Cumulative","type":"scatter","x":["PC 1","PC 2","PC 3"],"y":[0.0889,0.1702,0.2422]}],"layout":{"title":{"text":"Explained variance Ratio by each principal components"},"yaxis":{"title":{"text":"Explained variance ratio in percent"}},"margin":{"l":65,"r":30,"t":60,"b":50}}}</script>
+<script src="/assets/charts/plotly-2.35.2.min.js"></script>
+<script>
+(function () {
+  var el = document.getElementById("chart");
+  var spec = JSON.parse(document.getElementById("chart-spec").textContent);
+  var layout = Object.assign({ autosize: true }, spec.layout || {});
+  delete layout.width;
+  delete layout.height;
+  var config = Object.assign({ responsive: true, displaylogo: false }, spec.config || {});
+  if (Array.isArray(spec.frames) && spec.frames.length) {
+    Plotly.newPlot(el, { data: spec.data, layout: layout, frames: spec.frames, config: config });
+  } else {
+    Plotly.newPlot(el, spec.data, layout, config);
+  }
+  if (typeof ResizeObserver !== "undefined") {
+    new ResizeObserver(function () { Plotly.Plots.resize(el); }).observe(el);
+  }
+})();
+</script>
+</body>
+</html>

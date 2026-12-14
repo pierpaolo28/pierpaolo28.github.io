@@ -62,7 +62,7 @@ There are now two possible ways in order to visualize the results from our simul
 All the code used in order to create Figure 1, is available at [this link](https://medium.com/r/?url=https%3A%2F%2Fgithub.com%2Fpierpaolo28%2FArtificial-Intelligence-Projects%2Fblob%2Fmaster%2FModelling%2Fmesa_test.ipynb) (feel free to interact with the plot below!).
 
 <div class="wrapper">
-<iframe width="900" height="800" frameborder="0" scrolling="no" src="//plotly.com/~pierpaolo28/79.embed"></iframe>
+<iframe class="chart-embed chart-embed--compact" src="/assets/charts/blog53-forest-fire-timeseries.html" title="Forest Fire Simulation Time Series" loading="lazy"></iframe>
 </div>
 Figure 1: Plotly Time Series Results
 
