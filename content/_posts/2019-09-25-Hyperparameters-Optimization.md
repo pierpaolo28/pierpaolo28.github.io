@@ -192,7 +192,7 @@ zooming in and out of the graph, changing it’s orientation and hovering over t
 single data points to get additional information about them!
 
 <div class="wrapper">
-<iframe width="900" height="800" frameborder="0" scrolling="no" src="//plot.ly/~pierpaolo28/13.embed"></iframe>
+<iframe class="chart-embed" src="/assets/charts/blog25-hyperparameters-3d.html" title="Cross-Validation Accuracy Varying Hyperparameters" loading="lazy"></iframe>
 </div>
 
 If you are interested in finding out more about how to create these animations

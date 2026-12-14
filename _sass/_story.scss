@@ -388,6 +388,8 @@
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     grid-template-rows: auto auto;
+    width: min(100% - 2 * var(--gutter), var(--max));
+    margin-inline: auto;
   }
   .story__cover { grid-column: 1; grid-row: 1; min-height: calc(100svh - var(--header-h)); }
   .story__stage {
@@ -398,12 +400,12 @@
     border: 0;
   }
   .story__steps { grid-column: 1; grid-row: 2; }
-  .chart { inset: var(--sp-7) var(--gutter) var(--sp-7) var(--sp-5); }
+  .chart { inset: var(--sp-7) 0 var(--sp-7) var(--sp-5); }
   .story__step {
     min-height: calc(100svh - var(--header-h));
-    padding: var(--sp-7) var(--sp-6) var(--sp-7) max(var(--gutter), calc((100vw - var(--max)) / 2));
+    padding: var(--sp-7) var(--sp-6) var(--sp-7) 0;
   }
-  .story__cover { padding-left: max(var(--gutter), calc((100vw - var(--max)) / 2)); justify-content: center; }
+  .story__cover { padding-left: 0; justify-content: center; }
   .story__title { max-width: 9ch; }
 }
 

@@ -1,7 +1,7 @@
 @media print {
   :root { --bg: #fff; --fg: #000; --fg-2: #111; --fg-3: #444; --line: #bbb; }
   .site-header, .site-footer, .toc-side, .toc-inline, .share, .post-nav, .post-subscribe,
-  .comments, .related, .progress, .code-copy, .skip-link, .lightbox, .story__stage, .story__cue { display: none !important; }
+  .comments, .related, .progress, .code-copy, .skip-link, .lightbox, .back-to-top, .story__stage, .story__cue { display: none !important; }
   body { font-size: 11pt; background: #fff; }
   .prose a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; color: #555; word-break: break-all; }
   .prose pre { white-space: pre-wrap; border: 1px solid #ccc; background: #f6f6f6 !important; color: #000 !important; }

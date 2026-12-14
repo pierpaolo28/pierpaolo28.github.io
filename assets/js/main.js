@@ -373,3 +373,50 @@ $$('iframe.nb-frame:not(.nb-frame--slides)').forEach((frame) => {
   figs.forEach((f) => io.observe(f));
   addEventListener('resize', update, { passive: true });
 })();
+
+// Back to top ----------------------------------------------------------------
+(() => {
+  const btn = $('[data-back-to-top]');
+  if (!btn) return;
+  btn.hidden = false;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const banner = $('[data-consent-banner]');
+  let ticking = false;
+
+  const updateOffset = () => {
+    let offset = 0;
+    if (banner && !banner.hidden) {
+      offset = Math.max(offset, Math.ceil(banner.getBoundingClientRect().height));
+    }
+    const hasCornerWidget = Boolean($('.crisp-client, #bmc-wbtn'));
+    const nearRightEdge = (innerWidth - btn.getBoundingClientRect().right) < 120;
+    if (hasCornerWidget && nearRightEdge) {
+      offset = Math.max(offset, 76);
+    }
+    btn.style.setProperty('--btt-offset', `${offset}px`);
+  };
+
+  const update = () => {
+    const show = scrollY > 400;
+    btn.dataset.visible = String(show);
+    btn.tabIndex = show ? 0 : -1;
+    btn.setAttribute('aria-hidden', String(!show));
+    updateOffset();
+    ticking = false;
+  };
+
+  btn.addEventListener('click', () => {
+    scrollTo({ top: 0, behavior: reduce.matches ? 'auto' : 'smooth' });
+  });
+
+  addEventListener('scroll', () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  addEventListener('resize', updateOffset, { passive: true });
+  document.addEventListener('ppi:consent', () => requestAnimationFrame(updateOffset));
+  if (banner && 'ResizeObserver' in window) new ResizeObserver(updateOffset).observe(banner);
+  if ('MutationObserver' in window) {
+    new MutationObserver(updateOffset).observe(document.body, { childList: true });
+  }
+  update();
+})();

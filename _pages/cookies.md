@@ -6,7 +6,6 @@ permalink: /cookies/
 description: Which cookies and third-party services this website uses, why, and how to change your choice.
 dek: Which cookies and third-party services this website uses, why, and how to change your choice.
 ---
-<div class="container container--text prose">
 
 <p class="js-only"><button type="button" class="btn" data-consent-open>Open cookie settings</button></p>
 
@@ -42,7 +41,7 @@ dek: Which cookies and third-party services this website uses, why, and how to c
     <tr><td>Buy Me a Coffee</td><td>Support widget on the contact page</td><td><a href="https://www.buymeacoffee.com/privacy-policy" rel="noopener" target="_blank">buymeacoffee.com</a></td></tr>
     <tr><td>YouTube</td><td>Videos (loaded from youtube-nocookie.com only when you press play)</td><td><a href="https://policies.google.com/privacy" rel="noopener" target="_blank">google.com</a></td></tr>
     <tr><td>Spotify, X (Twitter), LinkedIn</td><td>Embedded podcasts and posts in some articles</td><td><a href="https://www.spotify.com/legal/privacy-policy/" rel="noopener" target="_blank">Spotify</a>, <a href="https://x.com/en/privacy" rel="noopener" target="_blank">X</a>, <a href="https://www.linkedin.com/legal/privacy-policy" rel="noopener" target="_blank">LinkedIn</a></td></tr>
-    <tr><td>Plotly, Datawrapper, Tableau Public, Prezi, Datapane</td><td>Interactive charts and presentations in some articles and projects</td><td><a href="https://plotly.com/privacy/" rel="noopener" target="_blank">Plotly</a>, <a href="https://www.datawrapper.de/privacy" rel="noopener" target="_blank">Datawrapper</a>, <a href="https://www.salesforce.com/company/privacy/" rel="noopener" target="_blank">Tableau</a>, <a href="https://prezi.com/privacy-policy/" rel="noopener" target="_blank">Prezi</a>, Datapane (service closed)</td></tr>
+    <tr><td>Datawrapper, Tableau Public, Prezi</td><td>Interactive charts and presentations in some articles and projects</td><td><a href="https://www.datawrapper.de/privacy" rel="noopener" target="_blank">Datawrapper</a>, <a href="https://www.salesforce.com/company/privacy/" rel="noopener" target="_blank">Tableau</a>, <a href="https://prezi.com/privacy-policy/" rel="noopener" target="_blank">Prezi</a></td></tr>
   </tbody>
 </table>
 
@@ -51,5 +50,3 @@ dek: Which cookies and third-party services this website uses, why, and how to c
 
 <h2>Questions</h2>
 <p>For any question about this policy or your data, please <a href="{{ '/contact/' | relative_url }}">get in touch</a>.</p>
-
-</div>
