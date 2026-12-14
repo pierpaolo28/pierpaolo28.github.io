@@ -141,7 +141,7 @@ animations using
 (feel free to interact with the animation below!).
 
 <div class="wrapper">
-<iframe width="900" height="800" frameborder="0" scrolling="no" src="//plot.ly/~pierpaolo28/17.embed"></iframe>
+<iframe class="chart-embed" src="/assets/charts/blog29-pca-3d.html" title="PCA 3D Dimensionality Reduction" loading="lazy"></iframe>
 </div>
 
 While using PCA, we can also explore how much of the original data variance was
@@ -150,7 +150,7 @@ calculated the variance ratio, we can then go on creating fancy visualization
 graphs.
 
 <div class="wrapper">
-<iframe width="900" height="800" frameborder="0" scrolling="no" src="//plot.ly/~pierpaolo28/19.embed"></iframe>
+<iframe class="chart-embed chart-embed--compact" src="/assets/charts/blog29-pca-variance.html" title="PCA Explained Variance Ratio" loading="lazy"></iframe>
 </div>
 
 Running again a Random Forest Classifier using the set of 3 features constructed
@@ -217,7 +217,7 @@ accuracy results, they constructed two different 3-Dimensional space
 distribution.
 
 <div class="wrapper">
-<iframe width="900" height="800" frameborder="0" scrolling="no" src="//plot.ly/~pierpaolo28/23.embed"></iframe>
+<iframe class="chart-embed" src="/assets/charts/blog29-ica-3d.html" title="ICA 3D Dimensionality Reduction" loading="lazy"></iframe>
 </div>
 
 #### Linear Discriminant Analysis (LDA)
@@ -329,7 +329,7 @@ dimensions, test the overall accuracy and plot the results.
     weighted avg       0.75      0.53      0.38      2438
 
 <div class="wrapper">
-<iframe width="900" height="800" frameborder="0" scrolling="no" src="//plot.ly/~pierpaolo28/25.embed"></iframe>
+<iframe class="chart-embed" src="/assets/charts/blog29-lle-3d.html" title="LLE 3D Dimensionality Reduction" loading="lazy"></iframe>
 </div>
 
 #### t-distributed Stochastic Neighbor Embedding (t-SNE)
@@ -377,7 +377,7 @@ our data has been nicely separated even though being transformed in a reduced
 space.
 
 <div class="wrapper">
-<iframe width="900" height="800" frameborder="0" scrolling="no" src="//plot.ly/~pierpaolo28/21.embed"></iframe>
+<iframe class="chart-embed" src="/assets/charts/blog29-tsne-3d.html" title="t-SNE 3D Dimensionality Reduction" loading="lazy"></iframe>
 </div>
 
 Testing our Random Forest accuracy using the t-SNE reduced subset confirms that
@@ -444,7 +444,7 @@ We can now repeat a similar workflow as in the previous examples, this time
 using a simple Autoencoder as our Feature Extraction Technique.
 
 <div class="wrapper">
-<iframe width="900" height="800" frameborder="0" scrolling="no" src="//plot.ly/~pierpaolo28/27.embed"></iframe>
+<iframe class="chart-embed" src="/assets/charts/blog29-autoencoder-3d.html" title="Autoencoder 3D Dimensionality Reduction" loading="lazy"></iframe>
 </div>
 
 <script src="https://gist.github.com/pierpaolo28/85b9a5e9c59ab42e3ed3bcf4f2f45d17.js"></script>

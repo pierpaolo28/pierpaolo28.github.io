@@ -1,7 +1,7 @@
 ---
 layout: default
 ---
-<header class="page-head container">
+<header class="page-head {% if page.wide %}container{% else %}container--text{% endif %}">
   {%- if page.eyebrow %}<p class="label">{{ page.eyebrow }}</p>{% endif %}
   <h1 class="page-head__title">{{ page.title }}</h1>
   {%- if page.dek %}<p class="page-head__dek">{{ page.dek }}</p>{% endif %}

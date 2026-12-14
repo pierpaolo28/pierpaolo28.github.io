@@ -44,7 +44,7 @@ In Figure 1, is available a practical example created using Plotly.
     fig.show()
 
 <div class="wrapper">
-<iframe width="900" height="800" frameborder="0" scrolling="no" src="//plotly.com/~pierpaolo28/71.embed"></iframe>
+<iframe class="chart-embed chart-embed--compact" src="/assets/charts/blog49-parallel-coordinates.html" title="Parallel Coordinates Hyperparameter Optimization Plot" loading="lazy"></iframe>
 </div>
 Figure 1: Parallel Coordinates Hyperparameter Optimization Plot.
 
@@ -149,7 +149,7 @@ Calling this function would then result in the following output (feel free to te
     Error Importance 3 reported in  53 cases
 
 <div class="wrapper">
-<iframe width="900" height="800" frameborder="0" scrolling="no" src="//plotly.com/~pierpaolo28/73.embed"></iframe>
+<iframe class="chart-embed chart-embed--compact" src="/assets/charts/blog49-prediction-table.html" title="Plotly Prediction Table" loading="lazy"></iframe>
 </div>
 Figure 3: Prediction Table
 
