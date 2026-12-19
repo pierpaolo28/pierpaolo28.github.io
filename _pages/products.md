@@ -42,9 +42,15 @@ If you are interested in developing a product with me, feel free to explore the 
 
 At Google Cloud Next 2026, we announced the launch of **Agents CLI in Agent Platform**. Agents CLI provides the essential command-line tools and skills required for building, testing, and deploying agents on the Gemini Enterprise Agent Platform. It truly offers an end-to-end workflow from creation to production in a single CLI. The community response was overwhelming, with the open-source repository reaching over 1K stars on GitHub in just 48 hours of launch!
 
-You can find the project repository at [GitHub - google/agents-cli](https://github.com/google/agents-cli) and the complete documentation at [Google Agents CLI Docs](https://google.github.io/agents-cli/). 
+You can find the project repository at [GitHub - google/agents-cli](https://github.com/google/agents-cli), the extensions catalog at [GitHub - google/agents-cli-extensions](https://github.com/google/agents-cli-extensions), and the complete documentation at [Google Agents CLI Docs](https://google.github.io/agents-cli/).
 
 <a class="yt-facade" href="https://www.youtube.com/watch?v=ECYKo70pPNc" data-yt="ECYKo70pPNc" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/ECYKo70pPNc/hqdefault.jpg" alt="Agents CLI in Agent Platform — YouTube video" loading="lazy" decoding="async" width="480" height="360"><span class="yt-facade__play">Play video</span></a>
+
+### Extensions & Multi-Framework Walkthrough
+
+Walkthrough on [@GoogleCloudTech](https://www.youtube.com/@GoogleCloudTech) showing how Agents CLI extensions bring ADK, LangGraph, and Claude Agent SDK agents onto one shared Google Cloud lifecycle with automated pre-deploy security gates, paired with the Google Cloud Blog guide [Run LangGraph, Claude Agent SDK agents with Agents CLI](https://cloud.google.com/blog/topics/developers-practitioners/run-langgraph-claude-agent-sdk-agents-with-agents-cli).
+
+<a class="yt-facade" href="https://www.youtube.com/watch?v=sxV65DC2gdY" data-yt="sxV65DC2gdY" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/sxV65DC2gdY/maxresdefault.jpg" alt="Why AI agent prototypes fail in production (and how Agents CLI fixes it) — YouTube video" loading="lazy" decoding="async" width="1280" height="720"><span class="yt-facade__play">Play video</span></a>
 
 ### Google I/O 2026 Coverage
 
