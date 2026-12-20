@@ -55,9 +55,11 @@
 [data-state="topics"] .chart__legend,
 [data-state="genai"] .chart__legend,
 [data-state="tips"] .chart__legend,
+[data-state="meaning"] .chart__legend,
 [data-state="code"] .chart__legend { opacity: 1; }
 [data-state="genai"] .chart__key:not([data-key="genai"]) { opacity: 0.4; }
-[data-state="tips"] .chart__key--tip { display: inline-flex; }
+[data-state="tips"] .chart__key--tip,
+[data-state="meaning"] .chart__key--tip { display: inline-flex; }
 .chart__key--code { --key: var(--c-code); display: none; }
 .chart__key--code i { border-radius: 1px; }
 [data-state="code"] .chart__key--code { display: inline-flex; }
@@ -85,7 +87,7 @@
   transition-delay: var(--delay, 0ms);
   cursor: pointer;
 }
-.story:not([data-state="tips"]) .dot.dot--tip { opacity: 0 !important; pointer-events: none; }
+.story:not([data-state="tips"]):not([data-state="meaning"]) .dot.dot--tip { opacity: 0 !important; pointer-events: none; }
 .story .dot.dot--tip { fill: transparent; stroke: var(--fg-2); stroke-width: 1.5; opacity: 0; pointer-events: none; }
 .dot:hover, .dot.is-active { stroke: var(--fg); stroke-width: 2; }
 
@@ -96,6 +98,7 @@
 [data-state="topics"] .dot,
 [data-state="genai"] .dot,
 [data-state="tips"] .dot,
+[data-state="meaning"] .dot,
 [data-state="code"] .dot {
   &[data-b="ds"] { fill: var(--c-cat-ds); }
   &[data-b="ml"] { fill: var(--c-cat-ml); }
@@ -104,11 +107,58 @@
 }
 [data-state="genai"] .dot:not([data-b="genai"]) { opacity: 0.18; }
 [data-state] .dot.dot--tip { fill: transparent; }
-.story[data-state="tips"] .dot--tip { opacity: 1; pointer-events: auto; }
+.story[data-state="tips"] .dot--tip,
+.story[data-state="meaning"] .dot--tip { opacity: 1; pointer-events: auto; }
 [data-state="tips"] .dot:not(.dot--tip) { opacity: 0.35; }
+[data-state="meaning"] .dot.is-dim { opacity: 0.14; }
+[data-state="meaning"] .dot.is-match { opacity: 1; stroke: var(--fg); stroke-width: 1.5; }
+[data-state="meaning"] .dot.is-nbr { opacity: 0.95; stroke: var(--fg-2); stroke-width: 1.25; }
 [data-state="code"] .dot { opacity: 0.3; pointer-events: none; }
 .story[data-state="europe"] .dot,
 .story[data-state="world"] .dot { opacity: 0 !important; pointer-events: none; transition-delay: 0ms; }
+
+// Semantic constellation edges & region labels
+.constellation-edges,
+.constellation-active,
+.constellation-labels {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--t-med) var(--ease);
+}
+[data-state="meaning"] .constellation-edges,
+[data-state="meaning"] .constellation-active,
+[data-state="meaning"] .constellation-labels { opacity: 1; }
+.c-edge {
+  stroke: var(--line);
+  stroke-width: 1;
+  opacity: 0.55;
+}
+.c-edge--active {
+  stroke: var(--fg-3);
+  stroke-width: 1.1;
+  stroke-dasharray: 3 3;
+  opacity: 0.65;
+}
+.c-edge--strong {
+  stroke: var(--accent);
+  stroke-width: 1.35;
+  opacity: 0.78;
+}
+.c-region {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  fill: var(--fg-2);
+  stroke: var(--bg);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  opacity: 0.9;
+}
+.c-region[data-b="genai"] { fill: var(--c-cat-genai); }
+.c-region[data-b="ml"] { fill: var(--c-cat-ml); }
+.c-region[data-b="ds"] { fill: var(--c-cat-ds); }
 
 // GitHub contributions: unit squares that grow down from the year axis.
 .sq {
@@ -233,6 +283,121 @@
   white-space: normal;
 }
 .chart__tip b { display: block; color: inherit; font-family: var(--serif); font-size: 0.95rem; font-weight: 400; letter-spacing: 0; margin-bottom: 2px; }
+.chart__tip-concepts { display: block; margin-top: 2px; opacity: 0.78; }
+
+// Constellation search card controls (By meaning step)
+.constellation-ui { margin-top: var(--sp-5); }
+.constellation-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--fg);
+}
+.constellation-search input {
+  width: 100%;
+  padding: var(--sp-2) var(--sp-6) var(--sp-2) 0;
+  border: 0;
+  background: transparent;
+  color: var(--fg);
+  font-family: var(--serif);
+  font-size: var(--step-0);
+  outline: none;
+}
+.constellation-search input::placeholder { color: var(--fg-3); font-style: italic; }
+.constellation-search:focus-within { border-bottom-color: var(--accent); }
+.constellation-clear {
+  position: absolute;
+  right: 0;
+  padding: var(--sp-1) var(--sp-2);
+  border: 0;
+  background: transparent;
+  color: var(--fg-3);
+  font-family: var(--mono);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.constellation-clear:hover { color: var(--fg); }
+
+.constellation-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin-top: var(--sp-3);
+}
+.constellation-chip {
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--fg-2);
+  font-family: var(--mono);
+  font-size: var(--step--2);
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease);
+}
+.constellation-chip:hover { border-color: var(--fg); color: var(--fg); }
+.constellation-chip[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.constellation-status {
+  margin-top: var(--sp-3);
+  font-family: var(--mono);
+  font-size: var(--step--2);
+  color: var(--fg-3);
+  line-height: 1.45;
+}
+.constellation-results {
+  list-style: none;
+  margin: var(--sp-3) 0 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.constellation-results > li { border-bottom: 1px solid var(--line); }
+.constellation-result {
+  display: grid;
+  gap: 2px;
+  padding: var(--sp-2) 0;
+  text-decoration: none;
+  color: var(--fg);
+}
+.constellation-result__title {
+  font-size: var(--step-0);
+  line-height: 1.3;
+  transition: color var(--t-fast) var(--ease);
+}
+.constellation-result:hover .constellation-result__title { color: var(--accent); }
+.constellation-result__meta {
+  font-family: var(--mono);
+  font-size: var(--step--2);
+  color: var(--fg-3);
+  letter-spacing: 0.03em;
+}
+.constellation-synth { margin-top: var(--sp-3); }
+.constellation-synth__btn {
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--accent);
+  background: transparent;
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: var(--step--2);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.constellation-synth__btn:hover { background: var(--accent); color: var(--on-accent); }
+.constellation-synth__btn:disabled { opacity: 0.55; cursor: wait; }
+.constellation-synth__out {
+  margin-top: var(--sp-3);
+  padding: var(--sp-3);
+  border-left: 2px solid var(--accent);
+  background: var(--bg-2);
+  font-size: var(--step--1);
+  line-height: 1.5;
+  color: var(--fg-2);
+}
 
 // Code step headline: sits in the empty top-right of the plot (recent years
 // have few essays), visible only while the GitHub layer is shown.

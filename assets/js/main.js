@@ -272,6 +272,15 @@ const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
     .catch(() => story.classList.add('chart-failed'));
 })();
 
+// On-device AI reading tools (articles, tips, book notes) ---------------------
+(() => {
+  const host = $('[data-reader-ai]');
+  if (!host) return;
+  import(new URL(`./reader-ai.js${new URL(import.meta.url).search}`, import.meta.url).href)
+    .then((m) => m.initReaderAI(host))
+    .catch(() => {});
+})();
+
 // About reel: autoplay only when visible and motion is allowed --------------
 (() => {
   const video = $('[data-reel]');

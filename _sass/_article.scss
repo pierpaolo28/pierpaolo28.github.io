@@ -151,11 +151,67 @@
 
 .related { border-top: 1px solid var(--line); }
 .related__grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: var(--sp-6) var(--sp-5); }
+.related__grid--bridges { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: var(--sp-5); }
 .related__item { display: grid; gap: var(--sp-3); text-decoration: none; color: var(--fg); }
+.related__item--bridge {
+  align-content: start;
+  gap: var(--sp-2);
+  height: 100%;
+  padding-top: var(--sp-4);
+  border-top: 1px solid var(--line);
+  transition: border-color var(--t-fast) var(--ease);
+}
+.related__item--bridge:hover { border-top-color: var(--accent); }
+.related__kind {
+  color: var(--accent);
+  font-weight: 500;
+}
+.related__kind[data-kind="tips"] { color: var(--fg-2); }
+.related__kind[data-kind="work"] { color: var(--c-code); }
+.related__kind[data-kind="books"] { color: var(--c-cat-ds); }
+.related__kind[data-kind="publications"] { color: var(--c-cat-ml); }
+.related__why {
+  font-family: var(--mono);
+  font-size: var(--step--2);
+  color: var(--fg-3);
+  line-height: 1.45;
+  margin-top: var(--sp-1);
+}
 .related__media { display: block; aspect-ratio: 16 / 10; overflow: hidden; background: #fff; border: 1px solid var(--line); }
 .related__media img { width: 100%; height: 100%; object-fit: cover; }
 .related__title { font-size: var(--step-1); line-height: 1.3; text-wrap: balance; }
 .related__item:hover .related__title { color: var(--accent); }
+
+.revisited {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sp-1) var(--sp-3);
+  margin-bottom: var(--sp-6);
+  padding: var(--sp-3) var(--sp-4);
+  border-left: 2px solid var(--accent);
+  background: var(--bg-2);
+  font-size: var(--step--1);
+  line-height: 1.45;
+}
+.revisited__label {
+  font-family: var(--mono);
+  font-size: var(--step--2);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.revisited__link {
+  color: var(--fg);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.revisited__link:hover { color: var(--accent); }
+.revisited__why {
+  font-family: var(--mono);
+  font-size: var(--step--2);
+  color: var(--fg-3);
+}
 
 .page-body { padding-bottom: var(--sp-9); }
 

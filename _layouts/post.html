@@ -21,6 +21,7 @@ body_class: page-post
       <time datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">{{ page.date | date: '%-d %B %Y' }}</time>
       <span>{{ page.reading_minutes }} min read</span>
     </p>
+    <div class="reader-ai js-only" data-reader-ai{% if page.markdown_url %} data-md-url="{{ page.markdown_url | relative_url }}"{% endif %} data-title="{{ page.title | strip_html | escape }}" hidden></div>
   </header>
 
   {%- if page.cover %}
@@ -45,6 +46,15 @@ body_class: page-post
     </nav>
     {%- endif %}
     <div class="post-body__text">
+      {%- if page.semantic_revisited %}
+      <aside class="revisited" aria-label="Later essay on this topic">
+        <span class="revisited__label">Revisited in {{ page.semantic_revisited.year }}</span>
+        <a class="revisited__link" href="{{ page.semantic_revisited.url | relative_url }}">{{ page.semantic_revisited.title }}</a>
+        {%- if page.semantic_revisited.why and page.semantic_revisited.why.size > 0 %}
+        <span class="revisited__why">via {{ page.semantic_revisited.why | join: ' · ' }}</span>
+        {%- endif %}
+      </aside>
+      {%- endif %}
       {%- if toc_items >= 3 %}
       <details class="toc-inline" data-toc>
         <summary><span class="label">Contents</span><span class="toc-inline__count">{{ toc_items }} sections</span></summary>
@@ -97,29 +107,4 @@ body_class: page-post
   </footer>
 </article>
 
-{%- if page.collection == 'posts' and page.categories.first %}
-{%- assign rel_cat = page.categories.first -%}{%- assign rel_url = page.url -%}
-{%- assign related = site.posts | where_exp: "p", "p.categories contains rel_cat" | where_exp: "p", "p.url != rel_url" | slice: 0, 3 %}
-{%- if related.size > 0 %}
-<section class="section section--tight related" aria-labelledby="related-title">
-  <div class="container">
-    <header class="section-head">
-      <p class="label">More on {{ page.categories.first }}</p>
-      <h2 class="section-head__title" id="related-title">Related essays</h2>
-      <a class="arrow-link" href="{{ '/blog/' | relative_url }}?tag={{ page.categories.first | uri_escape }}">All on {{ page.categories.first }}</a>
-    </header>
-    <ul class="related__grid" role="list">
-      {%- for p in related %}
-      <li>
-        <a class="related__item" href="{{ p.url | relative_url }}">
-          {%- if p.cover %}<span class="related__media"><img src="{{ p.cover.src }}" alt="" loading="lazy" decoding="async"></span>{% endif %}
-          <span class="meta"><time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: '%b %Y' }}</time><span>{{ p.reading_minutes }} min</span></span>
-          <span class="related__title">{{ p.title }}</span>
-        </a>
-      </li>
-      {%- endfor %}
-    </ul>
-  </div>
-</section>
-{%- endif %}
-{%- endif %}
+{% include semantic-related.html %}

@@ -113,6 +113,32 @@ body_class: page-home
         <p class="story__links"><a class="arrow-link" href="{{ '/blog/' | relative_url }}">Browse all essays</a> <a class="arrow-link" href="{{ '/blog/tips.html' | relative_url }}">Browse tips</a></p>
       </div>
     </section>
+
+    <section class="story__step" data-step="meaning" aria-label="Archive by meaning">
+      <div class="story__card story__card--meaning">
+        <p class="label">By meaning</p>
+        <p class="story__text">The same archive, clustered by semantic similarity rather than time.</p>
+        <div class="constellation-ui js-only" data-constellation-ui>
+          <label class="sr-only" for="constellation-q">Explore the archive by concept</label>
+          <div class="constellation-search">
+            <input id="constellation-q" type="search" placeholder="Explore a topic, e.g. evaluating AI agents…" autocomplete="off" spellcheck="false" data-constellation-input>
+            <button type="button" class="constellation-clear" data-constellation-clear hidden aria-label="Clear search">&times;</button>
+          </div>
+          <div class="constellation-chips" role="group" aria-label="Suggested concepts">
+            <button type="button" class="constellation-chip" data-constellation-prompt="AI agents evaluation">AI agents &amp; evals</button>
+            <button type="button" class="constellation-chip" data-constellation-prompt="causal reasoning">Causal reasoning</button>
+            <button type="button" class="constellation-chip" data-constellation-prompt="deep learning PyTorch">Deep learning</button>
+            <button type="button" class="constellation-chip" data-constellation-prompt="startup product strategy">Product &amp; startups</button>
+          </div>
+          <p class="constellation-status" data-constellation-status aria-live="polite">Point at any dot to trace its closest neighbours, or type a concept above.</p>
+          <ul class="constellation-results" data-constellation-results hidden></ul>
+          <div class="constellation-synth" data-constellation-synth hidden>
+            <button type="button" class="constellation-synth__btn" data-constellation-synth-btn>Synthesise matches on-device</button>
+            <p class="constellation-synth__out" data-constellation-synth-out hidden></p>
+          </div>
+        </div>
+      </div>
+    </section>
     {%- if g %}
 
     <section class="story__step" data-step="code" aria-label="Code on GitHub">

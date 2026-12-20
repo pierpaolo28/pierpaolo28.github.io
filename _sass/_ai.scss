@@ -1,0 +1,146 @@
+// On-device AI reading toolbar & panels (progressively enhanced).
+
+.reader-ai {
+  margin-top: var(--sp-5);
+  padding-top: var(--sp-3);
+  border-top: 1px solid var(--line);
+}
+.reader-ai__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2) var(--sp-3);
+}
+.reader-ai__btn,
+.reader-ai__select {
+  padding: 0.3rem 0.65rem;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--fg-2);
+  font-family: var(--mono);
+  font-size: var(--step--2);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease);
+}
+.reader-ai__btn:hover,
+.reader-ai__select:hover { border-color: var(--fg); color: var(--fg); }
+.reader-ai__btn[aria-expanded="true"],
+.reader-ai__mode[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.reader-ai__btn[data-state="copied"] {
+  border-color: var(--c-code);
+  color: var(--c-code);
+}
+.reader-ai__btn--quiet { border-style: dashed; }
+.reader-ai__select {
+  text-transform: none;
+  max-width: 14rem;
+}
+.reader-ai__translate {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+.reader-ai__status,
+.reader-ai__badge {
+  font-family: var(--mono);
+  font-size: var(--step--2);
+  letter-spacing: 0.03em;
+  color: var(--fg-3);
+}
+.reader-ai__badge { margin-left: auto; }
+@media (max-width: 40rem) {
+  .reader-ai__badge { margin-left: 0; width: 100%; }
+}
+
+.reader-ai__panels { margin-top: var(--sp-3); display: grid; gap: var(--sp-3); }
+.reader-ai__panel {
+  padding: var(--sp-4) var(--sp-5);
+  border-left: 2px solid var(--accent);
+  background: var(--bg-2);
+}
+.reader-ai__panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-3);
+}
+.reader-ai__modes { display: inline-flex; gap: var(--sp-2); }
+.reader-ai__mode { padding: 0.2rem 0.5rem; }
+
+.reader-ai__starters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-3);
+}
+.reader-ai__chip {
+  text-transform: none;
+  letter-spacing: 0.01em;
+}
+.reader-ai__form {
+  display: flex;
+  gap: var(--sp-2);
+  border-bottom: 1px solid var(--fg);
+  padding-bottom: var(--sp-1);
+}
+.reader-ai__form:focus-within { border-bottom-color: var(--accent); }
+.reader-ai__form input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--fg);
+  font-family: var(--serif);
+  font-size: var(--step-0);
+  padding: var(--sp-1) 0;
+  outline: none;
+}
+.reader-ai__form input::placeholder { color: var(--fg-3); font-style: italic; }
+.reader-ai__submit {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.reader-ai__submit:hover { background: var(--accent); color: var(--on-accent); }
+.reader-ai__submit:disabled { opacity: 0.55; cursor: wait; }
+
+.reader-ai__out {
+  margin-top: var(--sp-3);
+  font-size: var(--step-0);
+  line-height: 1.55;
+  color: var(--fg-2);
+}
+.reader-ai__out p { margin: 0 0 var(--sp-2); }
+.reader-ai__out p:last-child { margin-bottom: 0; }
+.reader-ai__out ul { margin: 0; padding-left: 1.25em; }
+.reader-ai__out li { margin-bottom: var(--sp-2); }
+.reader-ai__out li:last-child { margin-bottom: 0; }
+.reader-ai__out code {
+  font-family: var(--mono);
+  font-size: 0.88em;
+  padding: 0.05em 0.3em;
+  background: var(--bg);
+}
+
+.reader-ai__sel-btn {
+  position: absolute;
+  z-index: var(--z-header);
+  transform: translateX(-50%);
+  background: var(--fg);
+  color: var(--bg);
+  border-color: var(--fg);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+}
+.reader-ai__sel-btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
