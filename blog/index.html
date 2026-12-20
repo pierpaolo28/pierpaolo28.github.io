@@ -40,13 +40,40 @@ redirect_from:
       <label class="sr-only" for="archive-q">Search essays</label>
       <input id="archive-q" type="search" placeholder="Search {{ site.posts.size }} essays" autocomplete="off" data-filter-input>
     </div>
+    <button type="button" class="chip chip--track" data-track-toggle aria-expanded="false" aria-controls="study-track-panel">Build a study track</button>
     <p class="filter-status" data-filter-status aria-live="polite"></p>
   </div>
+
+  <section class="study-track js-only" id="study-track-panel" data-track-panel hidden aria-label="Build a personalised study track">
+    <form class="study-track__form" data-track-form>
+      <label class="sr-only" for="track-goal">Learning goal or topic</label>
+      <input id="track-goal" type="text" placeholder="What do you want to learn? e.g. AI agents & evals, causal ML…" autocomplete="off" data-track-input>
+      <div class="study-track__budgets" role="group" aria-label="Reading time budget">
+        <button type="button" class="constellation-chip" data-track-budget="20" aria-pressed="false">20 min</button>
+        <button type="button" class="constellation-chip" data-track-budget="45" aria-pressed="true">45 min</button>
+        <button type="button" class="constellation-chip" data-track-budget="90" aria-pressed="false">90 min</button>
+      </div>
+      <button type="submit" class="btn btn--solid">Build track</button>
+    </form>
+    <div class="study-track__presets" role="group" aria-label="Suggested tracks">
+      <button type="button" class="constellation-chip" data-track-preset="AI agents evaluation testing">AI Agents &amp; Evals</button>
+      <button type="button" class="constellation-chip" data-track-preset="causal reasoning explainable ML">Causal &amp; Explainable ML</button>
+      <button type="button" class="constellation-chip" data-track-preset="Apache Spark streaming cloud deployment">Production ML Systems</button>
+      <button type="button" class="constellation-chip" data-track-preset="startup product management angel investing">Product &amp; Startups</button>
+    </div>
+    <div class="study-track__output" data-track-output hidden aria-live="polite"></div>
+  </section>
+
   <div class="chips js-only" role="group" aria-label="Filter by category">
     {%- for c in cats %}
     <button class="chip" type="button" data-filter-chip="{{ c }}" aria-pressed="false">{{ c }}<span class="chip__count">{{ site.categories[c].size }}</span></button>
     {%- endfor %}
   </div>
+
+  <aside class="semantic-strip js-only" data-semantic-matches hidden aria-label="Conceptually related across the archive">
+    <p class="label">Also conceptually related across the archive</p>
+    <ul class="semantic-strip__list" data-semantic-matches-list></ul>
+  </aside>
 
   {%- assign by_year = site.posts | group_by_exp: "p", "p.date | date: '%Y'" %}
   {%- for g in by_year %}

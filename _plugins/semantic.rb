@@ -726,9 +726,15 @@ module EditorialSemantic
         end
 
         x, y = coords[di]
+        entry = docs[di]
         {
           "x" => x,
           "y" => y,
+          "u" => entry[:url],
+          "title" => entry[:title],
+          "k" => entry[:kind],
+          "yr" => entry[:year],
+          "m" => entry[:doc].data["reading_minutes"] || 4,
           "n" => nbrs.first(4),
           "t" => terms,
           "c" => concepts,
@@ -760,7 +766,7 @@ module EditorialSemantic
       end
 
       # Compact cross-collection entries (projects, books, publications) so
-      # constellation search can also surface matching books & projects.
+      # constellation search, blog study tracks, and services advisor can surface them too.
       extras = []
       docs.each_with_index do |entry, di|
         next if %w[posts tips].include?(entry[:collection])
@@ -771,11 +777,14 @@ module EditorialSemantic
           nbrs << [chart_pos_by_doc[dj], s.round(3)] if s >= 0.22
         end
         nbrs.sort_by! { |_, s| -s }
+        words = entry[:doc].content.to_s.split.size
+        mins = entry[:doc].data["reading_minutes"] || [(words / 230.0).ceil, 2].max.clamp(2, 12)
         extras << {
           "t" => entry[:title],
           "u" => entry[:url],
           "k" => entry[:kind],
           "y" => entry[:year],
+          "m" => mins,
           "w" => top_terms.map { |term, w| [term, w.round(3)] },
           "n" => nbrs.first(3),
         }
