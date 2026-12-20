@@ -10,6 +10,7 @@ body_class: page-post page-entry
       <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%B %Y' }}</time>
       <span>{{ content | number_of_words | divided_by: 230 | plus: 1 }} min read</span>
     </p>
+    <div class="reader-ai js-only" data-reader-ai{% if page.markdown_url %} data-md-url="{{ page.markdown_url | relative_url }}"{% endif %} data-title="{{ page.title | strip_html | escape }}" hidden></div>
   </header>
   <div class="post-body">
     <div class="post-body__text">
@@ -30,3 +31,5 @@ body_class: page-post page-entry
     <p><a class="arrow-link" href="{{ '/blog/books.html' | relative_url }}">My Favourite Books</a></p>
   </footer>
 </article>
+
+{% include semantic-related.html %}

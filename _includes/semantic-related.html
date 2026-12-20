@@ -1,0 +1,33 @@
+{%- assign bridges = page.semantic_related -%}
+{%- if bridges and bridges.size > 0 -%}
+<section class="section section--tight related" aria-labelledby="related-title">
+  <div class="container">
+    <header class="section-head">
+      <p class="label">Across the archive</p>
+      <h2 class="section-head__title" id="related-title">Connected reading</h2>
+      {%- if page.collection == 'posts' and page.categories.first -%}
+      <a class="arrow-link" href="{{ '/blog/' | relative_url }}?tag={{ page.categories.first | uri_escape }}">All on {{ page.categories.first }}</a>
+      {%- else -%}
+      <a class="arrow-link" href="{{ '/#story-1' | relative_url }}">Explore the archive</a>
+      {%- endif -%}
+    </header>
+    <ul class="related__grid related__grid--bridges" role="list">
+      {%- for item in bridges -%}
+      <li>
+        <a class="related__item related__item--bridge" href="{{ item.url | relative_url }}">
+          <span class="meta">
+            <span class="related__kind" data-kind="{{ item.collection }}">{{ item.kind }}</span>
+            {%- if item.year %}<span>{{ item.year }}</span>{% endif -%}
+            {%- if item.reading_minutes %}<span>{{ item.reading_minutes }} min</span>{% endif -%}
+          </span>
+          <span class="related__title">{{ item.title }}</span>
+          {%- if item.why and item.why.size > 0 -%}
+          <span class="related__why">Shared concepts: {{ item.why | join: ' · ' }}</span>
+          {%- endif -%}
+        </a>
+      </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+{%- endif -%}

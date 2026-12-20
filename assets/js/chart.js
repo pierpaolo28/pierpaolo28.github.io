@@ -40,6 +40,9 @@ export function initChart(story) {
   const axisYears = el('g', { class: 'axis axis--years' });
   const axisTips = el('g', { class: 'axis axis--tips' });
   const axisCode = el('g', { class: 'axis axis--code' });
+  const constellationEdges = el('g', { class: 'constellation-edges', 'aria-hidden': 'true' });
+  const constellationActive = el('g', { class: 'constellation-active', 'aria-hidden': 'true' });
+  const constellationLabels = el('g', { class: 'constellation-labels', 'aria-hidden': 'true' });
   const code = el('g', { class: 'code' });
   const dots = el('g', { class: 'dots' });
   // Places: dotted land + route (scaled together as one view), with pins in
@@ -70,7 +73,7 @@ export function initChart(story) {
   mapFadeX.append(mapFadeY);
   map.append(defs, mapFadeX);
   const pinsG = el('g', { class: 'pins' });
-  svg.append(map, axisTime, axisYears, axisTips, axisCode, code, dots, pinsG);
+  svg.append(map, axisTime, axisYears, axisTips, axisCode, constellationEdges, constellationActive, code, dots, constellationLabels, pinsG);
   let squares = []; // [{ el, year, x, y, base }]
   let unit = 1;
 
@@ -299,6 +302,412 @@ export function initChart(story) {
     return { byDate, byTopic, tipShift: 18 };
   }
 
+  // Semantic constellation data (generated at build time into assets/data/semantic.json).
+  let semantic = null;
+  let activeQuery = '';
+  let matchedNodeSet = null; // Map<nodeIdx, score> when searching
+  let matchedList = []; // top ranked items (chart nodes + cross-collection extras)
+  let hoverIdx = -1;
+
+  const ui = story.querySelector('[data-constellation-ui]');
+  const qInput = ui?.querySelector('[data-constellation-input]');
+  const qClear = ui?.querySelector('[data-constellation-clear]');
+  const qStatus = ui?.querySelector('[data-constellation-status]');
+  const qResults = ui?.querySelector('[data-constellation-results]');
+  const qChips = ui ? [...ui.querySelectorAll('[data-constellation-prompt]')] : [];
+  const synthWrap = ui?.querySelector('[data-constellation-synth]');
+  const synthBtn = ui?.querySelector('[data-constellation-synth-btn]');
+  const synthOut = ui?.querySelector('[data-constellation-synth-out]');
+  let canSynth = false;
+
+  const getLM = () => self.LanguageModel || self.ai?.languageModel || null;
+  (async () => {
+    const lm = getLM();
+    if (!lm) return;
+    try {
+      const st = typeof lm.availability === 'function'
+        ? await lm.availability()
+        : (await lm.capabilities?.())?.available;
+      if (st && st !== 'unavailable' && st !== 'no') {
+        canSynth = true;
+        if (matchedList.length >= 2 && synthWrap) synthWrap.hidden = false;
+      }
+    } catch { /* ignore */ }
+  })();
+
+  const stemWord = (w) => {
+    const syn = semantic?.synonyms;
+    if (syn?.[w]) return syn[w];
+    if (w.length <= 4) return w;
+    let s = w;
+    if (s.endsWith('ies') && s.length > 5) s = s.slice(0, -3) + 'y';
+    else if (s.endsWith('ing') && s.length > 6) s = s.slice(0, -3);
+    else if (s.endsWith('tion') && s.length > 7) s = s.slice(0, -4);
+    else if (s.endsWith('ment') && s.length > 7) s = s.slice(0, -4);
+    else if (s.endsWith('ness') && s.length > 7) s = s.slice(0, -4);
+    else if (s.endsWith('ed') && s.length > 5 && !s.endsWith('eed')) s = s.slice(0, -2);
+    else if (s.endsWith('es') && s.length > 5 && /(sh|ch|x|z|s)es$/.test(s)) s = s.slice(0, -2);
+    else if (s.endsWith('s') && !/(ss|us|is)$/.test(s) && s.length > 4) s = s.slice(0, -1);
+    return syn?.[s] || s;
+  };
+
+  const queryTerms = (raw) => {
+    const words = raw.toLowerCase().match(/[a-z0-9+#]{2,28}/g) || [];
+    const stems = words.map(stemWord);
+    const out = new Set(stems);
+    for (let i = 0; i < stems.length - 1; i++) {
+      if (stems[i] !== stems[i + 1]) out.add(`${stems[i]} ${stems[i + 1]}`);
+    }
+    return { rawWords: words, terms: [...out] };
+  };
+
+  function meaningLayout() {
+    const padX = Math.max(22, W * 0.06);
+    const padY = Math.max(24, H * 0.08);
+    const out = [];
+    if (!semantic?.nodes?.length) {
+      // Fallback before semantic.json arrives: reuse strip positions.
+      return nodes.map((_, i) => pos.strip[i] || pos.cols.byDate[i] || [W / 2, H / 2]);
+    }
+    const pts = semantic.nodes.map((sn) => [
+      padX + sn.x * (W - 2 * padX),
+      padY + sn.y * (H - 2 * padY),
+    ]);
+    // Gentle collision separation in pixel space so no two dots ever stack.
+    const minD = Math.max(8, pos.stripR * 2 + 2.2);
+    for (let pass = 0; pass < 3; pass++) {
+      for (let i = 0; i < pts.length; i++) {
+        for (let j = i + 1; j < pts.length; j++) {
+          const dx = pts[j][0] - pts[i][0];
+          const dy = pts[j][1] - pts[i][1];
+          const d = Math.hypot(dx, dy);
+          if (d > 0.001 && d < minD) {
+            const push = (minD - d) * 0.5;
+            const ux = dx / d, uy = dy / d;
+            pts[i][0] = Math.min(W - padX, Math.max(padX, pts[i][0] - ux * push));
+            pts[i][1] = Math.min(H - padY, Math.max(padY, pts[i][1] - uy * push));
+            pts[j][0] = Math.min(W - padX, Math.max(padX, pts[j][0] + ux * push));
+            pts[j][1] = Math.min(H - padY, Math.max(padY, pts[j][1] + uy * push));
+          }
+        }
+      }
+    }
+    for (let i = 0; i < nodes.length; i++) out[i] = pts[i] || [W / 2, H / 2];
+
+    // Background mesh: each node's single strongest neighbour edge (deduplicated).
+    constellationEdges.replaceChildren();
+    const seen = new Set();
+    semantic.nodes.forEach((sn, i) => {
+      const top = sn.n?.[0];
+      if (!top || top[1] < 0.30 || !out[i] || !out[top[0]]) return;
+      const a = Math.min(i, top[0]), b = Math.max(i, top[0]);
+      const key = `${a}-${b}`;
+      if (seen.has(key)) return;
+      seen.add(key);
+      constellationEdges.append(el('line', {
+        class: 'c-edge',
+        x1: out[a][0].toFixed(1), y1: out[a][1].toFixed(1),
+        x2: out[b][0].toFixed(1), y2: out[b][1].toFixed(1),
+      }));
+    });
+
+    // Subtle thematic region labels with simple overlap avoidance.
+    constellationLabels.replaceChildren();
+    const placedLabels = [];
+    (semantic.regions || []).forEach((reg) => {
+      let lx = Math.min(W - 84, Math.max(84, padX + reg.x * (W - 2 * padX)));
+      let ly = Math.min(H - 18, Math.max(18, padY + reg.y * (H - 2 * padY)));
+      for (const prev of placedLabels) {
+        if (Math.abs(lx - prev.x) < 130 && Math.abs(ly - prev.y) < 22) {
+          ly += ly >= prev.y ? 24 : -24;
+          ly = Math.min(H - 18, Math.max(18, ly));
+        }
+      }
+      placedLabels.push({ x: lx, y: ly });
+      const t = el('text', {
+        class: 'c-region',
+        'data-b': reg.b,
+        x: lx.toFixed(1),
+        y: ly.toFixed(1),
+        'text-anchor': 'middle',
+      });
+      t.textContent = reg.label;
+      constellationLabels.append(t);
+    });
+
+    return out;
+  }
+
+  function drawActiveEdges(focusIdx = -1) {
+    constellationActive.replaceChildren();
+    if (state !== 'meaning' || !semantic || !pos.meaning) return;
+    const seen = new Set();
+    const addLine = (a, b, strong = false) => {
+      if (a === b || !pos.meaning[a] || !pos.meaning[b]) return;
+      const k = a < b ? `${a}-${b}` : `${b}-${a}`;
+      if (seen.has(k)) return;
+      seen.add(k);
+      constellationActive.append(el('line', {
+        class: strong ? 'c-edge c-edge--strong' : 'c-edge c-edge--active',
+        x1: pos.meaning[a][0].toFixed(1), y1: pos.meaning[a][1].toFixed(1),
+        x2: pos.meaning[b][0].toFixed(1), y2: pos.meaning[b][1].toFixed(1),
+      }));
+    };
+
+    if (focusIdx >= 0 && semantic.nodes[focusIdx]) {
+      (semantic.nodes[focusIdx].n || []).forEach(([nbr]) => addLine(focusIdx, nbr, true));
+      return;
+    }
+
+    if (matchedNodeSet?.size) {
+      const topIds = [...matchedNodeSet.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8).map(([i]) => i);
+      // Connect top matches to each other when they share a semantic edge,
+      // and form a clean constellation spine across the top 5 matches.
+      for (let i = 0; i < topIds.length; i++) {
+        const idx = topIds[i];
+        (semantic.nodes[idx]?.n || []).forEach(([nbr]) => {
+          if (matchedNodeSet.has(nbr)) addLine(idx, nbr, true);
+        });
+      }
+      for (let i = 0; i < Math.min(4, topIds.length - 1); i++) {
+        addLine(topIds[i], topIds[i + 1], false);
+      }
+    }
+  }
+
+  function applyMeaningEmphasis() {
+    if (state !== 'meaning') {
+      nodes.forEach((n) => n.el.classList.remove('is-match', 'is-nbr'));
+      constellationActive.replaceChildren();
+      return;
+    }
+    const rBase = pos.stripR || 4;
+    const hoverNbrs = hoverIdx >= 0 && semantic?.nodes?.[hoverIdx]
+      ? new Set([hoverIdx, ...(semantic.nodes[hoverIdx].n || []).map(([j]) => j)])
+      : null;
+
+    nodes.forEach((node, i) => {
+      const matched = matchedNodeSet ? matchedNodeSet.has(i) : false;
+      const isNbr = hoverNbrs ? hoverNbrs.has(i) : false;
+      const dim = matchedNodeSet
+        ? !matched && !isNbr
+        : hoverNbrs ? !isNbr : false;
+      node.el.classList.toggle('is-dim', dim);
+      node.el.classList.toggle('is-match', matched);
+      node.el.classList.toggle('is-nbr', hoverNbrs ? isNbr && i !== hoverIdx : false);
+      node.el.setAttribute('r', matched || i === hoverIdx ? (rBase * 1.38).toFixed(2) : rBase);
+    });
+    drawActiveEdges(hoverIdx);
+  }
+
+  function runConstellationSearch(raw) {
+    activeQuery = raw.trim();
+    if (qClear) qClear.hidden = !activeQuery;
+    if (synthOut) { synthOut.hidden = true; synthOut.textContent = ''; }
+    if (synthWrap) synthWrap.hidden = true;
+    qChips.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.constellationPrompt.toLowerCase() === activeQuery.toLowerCase())));
+
+    if (!activeQuery || !semantic) {
+      matchedNodeSet = null;
+      matchedList = [];
+      if (qResults) { qResults.replaceChildren(); qResults.hidden = true; }
+      if (qStatus) {
+        qStatus.textContent = semantic
+          ? 'Point at any dot to trace its closest neighbours, or type a concept above.'
+          : 'Loading semantic map…';
+      }
+      applyMeaningEmphasis();
+      return;
+    }
+
+    const { rawWords, terms } = queryTerms(activeQuery);
+    const direct = new Float64Array(nodes.length);
+
+    // Step 1: Direct lexical + concept-vector match on archive dots.
+    semantic.nodes.forEach((sn, i) => {
+      const titleLow = nodes[i]?.t.toLowerCase() || '';
+      let score = 0;
+      for (const w of rawWords) {
+        if (titleLow.includes(w)) score += 0.75;
+      }
+      for (const [term, weight] of sn.t || []) {
+        for (const qt of terms) {
+          if (term === qt) score += weight * 2.4;
+          else if (qt.length >= 4 && term.includes(qt)) score += weight * 1.05;
+        }
+      }
+      direct[i] = score;
+    });
+
+    // Step 2: 1-hop semantic graph diffusion across precomputed LSA neighbours.
+    const scores = new Float64Array(direct);
+    semantic.nodes.forEach((sn, i) => {
+      if (direct[i] <= 0) return;
+      for (const [nbr, sim] of sn.n || []) {
+        scores[nbr] += direct[i] * sim * 0.45;
+      }
+    });
+
+    const rankedNodes = [];
+    for (let i = 0; i < nodes.length; i++) {
+      if (scores[i] > 0.14) rankedNodes.push({ idx: i, score: scores[i], direct: direct[i] });
+    }
+    rankedNodes.sort((a, b) => b.score - a.score);
+
+    // Also score cross-collection extras (books, projects, publications).
+    const rankedExtras = [];
+    (semantic.extras || []).forEach((ex) => {
+      const titleLow = ex.t.toLowerCase();
+      let score = 0;
+      for (const w of rawWords) {
+        if (titleLow.includes(w)) score += 0.7;
+      }
+      for (const [term, weight] of ex.w || []) {
+        for (const qt of terms) {
+          if (term === qt) score += weight * 2.2;
+          else if (qt.length >= 4 && term.includes(qt)) score += weight * 0.95;
+        }
+      }
+      for (const [nbr, sim] of ex.n || []) {
+        if (direct[nbr] > 0) score += direct[nbr] * sim * 0.4;
+      }
+      if (score > 0.18) rankedExtras.push({ ex, score });
+    });
+    rankedExtras.sort((a, b) => b.score - a.score);
+
+    const topNodes = rankedNodes.slice(0, 14);
+    matchedNodeSet = topNodes.length ? new Map(topNodes.map((r) => [r.idx, r.score])) : new Map();
+
+    // Combine top 4 archive items + up to 2 cross-collection gems into compact list.
+    const list = [
+      ...rankedNodes.slice(0, 4).map((r) => ({
+        title: nodes[r.idx].t,
+        url: nodes[r.idx].u,
+        kind: nodes[r.idx].kind === 'tip' ? 'Tip' : 'Essay',
+        year: nodes[r.idx].y,
+        concepts: semantic.nodes[r.idx]?.c || [],
+        nodeIdx: r.idx,
+        score: r.score,
+      })),
+      ...rankedExtras.slice(0, 2).map((r) => ({
+        title: r.ex.t,
+        url: r.ex.u,
+        kind: r.ex.k,
+        year: r.ex.y,
+        concepts: [],
+        nodeIdx: r.ex.n?.[0]?.[0] ?? -1,
+        score: r.score,
+      })),
+    ].sort((a, b) => b.score - a.score).slice(0, 5);
+    matchedList = list;
+
+    if (qResults) {
+      qResults.replaceChildren();
+      list.forEach((item) => {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.className = 'constellation-result';
+        a.href = item.url;
+        const head = document.createElement('span');
+        head.className = 'constellation-result__title';
+        head.textContent = item.title;
+        const meta = document.createElement('span');
+        meta.className = 'constellation-result__meta';
+        meta.textContent = [item.kind, item.year, item.concepts.slice(0, 2).join(' · ')].filter(Boolean).join(' · ');
+        a.append(head, meta);
+        if (item.nodeIdx >= 0) {
+          a.addEventListener('pointerenter', () => {
+            hoverIdx = item.nodeIdx;
+            applyMeaningEmphasis();
+            showTip(nodes[item.nodeIdx].el);
+          });
+          a.addEventListener('pointerleave', () => {
+            hoverIdx = -1;
+            hideTip();
+            applyMeaningEmphasis();
+          });
+        }
+        li.append(a);
+        qResults.append(li);
+      });
+      qResults.hidden = list.length === 0;
+    }
+
+    if (qStatus) {
+      const totalHits = rankedNodes.length + rankedExtras.length;
+      qStatus.textContent = totalHits
+        ? `${totalHits} connected piece${totalHits === 1 ? '' : 's'} across essays, tips, projects & books.`
+        : 'No close semantic matches yet—try broader terms like "agents", "causal", or "Spark".';
+    }
+    if (synthWrap && canSynth && list.length >= 2) synthWrap.hidden = false;
+    applyMeaningEmphasis();
+  }
+
+  if (qInput) {
+    qInput.addEventListener('input', () => {
+      if (state !== 'meaning') setState('meaning');
+      runConstellationSearch(qInput.value);
+    });
+    qInput.addEventListener('focus', () => {
+      if (state !== 'meaning') setState('meaning');
+    });
+  }
+  qClear?.addEventListener('click', () => {
+    if (qInput) { qInput.value = ''; qInput.focus(); }
+    runConstellationSearch('');
+  });
+  qChips.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (state !== 'meaning') setState('meaning');
+      const val = btn.dataset.constellationPrompt;
+      if (qInput) qInput.value = activeQuery.toLowerCase() === val.toLowerCase() ? '' : val;
+      runConstellationSearch(qInput?.value || '');
+    });
+  });
+
+  synthBtn?.addEventListener('click', async () => {
+    const lm = getLM();
+    if (!lm || !matchedList.length || !synthOut) return;
+    synthBtn.disabled = true;
+    synthOut.hidden = false;
+    synthOut.textContent = 'Synthesising locally on-device…';
+    let session = null;
+    try {
+      session = await lm.create({
+        systemPrompt: 'You summarise connections across Pier Paolo Ippolito\'s technical archive in 2 crisp sentences. Be concrete and only reference the titles and concepts provided.',
+      });
+      const prompt = `Query: "${activeQuery}"\nMatching items:\n${matchedList.map((m) => `- ${m.title} (${m.kind}, ${m.year || ''}${m.concepts.length ? `; concepts: ${m.concepts.join(', ')}` : ''})`).join('\n')}\nExplain in 2 short sentences how these pieces connect and where to start.`;
+      if (typeof session.promptStreaming === 'function') {
+        let acc = '';
+        for await (const chunk of session.promptStreaming(prompt)) {
+          acc = chunk.length > acc.length && chunk.startsWith(acc) ? chunk : acc + chunk;
+          synthOut.textContent = acc.trim();
+        }
+      } else {
+        synthOut.textContent = (await session.prompt(prompt)).trim();
+      }
+    } catch {
+      synthOut.textContent = 'On-device model unavailable right now.';
+    } finally {
+      try { session?.destroy?.(); } catch { /* ignore */ }
+      synthBtn.disabled = false;
+    }
+  });
+
+  fetch(new URL(`../data/semantic.json${new URL(import.meta.url).search}`, import.meta.url))
+    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+    .then((payload) => {
+      semantic = payload;
+      pos.meaning = meaningLayout();
+      if (state === 'meaning') {
+        apply(true);
+        if (activeQuery) runConstellationSearch(activeQuery);
+      }
+    })
+    .catch(() => {
+      if (qStatus) qStatus.textContent = 'Hover any dot to inspect its title and click to read.';
+    });
+
   function measure() {
     const rect = plot.getBoundingClientRect();
     W = Math.max(200, rect.width);
@@ -311,6 +720,7 @@ export function initChart(story) {
     pos.stripR = R;
     pos.cols = cols;
     pos.colsR = rCols;
+    pos.meaning = meaningLayout();
     if (places) measureMap();
   }
 
@@ -357,8 +767,11 @@ export function initChart(story) {
   let state = 'intro';
   function apply(animate = true) {
     const useStrip = state === 'intro' || state === 'dots';
-    const map = useStrip ? pos.strip : state === 'years' ? pos.cols.byDate : pos.cols.byTopic; // 'code' keeps topic columns
-    const r = useStrip ? pos.stripR : pos.colsR;
+    const useMeaning = state === 'meaning';
+    const map = useMeaning
+      ? pos.meaning
+      : useStrip ? pos.strip : state === 'years' ? pos.cols.byDate : pos.cols.byTopic; // 'code' keeps topic columns
+    const r = useStrip || useMeaning ? pos.stripR : pos.colsR;
     const n = nodes.length;
     nodes.forEach((node, i) => {
       let p = map[i];
@@ -366,8 +779,11 @@ export function initChart(story) {
       node.el.setAttribute('r', r);
       node.el.style.setProperty('--delay', animate ? `${Math.round((i / n) * 380)}ms` : '0ms');
       node.el.style.transform = `translate(${p[0].toFixed(1)}px, ${p[1].toFixed(1)}px)`;
-      node.el.classList.toggle('is-dim', state === 'years' && node.kind !== 'tip' && node.y !== peakYear);
+      if (!useMeaning) {
+        node.el.classList.toggle('is-dim', state === 'years' && node.kind !== 'tip' && node.y !== peakYear);
+      }
     });
+    applyMeaningEmphasis();
     const showCode = state === 'code';
     squares.forEach((sq) => {
       sq.el.style.setProperty('--delay', animate && showCode ? `${sq.delay}ms` : '0ms');
@@ -441,6 +857,7 @@ export function initChart(story) {
     if (next === state) return;
     state = next;
     story.dataset.state = state;
+    hoverIdx = -1;
     hideTip();
     apply(true);
     if (state === 'code') countUp();
@@ -448,11 +865,20 @@ export function initChart(story) {
 
   // Tooltip + click-through
   function showTip(c) {
-    const n = nodes[c.dataset.i];
-    if (!n || getComputedStyle(c).opacity < 0.3) return;
+    const idx = +c.dataset.i;
+    const n = nodes[idx];
+    if (!n || (state !== 'meaning' && getComputedStyle(c).opacity < 0.3)) return;
     const b = document.createElement('b');
     b.textContent = n.t;
-    tip.replaceChildren(b, document.createTextNode(`${fmtDate(n.d)} · ${n.kind === 'tip' ? 'Tip' : 'Essay'}`));
+    const parts = [b, document.createTextNode(`${fmtDate(n.d)} · ${n.kind === 'tip' ? 'Tip' : 'Essay'}`)];
+    const concepts = state === 'meaning' ? semantic?.nodes?.[idx]?.c : null;
+    if (concepts?.length) {
+      const span = document.createElement('span');
+      span.className = 'chart__tip-concepts';
+      span.textContent = concepts.slice(0, 2).join(' · ');
+      parts.push(span);
+    }
+    tip.replaceChildren(...parts);
     const box = c.getBoundingClientRect();
     const pr = plot.getBoundingClientRect();
     const x = Math.min(Math.max(box.left + box.width / 2 - pr.left, 100), pr.width - 100);
@@ -461,10 +887,18 @@ export function initChart(story) {
     tip.hidden = false;
     svg.querySelector('.is-active')?.classList.remove('is-active');
     c.classList.add('is-active');
+    if (state === 'meaning' && hoverIdx !== idx) {
+      hoverIdx = idx;
+      applyMeaningEmphasis();
+    }
   }
   function hideTip() {
     tip.hidden = true;
     svg.querySelectorAll('.is-active').forEach((n) => n.classList.remove('is-active'));
+    if (hoverIdx !== -1) {
+      hoverIdx = -1;
+      applyMeaningEmphasis();
+    }
   }
   function showCodeTip(sq) {
     if (state !== 'code') return;
