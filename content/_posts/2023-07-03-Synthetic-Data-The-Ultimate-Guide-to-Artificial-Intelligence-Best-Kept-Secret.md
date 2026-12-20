@@ -2,13 +2,12 @@
 layout: post
 permalink: blog/blog79/
 categories: [Data Science, Machine Learning]
+canonical_url: https://kili-technology.com/data-labeling/synthetic-data-guide
 ---
 
 ![](https://a.storyblok.com/f/139616/1200x800/7fc8734985/synthetic-data-the-ultimate-guide-to-artificial-intelligence-s-best-kept-secret.webp/m/767x0/filters:quality(100):format(webp))
 
 <!--end_excerpt-->
-
-<link rel="canonical" href="https://kili-technology.com/data-labeling/synthetic-data-guide" />
 
 ## Synthetic Data: The Ultimate Guide to Artificial Intelligence's Best Kept Secret
 

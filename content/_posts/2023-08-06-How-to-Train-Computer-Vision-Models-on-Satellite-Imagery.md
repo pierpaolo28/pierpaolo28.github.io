@@ -2,13 +2,12 @@
 layout: post
 permalink: blog/blog82/
 categories: [Data Science, Machine Learning]
+canonical_url: https://kili-technology.com/data-labeling/geospatial-annotation/how-to-train-computer-vision-models-on-satellite-imagery
 ---
 
 ![](https://a.storyblok.com/f/139616/1200x800/c87ceedc1b/thumbnail_cover.webp/m/767x0/filters:quality(100):format(webp))
 
 <!--end_excerpt-->
-
-<link rel="canonical" href="https://kili-technology.com/data-labeling/geospatial-annotation/how-to-train-computer-vision-models-on-satellite-imagery" />
 
 # How to Train Computer Vision Models on Satellite Imagery
 

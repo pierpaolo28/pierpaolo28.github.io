@@ -5,6 +5,7 @@ eyebrow: Privacy
 permalink: /cookies/
 description: Which cookies and third-party services this website uses, why, and how to change your choice.
 dek: Which cookies and third-party services this website uses, why, and how to change your choice.
+sitemap: false
 ---
 
 <p class="js-only"><button type="button" class="btn" data-consent-open>Open cookie settings</button></p>

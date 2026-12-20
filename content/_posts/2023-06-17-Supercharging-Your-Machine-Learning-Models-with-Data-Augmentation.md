@@ -2,13 +2,12 @@
 layout: post
 permalink: blog/blog78/
 categories: [Data Science, Machine Learning]
+canonical_url: https://kili-technology.com/data-labeling/machine-learning/data-augmentation-guide
 ---
 
 ![](https://a.storyblok.com/f/139616/1200x800/cd92cb8ecd/data-augmentation-guide.webp/m/767x0/filters:quality(100):format(webp))
 
 <!--end_excerpt-->
-
-<link rel="canonical" href="https://kili-technology.com/data-labeling/machine-learning/data-augmentation-guide" />
 
 ## Supercharging Your Machine Learning Models with Data Augmentation
 

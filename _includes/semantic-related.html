@@ -6,7 +6,7 @@
       <p class="label">Across the archive</p>
       <h2 class="section-head__title" id="related-title">Connected reading</h2>
       {%- if page.collection == 'posts' and page.categories.first -%}
-      <a class="arrow-link" href="{{ '/blog/' | relative_url }}?tag={{ page.categories.first | uri_escape }}">All on {{ page.categories.first }}</a>
+      <a class="arrow-link" href="{{ '/categories/' | relative_url }}#{{ page.categories.first | slugify }}">All on {{ page.categories.first }}</a>
       {%- else -%}
       <a class="arrow-link" href="{{ '/#story-1' | relative_url }}">Explore the archive</a>
       {%- endif -%}
