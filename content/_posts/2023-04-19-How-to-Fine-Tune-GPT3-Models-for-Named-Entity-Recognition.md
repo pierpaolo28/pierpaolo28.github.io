@@ -2,13 +2,12 @@
 layout: post
 permalink: blog/blog76/
 categories: [Machine Learning, Data Science]
+canonical_url: https://ubiai.tools/blog/article/How-to-Fine-Tune-GPT-3-Model-for-Named-Entity-Recognition
 ---
 
 ![Photo by [Denisse Leon](https://unsplash.com/@denisseleon?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) on [Unsplash](https://unsplash.com/s/photos/tune?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)](/assets/img/medium/1-swAEakUcYMxj-EiJFtj8_Q.jpeg)<br>Photo by [Denisse Leon](https://unsplash.com/@denisseleon?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText) on [Unsplash](https://unsplash.com/s/photos/tune?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText)
 
 <!--end_excerpt-->
-
-<link rel="canonical" href="https://ubiai.tools/blog/article/How-to-Fine-Tune-GPT-3-Model-for-Named-Entity-Recognition" />
 
 # How to Fine-Tune GPT-3 Model for Named Entity Recognition
 

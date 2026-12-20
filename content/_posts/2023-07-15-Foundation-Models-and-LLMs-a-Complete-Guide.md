@@ -2,13 +2,12 @@
 layout: post
 permalink: blog/blog80/
 categories: [Data Science, Machine Learning]
+canonical_url: https://kili-technology.com/large-language-models-llms
 ---
 
 ![](https://a.storyblok.com/f/139616/1200x800/e7dd81390e/foundation-models-and-llm-guide.webp/m/767x0/filters:quality(100):format(webp))
 
 <!--end_excerpt-->
-
-<link rel="canonical" href="https://kili-technology.com/large-language-models-llms" />
 
 ## Foundation Models and LLMs: a Complete Guide
 

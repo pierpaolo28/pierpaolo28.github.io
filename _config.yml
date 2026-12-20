@@ -113,6 +113,17 @@ defaults:
     values: { layout: post_body, nav: Publications }
   - scope: { path: "", type: work }
     values: { layout: post_body, nav: Projects }
+  # Keep sitemap.xml focused on real HTML pages rather than PDFs or scratch demos.
+  - scope: { path: "assets/certifications" }
+    values: { sitemap: false }
+  - scope: { path: "assets/dist" }
+    values: { sitemap: false }
+  - scope: { path: "Projects/ARCard/ARBusinessCard.pdf" }
+    values: { sitemap: false }
+  - scope: { path: "Projects/ONNX/test.html" }
+    values: { sitemap: false }
+  - scope: { path: "Projects/python_on_the_web" }
+    values: { sitemap: false }
 
 feed:
   path: feed.xml
