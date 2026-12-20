@@ -182,37 +182,6 @@
 .related__title { font-size: var(--step-1); line-height: 1.3; text-wrap: balance; }
 .related__item:hover .related__title { color: var(--accent); }
 
-.revisited {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--sp-1) var(--sp-3);
-  margin-bottom: var(--sp-6);
-  padding: var(--sp-3) var(--sp-4);
-  border-left: 2px solid var(--accent);
-  background: var(--bg-2);
-  font-size: var(--step--1);
-  line-height: 1.45;
-}
-.revisited__label {
-  font-family: var(--mono);
-  font-size: var(--step--2);
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-  color: var(--accent);
-}
-.revisited__link {
-  color: var(--fg);
-  text-decoration: underline;
-  text-underline-offset: 0.18em;
-}
-.revisited__link:hover { color: var(--accent); }
-.revisited__why {
-  font-family: var(--mono);
-  font-size: var(--step--2);
-  color: var(--fg-3);
-}
-
 .page-body { padding-bottom: var(--sp-9); }
 
 // Isolated notebook exports (see EditorialIsolate in _plugins/editorial.rb).

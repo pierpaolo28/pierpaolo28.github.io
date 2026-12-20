@@ -306,7 +306,6 @@ export function initChart(story) {
   let semantic = null;
   let activeQuery = '';
   let matchedNodeSet = null; // Map<nodeIdx, score> when searching
-  let matchedList = []; // top ranked items (chart nodes + cross-collection extras)
   let hoverIdx = -1;
 
   const ui = story.querySelector('[data-constellation-ui]');
@@ -315,25 +314,6 @@ export function initChart(story) {
   const qStatus = ui?.querySelector('[data-constellation-status]');
   const qResults = ui?.querySelector('[data-constellation-results]');
   const qChips = ui ? [...ui.querySelectorAll('[data-constellation-prompt]')] : [];
-  const synthWrap = ui?.querySelector('[data-constellation-synth]');
-  const synthBtn = ui?.querySelector('[data-constellation-synth-btn]');
-  const synthOut = ui?.querySelector('[data-constellation-synth-out]');
-  let canSynth = false;
-
-  const getLM = () => self.LanguageModel || self.ai?.languageModel || null;
-  (async () => {
-    const lm = getLM();
-    if (!lm) return;
-    try {
-      const st = typeof lm.availability === 'function'
-        ? await lm.availability()
-        : (await lm.capabilities?.())?.available;
-      if (st && st !== 'unavailable' && st !== 'no') {
-        canSynth = true;
-        if (matchedList.length >= 2 && synthWrap) synthWrap.hidden = false;
-      }
-    } catch { /* ignore */ }
-  })();
 
   const stemWord = (w) => {
     const syn = semantic?.synonyms;
@@ -503,18 +483,15 @@ export function initChart(story) {
   function runConstellationSearch(raw) {
     activeQuery = raw.trim();
     if (qClear) qClear.hidden = !activeQuery;
-    if (synthOut) { synthOut.hidden = true; synthOut.textContent = ''; }
-    if (synthWrap) synthWrap.hidden = true;
     qChips.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.constellationPrompt.toLowerCase() === activeQuery.toLowerCase())));
 
     if (!activeQuery || !semantic) {
       matchedNodeSet = null;
-      matchedList = [];
       if (qResults) { qResults.replaceChildren(); qResults.hidden = true; }
       if (qStatus) {
         qStatus.textContent = semantic
-          ? 'Point at any dot to trace its closest neighbours, or type a concept above.'
-          : 'Loading semantic map…';
+          ? 'Point at any dot to trace its closest neighbours, or type a topic above.'
+          : 'Loading map…';
       }
       applyMeaningEmphasis();
       return;
@@ -599,7 +576,6 @@ export function initChart(story) {
         score: r.score,
       })),
     ].sort((a, b) => b.score - a.score).slice(0, 5);
-    matchedList = list;
 
     if (qResults) {
       qResults.replaceChildren();
@@ -637,9 +613,8 @@ export function initChart(story) {
       const totalHits = rankedNodes.length + rankedExtras.length;
       qStatus.textContent = totalHits
         ? `${totalHits} connected piece${totalHits === 1 ? '' : 's'} across essays, tips, projects & books.`
-        : 'No close semantic matches yet—try broader terms like "agents", "causal", or "Spark".';
+        : 'No close matches yet—try broader terms like "agents", "causal", or "Spark".';
     }
-    if (synthWrap && canSynth && list.length >= 2) synthWrap.hidden = false;
     applyMeaningEmphasis();
   }
 
@@ -663,35 +638,6 @@ export function initChart(story) {
       if (qInput) qInput.value = activeQuery.toLowerCase() === val.toLowerCase() ? '' : val;
       runConstellationSearch(qInput?.value || '');
     });
-  });
-
-  synthBtn?.addEventListener('click', async () => {
-    const lm = getLM();
-    if (!lm || !matchedList.length || !synthOut) return;
-    synthBtn.disabled = true;
-    synthOut.hidden = false;
-    synthOut.textContent = 'Synthesising locally on-device…';
-    let session = null;
-    try {
-      session = await lm.create({
-        systemPrompt: 'You summarise connections across Pier Paolo Ippolito\'s technical archive in 2 crisp sentences. Be concrete and only reference the titles and concepts provided.',
-      });
-      const prompt = `Query: "${activeQuery}"\nMatching items:\n${matchedList.map((m) => `- ${m.title} (${m.kind}, ${m.year || ''}${m.concepts.length ? `; concepts: ${m.concepts.join(', ')}` : ''})`).join('\n')}\nExplain in 2 short sentences how these pieces connect and where to start.`;
-      if (typeof session.promptStreaming === 'function') {
-        let acc = '';
-        for await (const chunk of session.promptStreaming(prompt)) {
-          acc = chunk.length > acc.length && chunk.startsWith(acc) ? chunk : acc + chunk;
-          synthOut.textContent = acc.trim();
-        }
-      } else {
-        synthOut.textContent = (await session.prompt(prompt)).trim();
-      }
-    } catch {
-      synthOut.textContent = 'On-device model unavailable right now.';
-    } finally {
-      try { session?.destroy?.(); } catch { /* ignore */ }
-      synthBtn.disabled = false;
-    }
   });
 
   fetch(new URL(`../data/semantic.json${new URL(import.meta.url).search}`, import.meta.url))

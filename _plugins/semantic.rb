@@ -650,25 +650,6 @@ module EditorialSemantic
           }
         end
         me[:doc].data["semantic_related"] = bridges
-
-        # "Revisited later": for older essays (<= 2023), surface a strong newer essay (>= 2 years later).
-        if me[:collection] == "posts" && me[:year] && me[:year] <= 2023
-          newer = candidates.find do |j, s|
-            o = docs[j]
-            o[:collection] == "posts" && o[:year] && (o[:year] - me[:year]) >= 2 && s >= 0.24
-          end
-          if newer
-            j, s = newer
-            o = docs[j]
-            me[:doc].data["semantic_revisited"] = {
-              "title" => o[:title],
-              "url" => o[:url],
-              "year" => o[:year],
-              "score" => s.round(3),
-              "why" => shared_concepts(tfidf[i], tfidf[j], display_counts, 2),
-            }
-          end
-        end
       end
     end
 

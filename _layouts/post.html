@@ -46,15 +46,6 @@ body_class: page-post
     </nav>
     {%- endif %}
     <div class="post-body__text">
-      {%- if page.semantic_revisited %}
-      <aside class="revisited" aria-label="Later essay on this topic">
-        <span class="revisited__label">Revisited in {{ page.semantic_revisited.year }}</span>
-        <a class="revisited__link" href="{{ page.semantic_revisited.url | relative_url }}">{{ page.semantic_revisited.title }}</a>
-        {%- if page.semantic_revisited.why and page.semantic_revisited.why.size > 0 %}
-        <span class="revisited__why">via {{ page.semantic_revisited.why | join: ' · ' }}</span>
-        {%- endif %}
-      </aside>
-      {%- endif %}
       {%- if toc_items >= 3 %}
       <details class="toc-inline" data-toc>
         <summary><span class="label">Contents</span><span class="toc-inline__count">{{ toc_items }} sections</span></summary>

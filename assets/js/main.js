@@ -281,32 +281,13 @@ const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
     .catch(() => {});
 })();
 
-// Services Scope & Fit Advisor ------------------------------------------------
-(() => {
-  const advisor = $('[data-services-advisor]');
-  if (!advisor) return;
-  import(new URL(`./services-advisor.js${new URL(import.meta.url).search}`, import.meta.url).href)
-    .then((m) => m.initServicesAdvisor(advisor))
-    .catch(() => {});
-})();
-
-// Blog semantic search + Study Track builder ----------------------------------
+// Blog conceptual search fallback strip ---------------------------------------
 (() => {
   const scope = $('[data-filter]');
-  if (!scope || !scope.querySelector('[data-track-panel], [data-semantic-matches]')) return;
+  if (!scope || !scope.querySelector('[data-semantic-matches]')) return;
   import(new URL(`./blog-semantic.js${new URL(import.meta.url).search}`, import.meta.url).href)
     .then((m) => m.initBlogSemantic(scope))
     .catch(() => {});
-})();
-
-// Contact form pre-fill from Services Scope Advisor (?subject=...&message=...)
-(() => {
-  const sbg = $('#sbg');
-  const msg = $('#msg');
-  if (!sbg && !msg) return;
-  const params = new URLSearchParams(location.search);
-  if (sbg && params.get('subject') && !sbg.value) sbg.value = params.get('subject');
-  if (msg && params.get('message') && !msg.value) msg.value = params.get('message');
 })();
 
 // Agent-native WebMCP tools (0 bytes fetched unless supported by browser) -----

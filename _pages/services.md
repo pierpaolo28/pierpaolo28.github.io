@@ -29,27 +29,6 @@ If you have any question, feel free to [book a call](https://cal.com/pierpaolo28
   </div>
 </section>
 
-<section class="block block__grid js-only" aria-labelledby="advisor-h" data-services-advisor>
-  <div class="block__aside"><h2 class="label" id="advisor-h">Scope &amp; fit</h2></div>
-  <div class="advisor">
-    <p class="advisor__intro">Not sure which track fits best? Describe what you're building, writing, or organising in a sentence or two—match it against my archive and draft a ready-to-send brief locally in your browser.</p>
-    <form class="advisor__form" data-advisor-form>
-      <label class="sr-only" for="advisor-brief">Describe your project or inquiry</label>
-      <textarea class="textarea advisor__input" id="advisor-brief" rows="3" placeholder="e.g. We're shipping an AI agent platform and need help designing an evaluation harness and technical launch post…" data-advisor-input></textarea>
-      <div class="advisor__bar">
-        <div class="advisor__chips" role="group" aria-label="Example briefs">
-          <button type="button" class="constellation-chip" data-advisor-example="We're building a production AI agent platform and want advice on evaluation harnesses and product roadmap.">AI agents &amp; PM</button>
-          <button type="button" class="constellation-chip" data-advisor-example="Looking for an in-depth technical blog article and reproducible Python notebook showcasing our ML developer tool.">Technical writing</button>
-          <button type="button" class="constellation-chip" data-advisor-example="Early-stage AI startup raising pre-seed, looking for technical angel mentoring and go-to-market feedback.">Startup mentoring</button>
-          <button type="button" class="constellation-chip" data-advisor-example="Inviting a keynote speaker on deploying and testing AI agents in production for our developer conference.">Conference talk</button>
-        </div>
-        <button class="btn btn--solid" type="submit">Match scope</button>
-      </div>
-    </form>
-    <div class="advisor__output" data-advisor-output hidden aria-live="polite"></div>
-  </div>
-</section>
-
 <section class="block" aria-labelledby="testimonials">
   <h2 class="block__title" id="testimonials">Testimonials</h2>
   <div class="quote-grid">

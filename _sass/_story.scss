@@ -375,29 +375,6 @@
   color: var(--fg-3);
   letter-spacing: 0.03em;
 }
-.constellation-synth { margin-top: var(--sp-3); }
-.constellation-synth__btn {
-  padding: 0.3rem 0.7rem;
-  border: 1px solid var(--accent);
-  background: transparent;
-  color: var(--accent);
-  font-family: var(--mono);
-  font-size: var(--step--2);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-.constellation-synth__btn:hover { background: var(--accent); color: var(--on-accent); }
-.constellation-synth__btn:disabled { opacity: 0.55; cursor: wait; }
-.constellation-synth__out {
-  margin-top: var(--sp-3);
-  padding: var(--sp-3);
-  border-left: 2px solid var(--accent);
-  background: var(--bg-2);
-  font-size: var(--step--1);
-  line-height: 1.5;
-  color: var(--fg-2);
-}
 
 // Code step headline: sits in the empty top-right of the plot (recent years
 // have few essays), visible only while the GitHub layer is shown.
