@@ -26,6 +26,19 @@ Along the way, you meet coworkers, customers, founders, and teammates while your
 - **World 3 (2026 · Built for Tomorrow):** Early AI features can be bumpy, so the blue bridges blink on and off. Grab the `CHECK` shield to stay safe if a bridge blinks out, then reach the gold `UPGRADE` star to lock every bridge solid. Save customer fixes and hit `WORD OF MOUTH` to stay ahead of copycats.
 - **World 4 (2028+ · Paid for Results):** Simple per-user pricing shrinks to pennies. Press `E` (or hit `HIRE AI TEAM`) to guide your AI helpers (`Fast`, `Smart`, and `Check`) as they finish real jobs and open the final gate.
 
+## The 10 lessons behind the game
+
+1. **Ride every AI upgrade.** Build your product so smarter models make it stronger, rather than relying on fragile shortcuts that lose value on the next release.
+2. **Build for where AI is going.** If people already love the experience while early AI is still bumpy, the next jump in reliability turns your product into a must-have while you already own the audience.
+3. **Own the real daily workflow.** Raw AI capabilities get cheaper fast. Lasting value lives in customer records, messy integrations, and the end-to-end experience around the model.
+4. **Deliver finished work, not just logins.** As simple per-user subscriptions get squeezed, customers will happily pay for products that actually complete the job.
+5. **Learn from every customer fix.** Capture real edits, approvals, and edge cases so your product improves with every run in ways general tools and copycats cannot replicate.
+6. **Go deep into specialized problems.** General AI already handles everyday chat and broad tasks well. Founders win by solving messy, specialized, or regulated work where domain knowledge matters.
+7. **Stay flexible across models.** Treat AI models as swappable engines so you can route tasks for the best mix of speed, quality, and price as better options arrive.
+8. **Care, taste, and audience win.** When anyone can copy basic features in a weekend, shipping speed, thoughtful design, customer trust, and built-in word of mouth separate lasting products from clones.
+9. **Keep a human check early on.** Start where mistakes are cheap and easy for a person to spot, earn trust, and hand over more autonomy as accuracy improves.
+10. **Design for healthy usage costs.** Unlike traditional software, AI costs money on every click. Smart caching, right-sized models, and clear pricing keep your margins sustainable.
+
 ## Runs anywhere for free
 
 The whole game runs in your browser with custom pixel art, comic dialogue, and generated retro sound effects. No login, no servers, and no API keys. Works with keyboard arrows on desktop or touch buttons on mobile, and creates a downloadable scorecard at the end.
