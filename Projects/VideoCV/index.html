@@ -1,0 +1,1107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Pier Paolo Ippolito · Living Desktop Cinema (Pier OS 2026)</title>
+<style>
+  @font-face { font-family: "Newsreader"; src: url("../../assets/fonts/newsreader-roman.woff2") format("woff2"); font-weight: 200 800; font-style: normal; }
+  @font-face { font-family: "Newsreader"; src: url("../../assets/fonts/newsreader-italic.woff2") format("woff2"); font-weight: 200 800; font-style: italic; }
+  @font-face { font-family: "IBM Plex Mono"; src: url("../../assets/fonts/plexmono-400.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+  @font-face { font-family: "IBM Plex Mono"; src: url("../../assets/fonts/plexmono-500.woff2") format("woff2"); font-weight: 500; font-style: normal; }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px; height: 1080px; overflow: hidden;
+    background: #0b161e;
+    font-family: "Liberation Sans", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #stage {
+    position: relative;
+    width: 1920px; height: 1080px;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse 68% 60% at 18% 18%, rgba(44, 96, 118, 0.72) 0%, transparent 62%),
+      radial-gradient(ellipse 62% 58% at 84% 80%, rgba(138, 54, 29, 0.52) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 45% at 52% 48%, rgba(28, 54, 70, 0.45) 0%, transparent 68%),
+      linear-gradient(140deg, #0b1720 0%, #132532 48%, #1a1917 100%);
+  }
+
+  /* Subtle ambient wallpaper texture */
+  #wallpaper-glow {
+    position: absolute; inset: -120px;
+    background:
+      radial-gradient(circle at 26% 32%, rgba(109, 179, 191, 0.16) 0%, transparent 38%),
+      radial-gradient(circle at 76% 68%, rgba(240, 135, 95, 0.15) 0%, transparent 40%);
+    pointer-events: none;
+  }
+
+  /* macOS Top Menu Bar */
+  .menubar {
+    position: absolute; top: 0; left: 0; right: 0; height: 42px;
+    background: rgba(10, 18, 25, 0.74);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0 28px;
+    color: #ece6da;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 14px;
+    z-index: 80;
+  }
+  .menubar__left, .menubar__right { display: flex; align-items: center; gap: 18px; }
+  .menubar b { color: #f0875f; font-weight: 500; }
+  .space-dots {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 4px 12px; border-radius: 999px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .sdot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: rgba(236,230,218,0.28);
+    transition: none;
+  }
+  .sdot.active { background: #f0875f; box-shadow: 0 0 8px rgba(240,135,95,0.85); width: 18px; border-radius: 999px; }
+
+  /* 4-Space Horizontal Track */
+  #spaces-track {
+    position: absolute; top: 0; left: 0;
+    width: 7680px; height: 1080px;
+    display: flex;
+    will-change: transform;
+  }
+  .space {
+    position: relative;
+    width: 1920px; height: 1080px;
+    flex-shrink: 0;
+  }
+
+  /* macOS Floating Windows */
+  .win {
+    position: absolute;
+    background: rgba(247, 244, 237, 0.98);
+    color: #1c1a16;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    box-shadow: 0 40px 100px rgba(0, 0, 0, 0.52), 0 6px 18px rgba(0, 0, 0, 0.24);
+    overflow: hidden;
+    opacity: 0;
+    transform-origin: center bottom;
+  }
+  .win--dark {
+    background: rgba(13, 22, 30, 0.96);
+    color: #ece6da;
+    border: 1px solid rgba(109, 179, 191, 0.34);
+  }
+  .win__bar {
+    height: 44px;
+    display: flex; align-items: center; padding: 0 18px; gap: 9px;
+    background: rgba(0, 0, 0, 0.045);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  }
+  .win--dark .win__bar {
+    background: rgba(255, 255, 255, 0.035);
+    border-bottom-color: rgba(255, 255, 255, 0.08);
+  }
+  .dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+  .win__title {
+    margin-left: 10px;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 13.5px;
+    opacity: 0.72;
+    letter-spacing: 0.02em;
+  }
+  .url-pill {
+    margin-left: 24px; flex: 1; max-width: 620px; height: 28px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    font-family: "IBM Plex Mono", monospace; font-size: 13px; color: #dcd5c8;
+  }
+
+  /* Spotlight AI Prompt */
+  .spotlight {
+    position: absolute;
+    left: 410px; top: 360px; width: 1100px;
+    background: rgba(14, 23, 31, 0.94);
+    border: 1.5px solid rgba(240, 135, 95, 0.72);
+    border-radius: 22px;
+    padding: 34px 40px;
+    box-shadow: 0 48px 130px rgba(0, 0, 0, 0.68), 0 0 0 1px rgba(255,255,255,0.08) inset;
+    color: #ece6da;
+    z-index: 45;
+  }
+  .spot-head {
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 13px; letter-spacing: 0.14em; color: #f0875f;
+    margin-bottom: 16px;
+  }
+  .spot-input {
+    font-family: "Newsreader", Georgia, serif;
+    font-size: 46px; line-height: 1.18; color: #ffffff;
+    min-height: 56px;
+  }
+  .spot-reply {
+    margin-top: 20px; padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 19px; color: #8cbd7e;
+  }
+
+  /* Desktop PDF Icon & Trash */
+  .desk-icon {
+    position: absolute; width: 140px; text-align: center; color: #ece6da;
+    font-family: "IBM Plex Mono", monospace; font-size: 13px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.65);
+    z-index: 46;
+  }
+  .pdf-box {
+    width: 88px; height: 110px; margin: 0 auto 10px;
+    background: #fffdf8; border-radius: 10px; border: 2px solid #d6cebe;
+    box-shadow: 0 14px 30px rgba(0,0,0,0.4);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    color: #ad3d1b; font-weight: 700; font-size: 21px;
+    position: relative;
+  }
+  .pdf-box::after {
+    content: ""; position: absolute; top: 0; right: 0;
+    width: 22px; height: 22px;
+    background: linear-gradient(225deg, #0f1f29 50%, #e4dccb 50%);
+    border-bottom-left-radius: 5px;
+  }
+  .trash-well {
+    width: 82px; height: 82px; margin: 0 auto 8px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.11);
+    border: 1.5px solid rgba(255, 255, 255, 0.24);
+    display: grid; place-items: center;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.34);
+  }
+
+  /* Sticky Notes */
+  .sticky {
+    position: absolute; width: 325px; padding: 22px 26px;
+    background: linear-gradient(180deg, #f9e694 0%, #f3d875 100%);
+    color: #262011;
+    font-family: "Newsreader", Georgia, serif; font-style: italic;
+    font-size: 28px; line-height: 1.24;
+    box-shadow: 0 24px 52px rgba(0, 0, 0, 0.44);
+    border-top: 13px solid #e3c14d;
+    border-radius: 3px;
+    opacity: 0; z-index: 52;
+  }
+
+  /* Stacked Notification Toasts (fixed overlay top-right) */
+  .notif-stack {
+    position: absolute; right: 34px; top: 64px; width: 470px;
+    display: flex; flex-direction: column; gap: 12px;
+    z-index: 75; pointer-events: none;
+  }
+  .notif {
+    background: rgba(14, 24, 33, 0.95);
+    border: 1.5px solid rgba(217, 165, 77, 0.72);
+    border-radius: 16px; padding: 16px 22px;
+    color: #ece6da;
+    box-shadow: 0 22px 54px rgba(0, 0, 0, 0.56);
+    opacity: 0;
+  }
+  .notif--warm { border-color: rgba(240, 135, 95, 0.85); }
+  .notif__top {
+    font-family: "IBM Plex Mono", monospace; font-size: 12px;
+    color: #d9a54d; letter-spacing: 0.11em; margin-bottom: 5px;
+    display: flex; justify-content: space-between;
+  }
+  .notif--warm .notif__top { color: #f0875f; }
+  .notif__big { font-family: "Newsreader", Georgia, serif; font-size: 27px; font-weight: 500; line-height: 1.18; }
+  .notif__sub { font-size: 15px; color: #bfb8aa; margin-top: 4px; }
+
+  /* macOS Dock (persistent bottom-center) */
+  .dock {
+    position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%);
+    height: 76px; padding: 0 20px; gap: 16px;
+    display: flex; align-items: center;
+    background: rgba(255, 255, 255, 0.11);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 22px;
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+    z-index: 78;
+  }
+  .dock-item {
+    position: relative;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .dock-app {
+    width: 50px; height: 50px; border-radius: 13px;
+    display: grid; place-items: center;
+    font-family: "IBM Plex Mono", monospace; font-size: 15px; font-weight: 700; color: #fff;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.34);
+  }
+  .dock-dot {
+    width: 5px; height: 5px; border-radius: 50%;
+    background: #f4f0e8; margin-top: 5px; opacity: 0;
+  }
+  .dock-sep { width: 1px; height: 42px; background: rgba(255,255,255,0.2); margin: 0 4px; }
+
+  /* FlightLog City Chips */
+  .city-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+  .city-pill {
+    padding: 12px 15px; background: #ede7da; border: 1.5px solid #dad1bf;
+    border-radius: 11px; font-size: 16.5px; line-height: 1.35; color: #46423a;
+  }
+  .city-pill.lit { background: #fffdf8; border-color: #ad3d1b; box-shadow: 0 6px 18px rgba(173,61,27,0.14); }
+  .city-pill b { color: #1c1a16; font-weight: 700; }
+
+  /* Proof Lightbox Filmstrip */
+  .thumb-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 14px; }
+  .thumb-item {
+    height: 92px; border-radius: 10px; overflow: hidden;
+    border: 2.5px solid rgba(255,255,255,0.12);
+    opacity: 0.45; background: #142734;
+  }
+  .thumb-item.active { border-color: #f0875f; opacity: 1; box-shadow: 0 0 18px rgba(240,135,95,0.35); }
+  .thumb-item img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* Contacts Card Pills & Buttons */
+  .cred-row { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 28px; }
+  .cred-chip {
+    padding: 7px 14px; border-radius: 999px;
+    background: #eae3d5; border: 1px solid #d5ccb8;
+    font-family: "IBM Plex Mono", monospace; font-size: 13.5px; color: #343028;
+  }
+  .cta-btn {
+    display: inline-flex; align-items: center; justify-content: space-between;
+    padding: 15px 24px; border-radius: 12px;
+    font-family: "IBM Plex Mono", monospace; font-size: 19px; font-weight: 500;
+    border: 1.5px solid #d2c8b4; background: #fffdf8; color: #1c1a16;
+    width: 100%;
+  }
+  .cta-btn--primary {
+    background: #ad3d1b; border-color: #ad3d1b; color: #fffdf8;
+    box-shadow: 0 10px 26px rgba(173, 61, 27, 0.28);
+  }
+
+  /* Click Ripple + Crisp macOS Cursor */
+  #click-ripple {
+    position: absolute; width: 54px; height: 54px; border-radius: 50%;
+    border: 3px solid #f0875f; opacity: 0; pointer-events: none; z-index: 88;
+    transform: translate(-50%, -50%) scale(0.2);
+  }
+  #cursor {
+    position: absolute; width: 32px; height: 32px; z-index: 90;
+    pointer-events: none;
+    filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.55));
+  }
+
+  /* Thin editorial progress hairline */
+  .progress-bar {
+    position: absolute; left: 0; bottom: 0; height: 4px; background: #f0875f; z-index: 95;
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="wallpaper-glow"></div>
+
+  <!-- Persistent macOS Menu Bar -->
+  <div class="menubar">
+    <div class="menubar__left">
+      <span><b>●</b> Pier OS &nbsp;·&nbsp; New York City</span>
+      <span style="opacity:0.45">|</span>
+      <span id="mb-chapter" style="color:#bfb8aa">Intro</span>
+    </div>
+    <div class="space-dots">
+      <span class="sdot active" id="sd-0"></span>
+      <span class="sdot" id="sd-1"></span>
+      <span class="sdot" id="sd-2"></span>
+      <span class="sdot" id="sd-3"></span>
+    </div>
+    <div class="menubar__right">
+      <span>EN / IT</span>
+      <span style="opacity:0.45">·</span>
+      <span id="mb-clock">NYC 2026</span>
+    </div>
+  </div>
+
+  <!-- 4-SPACE HORIZONTAL DESKTOP TRACK -->
+  <div id="spaces-track">
+
+    <!-- =================================================================== -->
+    <!-- SPACE 1 (0.0 -> 14.6s): SPOTLIGHT, TRASH GAG, FLIGHTLOG, TERMINAL    -->
+    <!-- =================================================================== -->
+    <section class="space" id="space-1">
+      <!-- Desktop PDF Icon -->
+      <div class="desk-icon" id="pdf-icon" style="left:118px;top:116px;">
+        <div class="pdf-box">
+          PDF
+          <span style="font-size:10px;color:#6b6559;margin-top:4px;font-weight:500;">642 words</span>
+        </div>
+        Pier_CV.pdf
+      </div>
+
+      <!-- Trash Icon -->
+      <div class="desk-icon" id="trash-icon" style="right:104px;bottom:130px;">
+        <div class="trash-well" id="trash-well">
+          <svg id="trash-svg" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#ece6da" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3 6 5 6 21 6"></polyline>
+            <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+            <path d="M10 11v6M14 11v6"></path>
+            <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path>
+          </svg>
+        </div>
+        <span id="trash-label">Trash</span>
+      </div>
+
+      <!-- Paper burst puffs on Trash drop -->
+      <div id="trash-puff" style="position:absolute;right:155px;bottom:195px;width:24px;height:24px;border-radius:50%;border:3px solid #f0875f;opacity:0;pointer-events:none;z-index:47;"></div>
+
+      <!-- Spotlight Prompt -->
+      <div class="spotlight" id="spotlight">
+        <div class="spot-head">
+          <span>PIER OS · SPOTLIGHT</span>
+          <span style="opacity:0.65">⌘ SPACE</span>
+        </div>
+        <div class="spot-input" id="spot-text"></div>
+        <div class="spot-reply" id="spot-reply" style="opacity:0">→ Skipping the static PDF. Opening real proof instead...</div>
+      </div>
+
+      <!-- WINDOW 1: FlightLog.app WITH LIVE ANIMATED WORLD FLIGHT MAP -->
+      <div class="win" id="w-flight" style="left:66px;top:86px;width:872px;height:620px;z-index:16;">
+        <div class="win__bar">
+          <span class="dot" style="background:#ff5f56"></span><span class="dot" style="background:#ffbd2e"></span><span class="dot" style="background:#27c93f"></span>
+          <span class="win__title">FlightLog.app · 2016 → 2026</span>
+        </div>
+        <div style="padding:26px 30px;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px;">
+            <div>
+              <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#ad3d1b;letter-spacing:0.12em;margin-bottom:4px;">4 COUNTRIES · 1 TRAJECTORY</div>
+              <div style="font-family:'Newsreader',serif;font-size:40px;line-height:1.05;">London → Zurich → Singapore → <em>NYC</em></div>
+            </div>
+          </div>
+
+          <!-- Animated SVG World Flight Arcs -->
+          <svg viewBox="0 0 812 224" style="width:100%;height:224px;background:#10212b;border-radius:12px;display:block;">
+            <!-- Subtle longitude/latitude grid -->
+            <g stroke="rgba(109,179,191,0.14)" stroke-width="1">
+              <line x1="0" y1="56" x2="812" y2="56"/><line x1="0" y1="112" x2="812" y2="112"/><line x1="0" y1="168" x2="812" y2="168"/>
+              <line x1="135" y1="0" x2="135" y2="224"/><line x1="270" y1="0" x2="270" y2="224"/><line x1="406" y1="0" x2="406" y2="224"/>
+              <line x1="541" y1="0" x2="541" y2="224"/><line x1="676" y1="0" x2="676" y2="224"/>
+            </g>
+            <!-- Stylized continent silhouettes -->
+            <g fill="rgba(109,179,191,0.18)">
+              <!-- North America -->
+              <path d="M 85 48 L 210 42 L 245 78 L 218 118 L 165 135 L 122 108 Z"/>
+              <!-- Europe -->
+              <path d="M 358 46 L 478 40 L 492 86 L 430 98 L 368 88 Z"/>
+              <!-- Asia / SE Asia -->
+              <path d="M 488 52 L 690 48 L 725 112 L 668 158 L 595 162 L 542 124 L 495 104 Z"/>
+              <!-- Africa -->
+              <path d="M 380 108 L 472 106 L 490 165 L 432 204 L 386 154 Z"/>
+            </g>
+            <!-- Flight Arcs (London 390,72 -> Zurich 428,84 -> Singapore 648,158 -> NYC 198,92) -->
+            <path id="arc-1" d="M 390 72 Q 412 52 428 84" fill="none" stroke="#d9a54d" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="120" stroke-dashoffset="120"/>
+            <path id="arc-2" d="M 428 84 Q 560 72 648 158" fill="none" stroke="#8cbd7e" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="320" stroke-dashoffset="320"/>
+            <path id="arc-3" d="M 648 158 Q 420 12 198 92" fill="none" stroke="#f0875f" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="560" stroke-dashoffset="560"/>
+
+            <!-- City Beacons -->
+            <g id="pin-lon" opacity="0">
+              <circle cx="390" cy="72" r="10" fill="rgba(240,135,95,0.28)"/><circle cx="390" cy="72" r="5" fill="#f0875f"/>
+              <text x="378" y="54" fill="#ece6da" font-family="IBM Plex Mono" font-size="12" text-anchor="end">LONDON</text>
+            </g>
+            <g id="pin-zur" opacity="0">
+              <circle cx="428" cy="84" r="10" fill="rgba(217,165,77,0.28)"/><circle cx="428" cy="84" r="5" fill="#d9a54d"/>
+              <text x="442" y="88" fill="#ece6da" font-family="IBM Plex Mono" font-size="12">ZURICH</text>
+            </g>
+            <g id="pin-sg" opacity="0">
+              <circle cx="648" cy="158" r="10" fill="rgba(140,189,126,0.28)"/><circle cx="648" cy="158" r="5" fill="#8cbd7e"/>
+              <text x="662" y="162" fill="#ece6da" font-family="IBM Plex Mono" font-size="12">SINGAPORE</text>
+            </g>
+            <g id="pin-nyc" opacity="0">
+              <circle cx="198" cy="92" r="13" fill="rgba(240,135,95,0.34)"/><circle cx="198" cy="92" r="6" fill="#f0875f"/>
+              <text x="182" y="96" fill="#ffffff" font-family="IBM Plex Mono" font-size="13" font-weight="600" text-anchor="end">NEW YORK</text>
+            </g>
+          </svg>
+
+          <!-- 4 Milestone Pills -->
+          <div class="city-grid">
+            <div class="city-pill" id="cp-0"><b>UK (2016–22, '24)</b><br>BEng Top 2% · MSc 86% · SAS · Google</div>
+            <div class="city-pill" id="cp-1"><b>Zurich (2022–24)</b><br>Swiss Re AVP · PPI Consulting</div>
+            <div class="city-pill" id="cp-2"><b>Singapore (2024)</b><br>INSEAD Executive Ed (MAP)</div>
+            <div class="city-pill" id="cp-3"><b>NYC (2025–Now)</b><br>Google · Staff Forward Deployed PM</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WINDOW 2: Terminal — google/agents-cli -->
+      <div class="win win--dark" id="w-term" style="left:970px;top:310px;width:882px;height:466px;z-index:20;">
+        <div class="win__bar">
+          <span class="dot" style="background:#ff5f56"></span><span class="dot" style="background:#ffbd2e"></span><span class="dot" style="background:#27c93f"></span>
+          <span class="win__title">Terminal · zsh · google/agents-cli</span>
+        </div>
+        <div id="term-body" style="padding:30px 34px;font-family:'IBM Plex Mono',monospace;font-size:20px;line-height:1.72;"></div>
+      </div>
+
+      <!-- Sticky Note 1 -->
+      <div class="sticky" id="st-1" style="left:118px;top:730px;transform:rotate(-2.4deg);">
+        "4 countries in 8 years. Still make great espresso."
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SPACE 2 (14.8 -> 24.2s): ENTERPRISE SCALE + LIVE PHOTO LIGHTBOX      -->
+    <!-- =================================================================== -->
+    <section class="space" id="space-2">
+      <!-- WINDOW 3: EnterpriseScale.app -->
+      <div class="win" id="w-scale" style="left:66px;top:92px;width:864px;height:756px;z-index:22;">
+        <div class="win__bar">
+          <span class="dot" style="background:#ff5f56"></span><span class="dot" style="background:#ffbd2e"></span><span class="dot" style="background:#27c93f"></span>
+          <span class="win__title">EnterpriseScale.app · Before the AI Hype</span>
+        </div>
+        <div style="padding:32px 34px;">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:13.5px;color:#ad3d1b;letter-spacing:0.11em;margin-bottom:8px;">SWISS RE (AVP) &amp; SAS INSTITUTE LONDON</div>
+          <div style="font-family:'Newsreader',serif;font-size:48px;line-height:1.05;margin-bottom:24px;">Real production scale.</div>
+
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px;">
+            <div style="background:#fff;border:1.5px solid #d6cebe;border-radius:12px;padding:18px 18px 20px;">
+              <div style="font-family:'Newsreader',serif;font-size:50px;color:#ad3d1b;font-weight:600;line-height:1.05;" id="m-val1">$0M+</div>
+              <div style="font-size:15.5px;color:#46423a;margin-top:8px;line-height:1.35;">Actuarial portfolios<br><span style="opacity:0.75">Led 4 ML devs</span></div>
+            </div>
+            <div style="background:#fff;border:1.5px solid #d6cebe;border-radius:12px;padding:18px 18px 20px;">
+              <div style="font-family:'Newsreader',serif;font-size:50px;color:#10212b;font-weight:600;line-height:1.05;" id="m-val2">0+</div>
+              <div style="font-size:15.5px;color:#46423a;margin-top:8px;line-height:1.35;">Spark platform users<br><span style="opacity:0.75">14 TB LLM pilot</span></div>
+            </div>
+            <div style="background:#fff;border:1.5px solid #d6cebe;border-radius:12px;padding:18px 18px 20px;">
+              <div style="font-family:'Newsreader',serif;font-size:50px;color:#2f6f7c;font-weight:600;line-height:1.05;" id="m-val3">$0M</div>
+              <div style="font-size:15.5px;color:#46423a;margin-top:8px;line-height:1.35;">EMEA MVP / yr<br><span style="opacity:0.75">SAS Pre-Sales</span></div>
+            </div>
+          </div>
+
+          <!-- Animated Telemetry Curve -->
+          <svg viewBox="0 0 796 240" style="width:100%;height:240px;background:#10212b;border-radius:14px;display:block;">
+            <g stroke="rgba(109,179,191,0.14)" stroke-width="1">
+              <line x1="28" y1="60" x2="768" y2="60"/><line x1="28" y1="120" x2="768" y2="120"/><line x1="28" y1="180" x2="768" y2="180"/>
+            </g>
+            <text x="28" y="34" fill="#bfb8aa" font-family="IBM Plex Mono" font-size="13">SPARK · PALANTIR FOUNDRY · DATABRICKS · GCP · GOOGLE ADK</text>
+            <path id="scale-curve" d="M 48 188 C 170 176, 230 148, 316 128 C 430 100, 520 82, 742 38" fill="none" stroke="#f0875f" stroke-width="5" stroke-linecap="round" stroke-dasharray="820" stroke-dashoffset="820"/>
+            <!-- Nodes -->
+            <g id="sn-0" opacity="0">
+              <circle cx="48" cy="188" r="7" fill="#6db3bf"/><text x="48" y="218" fill="#ece6da" font-family="IBM Plex Mono" font-size="12">2020 SAS</text>
+            </g>
+            <g id="sn-1" opacity="0">
+              <circle cx="316" cy="128" r="7" fill="#d9a54d"/><text x="316" y="158" fill="#ece6da" font-family="IBM Plex Mono" font-size="12" text-anchor="middle">2022 Swiss Re</text>
+            </g>
+            <g id="sn-2" opacity="0">
+              <circle cx="534" cy="80" r="7" fill="#8cbd7e"/><text x="534" y="110" fill="#ece6da" font-family="IBM Plex Mono" font-size="12" text-anchor="middle">2024 INSEAD · UK</text>
+            </g>
+            <g id="sn-3" opacity="0">
+              <circle cx="742" cy="38" r="9" fill="#f0875f"/><text x="742" y="68" fill="#ffffff" font-family="IBM Plex Mono" font-size="12" font-weight="600" text-anchor="end">2025–26 Google NYC</text>
+            </g>
+          </svg>
+
+          <div style="margin-top:18px;display:flex;justify-content:space-between;align-items:center;font-family:'IBM Plex Mono',monospace;font-size:13.5px;color:#575147;">
+            <span>CERTIFICATIONS · AZURE x4 · DATABRICKS x3</span>
+            <span style="color:#ad3d1b;font-weight:500;">AWS COMMUNITY BUILDER</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- WINDOW 4: Proof.app — Live Cycling Photo Lightbox + Writing Stats -->
+      <div class="win win--dark" id="w-proof" style="left:964px;top:92px;width:890px;height:756px;z-index:26;">
+        <div class="win__bar">
+          <span class="dot" style="background:#ff5f56"></span><span class="dot" style="background:#ffbd2e"></span><span class="dot" style="background:#27c93f"></span>
+          <span class="win__title">Proof.app · Stage, Books &amp; Writing</span>
+        </div>
+        <div style="padding:24px 28px;">
+          <!-- Header Stats -->
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px;">
+            <div style="font-family:'Newsreader',serif;font-size:52px;color:#f4d378;font-weight:500;line-height:1;" id="p-views">0.0M+ views</div>
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#6db3bf;text-align:right;">TOWARDS DATA SCIENCE EDITOR<br>O'REILLY &amp; MANNING REVIEWER</div>
+          </div>
+
+          <!-- Large Hero Stage Lightbox -->
+          <div style="position:relative;width:100%;height:444px;border-radius:14px;overflow:hidden;background:#0a151e;border:1px solid rgba(255,255,255,0.12);">
+            <img id="lb-img-0" src="../../assets/testimonials/img/fde_ny_datadog_talk.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%;opacity:1;">
+            <img id="lb-img-1" src="../../assets/testimonials/img/MLOpsCommunityNYC.jpeg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;opacity:0;">
+            <img id="lb-img-2" src="../../assets/testimonials/img/glg_ai_circle_stage.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 35%;opacity:0;">
+            <img id="lb-img-3" src="../../assets/testimonials/img/ds_tourism.PNG" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#152c3a;padding:18px;opacity:0;">
+
+            <!-- Clean Caption Bar -->
+            <div style="position:absolute;left:0;right:0;bottom:0;padding:34px 22px 16px;background:linear-gradient(0deg,rgba(8,16,23,0.97) 0%,rgba(8,16,23,0.84) 62%,transparent 100%);">
+              <div id="lb-tag" style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#f4a27e;letter-spacing:0.1em;margin-bottom:4px;font-weight:500;">DATADOG HQ · NEW YORK</div>
+              <div id="lb-cap" style="font-family:'Newsreader',serif;font-size:27px;color:#ffffff;">FDE of NY · Building Production AI Agents</div>
+            </div>
+          </div>
+
+          <!-- Filmstrip of 4 thumbnails -->
+          <div class="thumb-row">
+            <div class="thumb-item active" id="th-0"><img src="../../assets/testimonials/img/fde_ny_datadog_talk.jpg"></div>
+            <div class="thumb-item" id="th-1"><img src="../../assets/testimonials/img/MLOpsCommunityNYC.jpeg"></div>
+            <div class="thumb-item" id="th-2"><img src="../../assets/testimonials/img/glg_ai_circle_stage.jpg"></div>
+            <div class="thumb-item" id="th-3"><img src="../../assets/testimonials/img/ds_tourism.PNG" style="object-fit:contain;padding:4px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SPACE 3 (24.4 -> 33.6s): LIVE SAFARI MINI-GAME + WEEKEND BUILDS      -->
+    <!-- =================================================================== -->
+    <section class="space" id="space-3">
+      <!-- WINDOW 5: Safari Live Playable Game -->
+      <div class="win win--dark" id="w-safari" style="left:66px;top:88px;width:1180px;height:768px;z-index:28;">
+        <div class="win__bar">
+          <span class="dot" style="background:#ff5f56"></span><span class="dot" style="background:#ffbd2e"></span><span class="dot" style="background:#27c93f"></span>
+          <div class="url-pill">
+            <span style="color:#8cbd7e">●</span>
+            <span>ppiconsulting.dev/Projects/TheAIShift/</span>
+          </div>
+          <span style="margin-left:auto;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#8cbd7e;">LIVE · 60 FPS</span>
+        </div>
+        <canvas id="safari-game" width="1180" height="724" style="display:block;width:1180px;height:724px;"></canvas>
+      </div>
+
+      <!-- Sticky Note 2 -->
+      <div class="sticky" id="st-2" style="left:1310px;top:128px;width:510px;transform:rotate(2.2deg);font-size:29px;">
+        "Also ships playable games, mobile apps &amp; open-source tools on weekends."
+      </div>
+
+      <!-- WINDOW 6: WeekendBuilds.app (Real Shipped Screenshots) -->
+      <div class="win win--dark" id="w-builds" style="left:1282px;top:372px;width:574px;height:484px;z-index:32;">
+        <div class="win__bar">
+          <span class="dot" style="background:#ff5f56"></span><span class="dot" style="background:#ffbd2e"></span><span class="dot" style="background:#27c93f"></span>
+          <span class="win__title">OpenSource.app · Real Repos</span>
+        </div>
+        <div style="padding:20px;">
+          <div style="position:relative;height:316px;border-radius:10px;overflow:hidden;background:#0a151e;border:1px solid rgba(255,255,255,0.1);">
+            <img id="wb-img-0" src="../../assets/img/posts/agents_cli_monitor_md.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1;">
+            <img id="wb-img-1" src="../../assets/testimonials/img/linkaout.png" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;">
+            <img id="wb-img-2" src="../../assets/testimonials/img/sapienslink.png" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;">
+          </div>
+          <div style="margin-top:16px;display:flex;justify-content:space-between;align-items:baseline;">
+            <div>
+              <div id="wb-title" style="font-family:'Newsreader',serif;font-size:28px;color:#ffffff;">ADK Agents CLI Monitor</div>
+              <div id="wb-sub" style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#6db3bf;margin-top:4px;">OPEN SOURCE · GOOGLE ADK TOOLING</div>
+            </div>
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#f4d378;">github/pierpaolo28</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SPACE 4 (33.8 -> 42.0s): ICONIC CONTACT CARD FINALE + BUTTON CLICK   -->
+    <!-- =================================================================== -->
+    <section class="space" id="space-4">
+      <div class="win" id="w-contact" style="left:260px;top:126px;width:1400px;height:762px;z-index:42;">
+        <div class="win__bar">
+          <span class="dot" style="background:#ff5f56"></span><span class="dot" style="background:#ffbd2e"></span><span class="dot" style="background:#27c93f"></span>
+          <span class="win__title">Contacts · Pier Paolo Ippolito.vcf</span>
+        </div>
+        <div style="display:grid;grid-template-columns:490px 1fr;gap:58px;padding:48px 56px;align-items:center;height:718px;">
+          <!-- Studio Portrait Frame -->
+          <div style="position:relative;height:616px;border-radius:18px;overflow:hidden;border:2px solid #d6cebe;background:#10212b;box-shadow:0 24px 55px rgba(28,26,22,0.18);">
+            <img id="final-portrait" src="../../assets/img/gdg_presentation.jpeg" style="width:100%;height:100%;object-fit:cover;object-position:22% 86%;transform-origin:22% 86%;transform:scale(2.25);">
+            <div style="position:absolute;left:18px;bottom:18px;padding:9px 15px;border-radius:999px;background:rgba(14,23,31,0.84);border:1px solid rgba(255,255,255,0.18);color:#f4f0e8;font-family:'IBM Plex Mono',monospace;font-size:13px;display:flex;align-items:center;gap:9px;">
+              <span style="width:9px;height:9px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px #4ade80;"></span>
+              NEW YORK · ENGLISH &amp; ITALIAN
+            </div>
+          </div>
+
+          <!-- Editorial Contact Info -->
+          <div>
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:14.5px;color:#ad3d1b;letter-spacing:0.13em;margin-bottom:12px;">NOVA111 UK (2025) · INSEAD · GOOGLE CLOUD NYC</div>
+            <div style="font-family:'Newsreader',serif;font-size:74px;line-height:1.02;margin-bottom:16px;color:#1c1a16;">Pier Paolo Ippolito</div>
+            <div style="font-family:'Newsreader',serif;font-style:italic;font-size:33px;color:#46423a;margin-bottom:26px;">Staff Forward Deployed PM · Builder · Writer</div>
+
+            <div class="cred-row">
+              <span class="cred-chip">Google ADK</span>
+              <span class="cred-chip">1,000+ Stars / 48h</span>
+              <span class="cred-chip">Swiss Re AVP</span>
+              <span class="cred-chip">1.5M+ Views</span>
+              <span class="cred-chip">Springer Author</span>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div class="cta-btn cta-btn--primary" id="btn-web">
+                <span>ppiconsulting.dev</span>
+                <span>OPEN SITE ↗</span>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                <div class="cta-btn" style="font-size:16.5px;"><span>github.com/pierpaolo28</span></div>
+                <div class="cta-btn" style="font-size:16.5px;"><span>linkedin.com/in/pierpaolo28</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /spaces-track -->
+
+  <!-- Top-Right Notification Stack (Shared Overlay) -->
+  <div class="notif-stack">
+    <div class="notif" id="n-1">
+      <div class="notif__top"><span>★ GITHUB TRENDING · AGENTS CLI</span><span>now</span></div>
+      <div class="notif__big">250 stars · Climbing #1 in AI Agents</div>
+      <div class="notif__sub">google/agents-cli · Launched at Cloud NEXT 2026</div>
+    </div>
+    <div class="notif" id="n-2">
+      <div class="notif__top"><span>★ GOOGLE CLOUD NEXT 2026</span><span>12h</span></div>
+      <div class="notif__big">600 stars · ADK &amp; Dev Skills live</div>
+      <div class="notif__sub">Adoption across enterprise engineering teams</div>
+    </div>
+    <div class="notif notif--warm" id="n-3">
+      <div class="notif__top"><span>★ MILESTONE · 48 HOURS</span><span>48h</span></div>
+      <div class="notif__big" id="n3-count">1,000+ GitHub stars in 48 hours</div>
+      <div class="notif__sub">Product Manager: Pier Paolo Ippolito</div>
+    </div>
+    <div class="notif notif--warm" id="n-final" style="position:absolute;top:0;left:0;right:0;">
+      <div class="notif__top"><span>● PIER PAOLO IPPOLITO</span><span>just now</span></div>
+      <div class="notif__big">Still reading? Let's build something people actually use.</div>
+      <div class="notif__sub">ppiconsulting.dev · New York City</div>
+    </div>
+  </div>
+
+  <!-- Persistent Animated macOS Dock -->
+  <div class="dock">
+    <div class="dock-item" id="dk-map">
+      <div class="dock-app" style="background:linear-gradient(145deg,#3a8796,#245b67)">MAP</div>
+      <div class="dock-dot" id="dd-map"></div>
+    </div>
+    <div class="dock-item" id="dk-term">
+      <div class="dock-app" style="background:linear-gradient(145deg,#1b2c38,#0c151c);border:1px solid rgba(109,179,191,0.5)">&gt;_</div>
+      <div class="dock-dot" id="dd-term"></div>
+    </div>
+    <div class="dock-item" id="dk-scale">
+      <div class="dock-app" style="background:linear-gradient(145deg,#d65831,#9e3415)">$M</div>
+      <div class="dock-dot" id="dd-scale"></div>
+    </div>
+    <div class="dock-item" id="dk-proof">
+      <div class="dock-app" style="background:linear-gradient(145deg,#e4b65c,#b7842f);color:#1c1a16">TDS</div>
+      <div class="dock-dot" id="dd-proof"></div>
+    </div>
+    <div class="dock-item" id="dk-game">
+      <div class="dock-app" style="background:linear-gradient(145deg,#5a944a,#3c6731)">8B</div>
+      <div class="dock-dot" id="dd-game"></div>
+    </div>
+    <div class="dock-sep"></div>
+    <div class="dock-item" id="dk-vcf">
+      <div class="dock-app" style="background:linear-gradient(145deg,#f4f0e8,#d5cbb8);color:#1c1a16">VCF</div>
+      <div class="dock-dot" id="dd-vcf"></div>
+    </div>
+  </div>
+
+  <!-- Click Ripple & Animated macOS Cursor -->
+  <div id="click-ripple"></div>
+  <svg id="cursor" viewBox="0 0 24 24" style="left:960px;top:540px;">
+    <path d="M4 2l15 11.5-6.6 1.1L9.2 21 4 2z" fill="#14181c" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"/>
+  </svg>
+
+  <div class="progress-bar" id="pbar"></div>
+</div>
+
+<script>
+(() => {
+  const DURATION = 42.0;
+  const $ = (id) => document.getElementById(id);
+  const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+  const prog = (t, a, b) => clamp((t - a) / (b - a));
+  const easeOut = (x) => 1 - Math.pow(1 - x, 3);
+  const easeInOut = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+  const easeBack = (x) => { const c1 = 1.45, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+
+  const PROMPT = "Summarize Pier Paolo in 42s. No corporate fluff.";
+
+  const LB_META = [
+    { tag: "DATADOG HQ · NEW YORK", cap: "FDE of NY · Building Production AI Agents" },
+    { tag: "MLOPS COMMUNITY · NEW YORK", cap: "Speaker · Full Agent Development Lifecycle" },
+    { tag: "GLG AI CIRCLE · RECOGNITION", cap: "Nova111 UK (2025) · AWS Community Builder" },
+    { tag: "SPRINGER BOOK · 100K+ ACCESSES", cap: "Applied Data Science in Tourism · Chapter 12" },
+  ];
+
+  const WB_META = [
+    { title: "ADK Agents CLI Monitor", sub: "OPEN SOURCE · GOOGLE ADK TOOLING" },
+    { title: "Linkaout", sub: "WEB · IOS · ANDROID FULL-STACK BUILD" },
+    { title: "SapiensLink", sub: "END-TO-END PRODUCT ENGINEERING" },
+  ];
+
+  // Rich playable pixel game rendered inside Safari (Space 3)
+  const gctx = $("safari-game").getContext("2d");
+  function drawPixelPier(x, y, s, runPhase, jumping) {
+    const p = (dx, dy, dw, dh, col) => {
+      gctx.fillStyle = col;
+      gctx.fillRect(Math.round(x + dx * s), Math.round(y + dy * s), Math.round(dw * s), Math.round(dh * s));
+    };
+    const step = jumping ? 1 : Math.floor(runPhase) % 2;
+    p(3, 0, 10, 8, "#1b1614");
+    p(4, 2, 8, 6, "#f4c29f");
+    p(3, 0, 10, 3, "#211915");
+    // Glasses
+    p(6, 4, 3, 2, "#111"); p(10, 4, 3, 2, "#111"); p(9, 4, 1, 1, "#111");
+    p(7, 4, 1, 1, "#c8eeff"); p(11, 4, 1, 1, "#c8eeff");
+    // Iconic red builder hoodie from The AI Shift
+    p(2, 8, 12, 8, "#d93d2b");
+    p(3, 9, 10, 6, "#ef503e");
+    p(1, 10, 2, 4, "#d93d2b");
+    p(13, jumping ? 5 : 10, 2, 4, "#d93d2b");
+    p(3 + (step ? 0 : 1), 16, 4, 6, "#28374d");
+    p(9 - (step ? 0 : 1), 16, 4, 6, "#28374d");
+  }
+
+  function drawSafariGame(lt) {
+    const W = 1180, H = 724;
+    // Layered blue pixel sky
+    gctx.fillStyle = "#339df0"; gctx.fillRect(0, 0, W, 240);
+    gctx.fillStyle = "#62bef8"; gctx.fillRect(0, 240, W, 210);
+    gctx.fillStyle = "#95d7ff"; gctx.fillRect(0, 450, W, 140);
+
+    // Pixel sun & parallax clouds
+    gctx.fillStyle = "#ffe57a"; gctx.fillRect(990, 96, 74, 74);
+    const scroll = lt * 125;
+    gctx.fillStyle = "rgba(255,255,255,0.92)";
+    for (let i = 0; i < 5; i++) {
+      const cx = ((i * 290 - scroll * 0.24) % (W + 220) + (W + 220)) % (W + 220) - 110;
+      const cy = 116 + (i % 3) * 44;
+      gctx.fillRect(cx, cy, 118, 26); gctx.fillRect(cx + 22, cy - 18, 74, 20);
+    }
+
+    // Distant silhouette towers
+    gctx.fillStyle = "#2b7ec0";
+    for (let i = 0; i < 12; i++) {
+      const bx = ((i * 145 - scroll * 0.28) % (W + 200) + (W + 200)) % (W + 200) - 100;
+      const bh = 160 + (i % 3) * 58;
+      gctx.fillRect(bx, 586 - bh, 96, bh);
+    }
+
+    // Foreground pixel skyline
+    gctx.fillStyle = "#1a4f7c";
+    for (let i = 0; i < 11; i++) {
+      const bx = ((i * 170 - scroll * 0.52) % (W + 220) + (W + 220)) % (W + 220) - 110;
+      const bh = 175 + (i % 4) * 54;
+      gctx.fillRect(bx, 586 - bh, 112, bh);
+      gctx.fillStyle = "#79ceff";
+      for (let wy = 608 - bh; wy < 562; wy += 34) {
+        gctx.fillRect(bx + 18, wy, 14, 18); gctx.fillRect(bx + 49, wy, 14, 18); gctx.fillRect(bx + 80, wy, 14, 18);
+      }
+      gctx.fillStyle = "#1a4f7c";
+    }
+
+    // Ground & retro subway pipe
+    gctx.fillStyle = "#e0dbd2"; gctx.fillRect(0, 586, W, 24);
+    gctx.fillStyle = "#704225"; gctx.fillRect(0, 610, W, 26);
+    gctx.fillStyle = "#522e19"; gctx.fillRect(0, 636, W, 88);
+    gctx.fillStyle = "#8895a6"; gctx.fillRect(0, 654, W, 20);
+
+    // 3 ?-Blocks smashed right on beat (lt = 2.6s and 4.8s -> global 27.2s & 29.4s!)
+    const blocks = [
+      { tHit: 2.6, x: 420, label: "WRAPPER?" , unlocked: "OWN WORKFLOW" },
+      { tHit: 4.8, x: 760, label: "MOAT!" ,    unlocked: "EVAL FLYWHEEL" },
+      { tHit: 7.2, x: 1020, label: "SHIP IT",  unlocked: "LIVE IN PROD" },
+    ];
+    for (const b of blocks) {
+      const hit = lt >= b.tHit;
+      const bump = hit && lt < b.tHit + 0.22 ? -Math.sin(((lt - b.tHit) / 0.22) * Math.PI) * 24 : 0;
+      const by = 382 + bump;
+      gctx.fillStyle = "#14100d"; gctx.fillRect(b.x - 84, by, 168, 52);
+      gctx.fillStyle = hit ? "#5c4d40" : "#f2a922"; gctx.fillRect(b.x - 80, by + 4, 160, 44);
+      gctx.fillStyle = hit ? "#e4dccf" : "#241400";
+      gctx.font = '700 16px "IBM Plex Mono", monospace'; gctx.textAlign = "center";
+      gctx.fillText(hit ? b.unlocked : b.label, b.x, by + 32);
+
+      // Gold coin burst!
+      if (hit && lt < b.tHit + 0.95) {
+        const cp = prog(lt, b.tHit, b.tHit + 0.95);
+        gctx.save();
+        gctx.globalAlpha = 1 - cp;
+        gctx.fillStyle = "#ffe066";
+        gctx.fillRect(b.x - 13, by - 58 - cp * 82, 26, 34);
+        gctx.fillStyle = "#ad3d1b";
+        gctx.fillRect(b.x - 3, by - 50 - cp * 82, 6, 18);
+        gctx.restore();
+      }
+    }
+
+    // Pixel Pier running & jumping cleanly under each block!
+    const px = 110 + prog(lt, 0, 8.2) * 960;
+    let jumpH = 0;
+    for (const b of blocks) {
+      const dt = Math.abs(lt - b.tHit);
+      if (dt < 0.34) jumpH = Math.max(jumpH, Math.cos((dt / 0.34) * (Math.PI / 2)) * 135);
+    }
+    drawPixelPier(px, 496 - jumpH, 4.1, lt * 11, jumpH > 8);
+
+    // Comic speech bubble floating cleanly in the clear upper sky!
+    const bx = clamp(px - 70, 32, W - 446), by = 148;
+    gctx.fillStyle = "#122436"; gctx.fillRect(bx, by, 418, 82);
+    gctx.fillStyle = "#f2f9ff"; gctx.fillRect(bx + 4, by + 4, 410, 74);
+    gctx.fillStyle = "#ad3d1b"; gctx.font = '700 13.5px "IBM Plex Mono", monospace'; gctx.textAlign = "left";
+    gctx.fillText("ME · WEEKEND BUILDER", bx + 18, by + 28);
+    gctx.fillStyle = "#142230"; gctx.font = '600 19px sans-serif';
+    gctx.fillText(lt < 4.5 ? "Built & shipped this 4-world game too!" : "Playable lessons on building in the AI era.", bx + 18, by + 58);
+
+    // Game HUD
+    gctx.fillStyle = "rgba(12, 20, 27, 0.9)"; gctx.fillRect(26, 22, W - 52, 46);
+    gctx.fillStyle = "#f4c542"; gctx.font = '600 17px "IBM Plex Mono", monospace'; gctx.textAlign = "left";
+    gctx.fillText("THE AI SHIFT: WRAPPER OR MOAT?    ·    4 PLAYABLE WORLDS", 48, 51);
+    gctx.fillStyle = "#8cbd7e"; gctx.textAlign = "right";
+    gctx.fillText("COINS: " + (lt >= 7.2 ? "300" : lt >= 4.8 ? "200" : lt >= 2.6 ? "100" : "000"), W - 48, 51);
+  }
+
+  function showWin(id, t, tIn, tOut = 99) {
+    const el = $(id);
+    const pIn = easeBack(prog(t, tIn, tIn + 0.52));
+    const pOut = easeInOut(prog(t, tOut, tOut + 0.4));
+    const op = clamp(prog(t, tIn, tIn + 0.22)) * (1 - pOut);
+    el.style.opacity = op;
+    const sc = (0.88 + 0.12 * pIn) * (1 - 0.08 * pOut);
+    const ty = (1 - clamp(prog(t, tIn, tIn + 0.45))) * 34;
+    el.style.transform = `translateY(${ty}px) scale(${sc})`;
+  }
+
+  function bounceDock(id, dotId, t, tClick, tActiveEnd) {
+    const p = prog(t, tClick, tClick + 0.42);
+    const lift = p > 0 && p < 1 ? Math.sin(p * Math.PI) * 16 : 0;
+    $(id).style.transform = `translateY(${-lift}px)`;
+    $(dotId).style.opacity = t >= tClick && t < tActiveEnd ? 1 : 0;
+  }
+
+  function setNotif(id, t, tIn, tOut) {
+    const el = $(id);
+    const pIn = easeBack(prog(t, tIn, tIn + 0.48));
+    const pOut = easeInOut(prog(t, tOut, tOut + 0.4));
+    const op = clamp(prog(t, tIn, tIn + 0.22)) * (1 - pOut);
+    el.style.opacity = op;
+    el.style.transform = `translateX(${(1 - clamp(prog(t, tIn, tIn + 0.42))) * 110}px) scale(${0.92 + 0.08 * pIn})`;
+  }
+
+  window.seekTo = function seekTo(t) {
+    t = clamp(t, 0, DURATION);
+    $("pbar").style.width = `${(t / DURATION) * 100}%`;
+
+    // Subtle breathing wallpaper drift
+    $("wallpaper-glow").style.transform = `translate(${Math.sin(t * 0.25) * 28}px, ${Math.cos(t * 0.2) * 18}px)`;
+
+    // 4-Space horizontal trackpad swipes!
+    const s12 = easeInOut(prog(t, 14.35, 15.05));
+    const s23 = easeInOut(prog(t, 23.95, 24.65));
+    const s34 = easeInOut(prog(t, 33.35, 34.05));
+    const spaceOffset = (s12 + s23 + s34) * 1920;
+    $("spaces-track").style.transform = `translateX(${-spaceOffset}px)`;
+
+    const curSpace = t < 14.7 ? 0 : t < 24.3 ? 1 : t < 33.7 ? 2 : 3;
+    const chNames = ["Intro & Google NYC", "Enterprise Scale & Stage", "Weekend Builds & Open Source", "Contact"];
+    $("mb-chapter").textContent = chNames[curSpace];
+    for (let i = 0; i < 4; i++) $("sd-" + i).classList.toggle("active", i === curSpace);
+
+    // Dock bounces & active indicators
+    bounceDock("dk-map",   "dd-map",   t, 4.95, 14.7);
+    bounceDock("dk-term",  "dd-term",  t, 6.75, 14.7);
+    bounceDock("dk-scale", "dd-scale", t, 15.0, 24.3);
+    bounceDock("dk-proof", "dd-proof", t, 16.3, 24.3);
+    bounceDock("dk-game",  "dd-game",  t, 24.5, 33.7);
+    bounceDock("dk-vcf",   "dd-vcf",   t, 33.9, 43.0);
+
+    // =========================================================================
+    // SPACE 1 CHOREOGRAPHY (0.0 -> 14.7s)
+    // =========================================================================
+    const pSpotIn = easeOut(prog(t, 0.1, 0.55));
+    const pSpotOut = easeInOut(prog(t, 4.45, 5.0));
+    $("spotlight").style.opacity = pSpotIn * (1 - pSpotOut);
+    $("spotlight").style.transform = `scale(${0.94 + 0.06 * pSpotIn - 0.08 * pSpotOut})`;
+    const chars = Math.min(PROMPT.length, Math.floor(Math.max(0, t - 0.55) * 23));
+    $("spot-text").textContent = PROMPT.slice(0, chars) + (chars < PROMPT.length && t > 0.45 ? "|" : "");
+    $("spot-reply").style.opacity = easeOut(prog(t, 2.75, 3.15));
+
+    // Drag Pier_CV.pdf across desktop right into Trash! (3.2 -> 4.15s)
+    const pDrag = easeInOut(prog(t, 3.2, 4.12));
+    const pdfX = 118 + (1696 - 118) * pDrag;
+    const pdfY = 116 + (822 - 116) * pDrag;
+    const dragTilt = pDrag > 0 && pDrag < 1 ? -7 * Math.sin(pDrag * Math.PI) : 0;
+    const pdfShrink = 1 - easeInOut(prog(t, 3.95, 4.25)) * 0.88;
+    $("pdf-icon").style.left = `${pdfX}px`;
+    $("pdf-icon").style.top = `${pdfY}px`;
+    $("pdf-icon").style.transform = `rotate(${dragTilt}deg) scale(${pdfShrink})`;
+    $("pdf-icon").style.opacity = 1 - prog(t, 4.08, 4.28);
+
+    // Trash bounce + full state on drop (4.15s)
+    const trashHit = prog(t, 4.12, 4.55);
+    const trashSc = trashHit > 0 && trashHit < 1 ? 1 + Math.sin(trashHit * Math.PI) * 0.24 : 1;
+    $("trash-well").style.transform = `scale(${trashSc})`;
+    if (t >= 4.15) {
+      $("trash-well").style.borderColor = "#f0875f";
+      $("trash-well").style.background = "rgba(240,135,95,0.22)";
+      $("trash-label").textContent = "Trash (1)";
+    } else {
+      $("trash-well").style.borderColor = "rgba(255,255,255,0.24)";
+      $("trash-well").style.background = "rgba(255,255,255,0.11)";
+      $("trash-label").textContent = "Trash";
+    }
+    const puffP = prog(t, 4.14, 4.6);
+    $("trash-puff").style.opacity = puffP > 0 && puffP < 1 ? (1 - puffP) * 0.9 : 0;
+    $("trash-puff").style.transform = `scale(${1 + puffP * 5.2})`;
+
+    // FlightLog.app + Animated World Flight Arcs!
+    showWin("w-flight", t, 5.05);
+    $("pin-lon").setAttribute("opacity", String(easeOut(prog(t, 5.4, 5.75))));
+    $("arc-1").setAttribute("stroke-dashoffset", String((1 - easeInOut(prog(t, 5.7, 6.25))) * 120));
+    $("pin-zur").setAttribute("opacity", String(easeOut(prog(t, 6.15, 6.5))));
+    $("arc-2").setAttribute("stroke-dashoffset", String((1 - easeInOut(prog(t, 6.45, 7.15))) * 320));
+    $("pin-sg").setAttribute("opacity", String(easeOut(prog(t, 7.05, 7.4))));
+    $("arc-3").setAttribute("stroke-dashoffset", String((1 - easeInOut(prog(t, 7.35, 8.2))) * 560));
+    $("pin-nyc").setAttribute("opacity", String(easeOut(prog(t, 8.1, 8.5))));
+
+    const activeCity = t < 6.15 ? 0 : t < 7.05 ? 1 : t < 8.1 ? 2 : 3;
+    for (let i = 0; i < 4; i++) $("cp-" + i).classList.toggle("lit", t >= 5.4 && i === activeCity);
+
+    // Terminal typing character-by-character + live progress bar!
+    showWin("w-term", t, 6.85);
+    const cmd1 = "$ agents init prod-agent --adk";
+    const cmd2 = "$ agents deploy --cloud-next-2026";
+    let termHTML = "";
+    if (t >= 7.2) {
+      const c1 = cmd1.slice(0, Math.floor((t - 7.2) * 32));
+      termHTML += `<div style="color:#f0875f">${c1}${c1.length < cmd1.length ? "▌" : ""}</div>`;
+    }
+    if (t >= 8.3) termHTML += `<div style="color:#8cbd7e">✓ ADK Recipes &amp; Dev Skills loaded</div>`;
+    if (t >= 8.85) {
+      const c2 = cmd2.slice(0, Math.floor((t - 8.85) * 32));
+      termHTML += `<div style="color:#f0875f;margin-top:8px;">${c2}${c2.length < cmd2.length ? "▌" : ""}</div>`;
+    }
+    if (t >= 9.85) {
+      const bp = clamp((t - 9.85) / 0.75);
+      const bars = Math.round(bp * 16);
+      const barStr = "█".repeat(bars) + "░".repeat(16 - bars);
+      termHTML += `<div style="color:#6db3bf">[${barStr}] ${Math.round(bp * 100)}% · Live on Cloud Run</div>`;
+    }
+    if (t >= 10.7) termHTML += `<div style="color:#f4d378;margin-top:10px;">★ Launched at Google Cloud NEXT 2026</div>`;
+    if (t >= 11.4) termHTML += `<div style="color:#dfd8cc">→ Shipping LLM agents &amp; RAG with top hedge funds</div>`;
+    $("term-body").innerHTML = termHTML;
+
+    // Sticky Note 1
+    showWin("st-1", t, 8.2);
+
+    // Stacked Viral GitHub Star Notifications (10.8, 11.5, 12.2 -> clear at 14.35)
+    setNotif("n-1", t, 10.8, 14.2);
+    setNotif("n-2", t, 11.5, 14.25);
+    setNotif("n-3", t, 12.2, 14.3);
+    const starNum = Math.round(600 + easeOut(prog(t, 12.2, 13.4)) * 400);
+    $("n3-count").textContent = `${starNum.toLocaleString("en-US")}+ GitHub stars in 48 hours`;
+
+    // =========================================================================
+    // SPACE 2 CHOREOGRAPHY (14.8 -> 24.3s)
+    // =========================================================================
+    showWin("w-scale", t, 15.05);
+    const pM = easeOut(prog(t, 15.4, 17.5));
+    $("m-val1").textContent = `$${Math.round(pM * 500)}M+`;
+    $("m-val2").textContent = `${Math.round(pM * 7000).toLocaleString("en-US")}+`;
+    $("m-val3").textContent = `$${(pM * 3).toFixed(pM < 0.99 ? 1 : 0)}M`;
+    $("scale-curve").setAttribute("stroke-dashoffset", String((1 - easeInOut(prog(t, 15.6, 18.2))) * 820));
+    $("sn-0").setAttribute("opacity", String(easeOut(prog(t, 15.6, 16.0))));
+    $("sn-1").setAttribute("opacity", String(easeOut(prog(t, 16.4, 16.8))));
+    $("sn-2").setAttribute("opacity", String(easeOut(prog(t, 17.2, 17.6))));
+    $("sn-3").setAttribute("opacity", String(easeOut(prog(t, 18.0, 18.4))));
+
+    showWin("w-proof", t, 16.35);
+    const pV = easeOut(prog(t, 16.6, 18.8));
+    $("p-views").textContent = `${(pV * 1.5).toFixed(1)}M+ views`;
+
+    const lbIdx = t < 18.55 ? 0 : t < 20.45 ? 1 : t < 22.25 ? 2 : 3;
+    for (let i = 0; i < 4; i++) {
+      $("lb-img-" + i).style.opacity = i === lbIdx ? 1 : 0;
+      $("th-" + i).classList.toggle("active", i === lbIdx);
+    }
+    $("lb-tag").textContent = LB_META[lbIdx].tag;
+    $("lb-cap").textContent = LB_META[lbIdx].cap;
+
+    // =========================================================================
+    // SPACE 3 CHOREOGRAPHY (24.4 -> 33.7s)
+    // =========================================================================
+    showWin("w-safari", t, 24.6);
+    if (t >= 24.4 && t <= 34.2) drawSafariGame(Math.max(0, t - 24.6));
+    showWin("st-2", t, 26.2);
+    showWin("w-builds", t, 27.6);
+
+    const wbIdx = t < 29.8 ? 0 : t < 31.6 ? 1 : 2;
+    for (let i = 0; i < 3; i++) $("wb-img-" + i).style.opacity = i === wbIdx ? 1 : 0;
+    $("wb-title").textContent = WB_META[wbIdx].title;
+    $("wb-sub").textContent = WB_META[wbIdx].sub;
+
+    // =========================================================================
+    // SPACE 4 CHOREOGRAPHY (33.8 -> 42.0s)
+    // =========================================================================
+    showWin("w-contact", t, 34.0);
+    // Gentle slow studio push on portrait
+    const portZ = 2.25 + prog(t, 34.0, 42.0) * 0.08;
+    $("final-portrait").style.transform = `scale(${portZ})`;
+
+    // Button hover & click at 38.2s!
+    const btnHover = t >= 37.95;
+    const btnPress = t >= 38.18 && t <= 38.34;
+    $("btn-web").style.transform = btnPress ? "scale(0.975)" : btnHover ? "scale(1.012)" : "scale(1)";
+    $("btn-web").style.background = btnHover ? "#c44720" : "#ad3d1b";
+
+    // Final cheeky notification drop (38.55s -> end)
+    setNotif("n-final", t, 38.55, 99);
+
+    // =========================================================================
+    // FULL-STORY CURSOR CHOREOGRAPHY + CLICK RIPPLES
+    // =========================================================================
+    const WP = [
+      { t: 0.0,  x: 960,  y: 540 },
+      { t: 2.6,  x: 960,  y: 540 },
+      { t: 3.15, x: 162,  y: 170 }, // grab Pier_CV.pdf
+      { t: 4.12, x: 1742, y: 878 }, // drop in Trash
+      { t: 4.92, x: 774,  y: 1020 },// click MAP dock icon
+      { t: 6.72, x: 840,  y: 1020 },// click Terminal dock icon
+      { t: 9.8,  x: 1360, y: 450 },
+      { t: 14.8, x: 906,  y: 1020 },// click Scale dock icon
+      { t: 16.25,x: 972,  y: 1020 },// click Proof dock icon
+      { t: 18.5, x: 1320, y: 778 }, // hover thumb 2
+      { t: 20.4, x: 1525, y: 778 }, // hover thumb 3
+      { t: 22.2, x: 1730, y: 778 }, // hover thumb 4
+      { t: 24.45,x: 1038, y: 1020 },// click 8B dock icon
+      { t: 26.2, x: 1560, y: 210 }, // stick note 2
+      { t: 33.85,x: 1126, y: 1020 },// click VCF dock icon
+      { t: 36.8, x: 1380, y: 690 },
+      { t: 38.15,x: 1245, y: 626 }, // click ppiconsulting.dev CTA dead center!
+      { t: 42.0, x: 1245, y: 626 },
+    ];
+    let cx = 960, cy = 540;
+    for (let i = 0; i < WP.length - 1; i++) {
+      if (t >= WP[i].t && t <= WP[i + 1].t) {
+        const p = easeInOut(prog(t, WP[i].t, WP[i + 1].t));
+        cx = WP[i].x + (WP[i + 1].x - WP[i].x) * p;
+        cy = WP[i].y + (WP[i + 1].y - WP[i].y) * p;
+        break;
+      }
+    }
+    $("cursor").style.left = `${cx}px`;
+    $("cursor").style.top = `${cy}px`;
+
+    // Crisp click ripple bursts at key click moments
+    const CLICKS = [4.95, 6.75, 16.3, 24.5, 33.9, 38.2];
+    let ripOp = 0, ripSc = 0.2, ripX = cx, ripY = cy;
+    for (const tc of CLICKS) {
+      if (t >= tc && t < tc + 0.42) {
+        const rp = (t - tc) / 0.42;
+        ripOp = (1 - rp) * 0.9;
+        ripSc = 0.25 + easeOut(rp) * 1.45;
+        break;
+      }
+    }
+    $("click-ripple").style.left = `${ripX}px`;
+    $("click-ripple").style.top = `${ripY}px`;
+    $("click-ripple").style.opacity = ripOp;
+    $("click-ripple").style.transform = `translate(-50%, -50%) scale(${ripSc})`;
+  };
+
+  window.seekTo(0);
+})();
+</script>
+</body>
+</html>
