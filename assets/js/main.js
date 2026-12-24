@@ -302,14 +302,27 @@ if ('modelContext' in navigator) {
   const video = $('[data-reel]');
   if (!video) return;
   const btn = $('[data-reel-toggle]');
+  const muteBtn = $('[data-reel-mute]');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let userPaused = reduce;
   const sync = () => { if (btn) { btn.textContent = video.paused ? 'Play' : 'Pause'; btn.setAttribute('aria-pressed', String(!video.paused)); } };
+  const syncMute = () => {
+    if (!muteBtn) return;
+    muteBtn.textContent = video.muted ? 'Sound Off' : 'Sound On';
+    muteBtn.setAttribute('aria-pressed', String(!video.muted));
+  };
   video.addEventListener('play', sync);
   video.addEventListener('pause', sync);
+  video.addEventListener('volumechange', syncMute);
   btn?.addEventListener('click', () => {
     if (video.paused) { userPaused = false; video.play(); } else { userPaused = true; video.pause(); }
   });
+  muteBtn?.addEventListener('click', () => {
+    video.muted = !video.muted;
+    if (!video.muted && video.paused) { userPaused = false; video.play().catch(() => {}); }
+    syncMute();
+  });
+  syncMute();
   new IntersectionObserver(([en]) => {
     if (en.isIntersecting && !userPaused) video.play().catch(() => {});
     else if (!en.isIntersecting) video.pause();

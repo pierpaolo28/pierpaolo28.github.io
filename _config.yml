@@ -126,6 +126,8 @@ defaults:
     values: { sitemap: false }
   - scope: { path: "Projects/python_on_the_web" }
     values: { sitemap: false }
+  - scope: { path: "Projects/VideoCV" }
+    values: { sitemap: false }
 
 feed:
   path: feed.xml

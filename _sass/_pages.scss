@@ -162,13 +162,25 @@ a.card:hover h3 { color: var(--accent); }
 .prose .year-divider::before, .prose .year-divider::after { background: var(--line); }
 .prose .year-label { font-family: var(--mono); font-size: var(--step--1); letter-spacing: var(--tracking-label); color: var(--fg-3); }
 
-.about-reel { position: relative; margin: 0 0 var(--sp-8); background: var(--bg-2); }
-.about-reel video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; clip-path: inset(2px 0); }
-.about-reel__toggle {
+.about-reel { margin: 0 0 var(--sp-8); }
+.about-reel__frame { position: relative; background: var(--bg-2); }
+.about-reel video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--bg-2); }
+.about-reel__controls {
   position: absolute; left: var(--sp-4); bottom: var(--sp-4);
-  padding: 0.45rem 0.8rem; background: rgba(12, 13, 14, .72); color: #fff;
-  font-family: var(--mono); font-size: var(--step--2); letter-spacing: var(--tracking-label); text-transform: uppercase;
+  display: flex; gap: var(--sp-2);
 }
+.about-reel__toggle {
+  padding: 0.45rem 0.8rem; background: rgba(12, 13, 14, .78); color: #fff;
+  font-family: var(--mono); font-size: var(--step--2); letter-spacing: var(--tracking-label); text-transform: uppercase;
+  border: 1px solid rgba(255, 255, 255, .18); cursor: pointer;
+}
+.about-reel__toggle:hover { background: var(--accent); border-color: var(--accent); }
+.about-reel__caption {
+  margin-top: var(--sp-2); font-family: var(--mono); font-size: var(--step--2);
+  color: var(--fg-3); letter-spacing: 0.02em;
+}
+.about-reel__caption a { color: var(--fg-2); text-decoration: underline; text-underline-offset: 2px; }
+.about-reel__caption a:hover { color: var(--accent); }
 .about-badge { max-width: 18rem; background: none !important; margin: 0 !important; }
 .badge-grid { margin-top: var(--sp-5); }
 .skills { list-style: none; padding: 0; display: grid; gap: var(--sp-3); }

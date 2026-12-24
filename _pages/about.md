@@ -14,11 +14,17 @@ redirect_from:
 <div class="container">
 
 <figure class="about-reel">
-  <video data-reel muted loop playsinline preload="none" poster="{{ '/assets/img/about/timeline-poster.jpg' | relative_url }}" aria-label="Photo montage of events and milestones">
-    <source src="{{ '/assets/img/about/timeline-720.mp4' | relative_url }}" type="video/mp4" media="(max-width: 40rem)">
-    <source src="{{ '/assets/img/about/timeline.mp4' | relative_url }}" type="video/mp4">
-  </video>
-  <button class="about-reel__toggle js-only" type="button" data-reel-toggle aria-pressed="false">Play</button>
+  <div class="about-reel__frame">
+    <video data-reel muted loop playsinline preload="metadata" poster="{{ '/assets/img/about/video-cv-poster.jpg' | relative_url }}" aria-label="Pier Paolo Ippolito 42-second interactive Video CV">
+      <source src="{{ '/assets/img/about/video-cv-720.mp4' | relative_url }}" type="video/mp4" media="(max-width: 40rem)">
+      <source src="{{ '/assets/img/about/video-cv.mp4' | relative_url }}" type="video/mp4">
+    </video>
+    <div class="about-reel__controls js-only">
+      <button class="about-reel__toggle" type="button" data-reel-toggle aria-pressed="false">Play</button>
+      <button class="about-reel__toggle" type="button" data-reel-mute aria-pressed="false">Sound Off</button>
+    </div>
+  </div>
+  <figcaption class="about-reel__caption">42-second Living Desktop Video CV, coded with HTML5, Node.js, Playwright &amp; FFmpeg. <a href="{{ '/Projects/video_cv.html' | relative_url }}">How it was made →</a></figcaption>
 </figure>
 
 <section class="block block__grid" aria-labelledby="bio">
