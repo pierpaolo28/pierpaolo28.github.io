@@ -20,7 +20,7 @@ extra_scripts:
     <p>If you have any question, please do not hesitate to contact me. If you want to keep updated with my latest articles and projects feel free to subscribe to my <a href="https://pierpaolo28.substack.com/" target="_blank" rel="noopener">Data Blog Newsletter</a>. All my key web contacts are available at <a href="https://linktr.ee/pierpaolo28" target="_blank" rel="noopener">this link.</a></p>
   </div>
   <p class="actions">
-    <a href="{{ '/assets/dist/Pier_Paolo_Ippolito_CV.pdf' | relative_url }}" class="btn btn--solid" download>Resume Download</a>
+    <a href="{{ '/assets/dist/Pier_Paolo_Ippolito_CV.pdf' | relative_url }}" class="btn btn--solid" target="_blank" rel="noopener">View Resume</a>
     <a href="{{ '/assets/dist/pierpaolo.apk' | relative_url }}" class="btn" download>Android Application</a>
   </p>
   <p class="bmc-fallback" data-consent-fallback="embeds"><a class="arrow-link" href="https://www.buymeacoffee.com/pierpaolo" target="_blank" rel="noopener">Support me on Buy me a coffee!</a></p>
