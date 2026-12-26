@@ -162,11 +162,11 @@ Features:
 - Easy Event Sharing - Send a link and invite friends instantly.
 - Stay Updated - Never miss an event with real-time notifications.
 
-Now available for [web](https://linkaout.com/){:target="\_blank"} and [iOS](https://apps.apple.com/gb/app/linkaout/id6740182553){:target="\_blank"}!
+Now available on [iOS](https://apps.apple.com/us/app/linkaout/id6740182553){:target="\_blank"}!
 
 <a href="https://www.producthunt.com/products/linkaout?utm_source=badge-follow&utm_medium=badge&utm_souce=badge-linkaout" target="_blank" rel="noopener" class="ph-badge"><img loading="lazy" src="/assets/img/producthunt/linkaout-follow.svg" alt="Linkaout - Find&#0032;Events&#0032;Nearby | Product Hunt" width="250" height="54" /></a>
 
-[![Linkaout](/assets/testimonials/img/linkaout.png)](https://linkaout.com/){:target="\_blank"}
+[![Linkaout](/assets/testimonials/img/linkaout.png)](https://apps.apple.com/us/app/linkaout/id6740182553){:target="\_blank"}
 
   </div>
 </section>
@@ -192,9 +192,9 @@ SapiensLink is an open source project, any contribution is welcome on GitHub at 
 
 As part of any data science project, data visualization plays an important part in order to learn more about the available data and to identify any main pattern. Wouldn't it be great to also make as visually intuitive as possible the machine learning part of the analysis?
 
-[In this course](https://learning.anaconda.cloud/machine-learning-visualization), we are going to explore some techniques that could help us to face this challenge, such as summarizing Hyperparameter Tuning searches, drawing ANNs graphs, creating visual interfaces for ML models and many more.
+[In this course](https://learning.anaconda.com/courses/machine-learning-visualization), we are going to explore some techniques that could help us to face this challenge, such as summarizing Hyperparameter Tuning searches, drawing ANNs graphs, creating visual interfaces for ML models and many more.
 
-[![Machine Learning Visualization](/assets/testimonials/img/ML_Visualization_Anaconda.png)](https://learning.anaconda.cloud/machine-learning-visualization){:target="\_blank"}
+[![Machine Learning Visualization](/assets/testimonials/img/ML_Visualization_Anaconda.png)](https://learning.anaconda.com/courses/machine-learning-visualization){:target="\_blank"}
 
   </div>
 </section>
