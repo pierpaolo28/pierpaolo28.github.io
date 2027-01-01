@@ -76,6 +76,7 @@ The Weird Future Of User Interfaces (min 4:11 Google Agents CLI)](https://youtu.
 - Linda Vivah - Skills for agents vs skills for humans: [Instagram](https://www.instagram.com/reel/Db9gGvdoXj4/) and [LinkedIn](https://www.linkedin.com/feed/update/urn:li:activity:7493390859653255168/)
 - [LinkedUp - Google forward deployed product manager can code](https://www.instagram.com/reel/Df-czXKI6n8/)
 - Advent of Agents 2026 Day 6 - Fix Silent Agent Bugs and Cut Token Spend with Agents CLI: [Event](https://adventofagents.com/2026/12/06) and [Video](https://www.youtube.com/watch?v=UcbsdDFKfgQ)
+- [Google Cloud Events - ADK Community Call (May 2026): Python 2.0 GA, Kotlin & Android, Agents CLI, Skills](https://www.youtube.com/watch?v=vbqKmK0rArI)
 
 KDNuggets Silver and Gold posts:
 
